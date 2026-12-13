@@ -2,7 +2,7 @@
 import { readHookInput, findSecrets, block } from './lib.mjs';
 
 const { tool_input: t = {} } = readHookInput();
-const file = t.file_path || '';
+const file = String(t.file_path || '').replace(/\\/g, '/');
 
 if (/(^|\/)\.env(\.(?!example$)[^/]*)?$/.test(file)) {
   block(`Blocked: ${file} is a real env file. Put the variable name in .env.example and let the human set the value.`);
