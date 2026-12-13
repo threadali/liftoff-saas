@@ -12,7 +12,7 @@ fix it. **Change nothing.** No moves, no edits, no commits. Output a report and 
 - Numbered docs layout: `docs/01-requirements`, `02-architecture` (ADRs in `02-architecture/decisions/`),
   `03-features`, `04-api`, `05-security`, `06-integrations`, `07-operations`;
   `product/01-overview` ... `07-stakeholders`.
-- Root files: `README.md`, `CLAUDE.md`, `project.yml`, `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE`.
+- Root files: `README.md`, `CLAUDE.md`, `project.yml`, `CHANGELOG.md`, `LICENSE` (and `CONTRIBUTING.md` once other people contribute).
 
 ## Only modules the project needs
 Never expect every module. Decide which apply from what exists (a CLI tool needs no `product/`

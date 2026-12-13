@@ -259,7 +259,7 @@ directories + atomic symlink + rollback; Docker optional), managed platforms and
 
 ## Contributing
 
-See [CONTRIBUTING.md](../CONTRIBUTING.md). Maintainer steps are in the section below.
+Open an issue before anything bigger than a typo. Keep skills short (instructions and decision rules, not tutorials) and keep always-loaded text (`CLAUDE.md`, rules without `paths`) small, since it costs tokens in every session. Maintainer steps are in the section below. In a project built from the template, anything touching auth, billing, tenancy or data access gets a security review, and removing existing behaviour needs an approved change request.
 
 ## Credits
 

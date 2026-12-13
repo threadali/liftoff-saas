@@ -7,7 +7,7 @@
 Security, billing and scaling are already thought through, so you can start solo and grow into teams and enterprise.<br>
 Growing pains not included.
 
-[![License MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE) [![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github&logoColor=white)](https://github.com/threadali/claude-code-saas-starter/generate) [![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-d97757)](https://code.claude.com/docs/en/overview) [![29 skills on demand](https://img.shields.io/badge/Skills-29%20on%20demand-5c6378)](docs/GUIDE.md)
+[![License MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE) [![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github&logoColor=white)](https://github.com/threadali/claude-code-saas-starter/generate) [![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-d97757)](https://code.claude.com/docs/en/overview)
 
 <!-- demo.gif: add docs/assets/demo.gif -->
 
@@ -141,7 +141,11 @@ This template is how I avoid all of that. You bring the idea in plain words, and
 
 For developers who want the mechanics, the [developer guide](docs/GUIDE.md) has them. In short, a lean `CLAUDE.md` plus safety rules that load only for matching files. An index of expert skills (`skills-library/registry.json`) fetched on demand. Reviewer agents and hooks for secrets, dangerous commands, post-edit lint and session summaries. An optional folder blueprint, CI/CD that detects your setup and can roll back, and a zero-dependency `kit` CLI you can explore with `node scripts/kit.mjs help`.
 
-[Developer guide](docs/GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+[Developer guide](docs/GUIDE.md)
+
+## Contributing
+
+Ideas and fixes are welcome. Open an issue before anything bigger than a typo, keep skills short, and be kind to everyone here (we follow the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)). Found a security problem? Please report it privately through [GitHub security advisories](https://github.com/threadali/claude-code-saas-starter/security/advisories/new) instead of an open issue.
 
 ## Credits
 

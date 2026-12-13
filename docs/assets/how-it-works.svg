@@ -27,7 +27,7 @@
 
   <rect class="box" x="536" y="48" width="150" height="128" rx="10"/>
   <text class="t" x="552" y="78">4  Build</text>
-  <text class="s" x="552" y="104">One feature at a</text><text class="s" x="552" y="122">time: spec, tests,</text><text class="s" x="552" y="140">code, proof.</text>
+  <text class="s" x="552" y="104">One feature at a</text><text class="s" x="552" y="122">time. Spec, tests,</text><text class="s" x="552" y="140">code, proof.</text>
 
   <rect class="box" x="708" y="48" width="150" height="128" rx="10"/>
   <text class="t" x="724" y="78">5  Launch</text>

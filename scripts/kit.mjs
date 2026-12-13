@@ -381,6 +381,28 @@ async function cmdPrune() {
   console.log(c.g('✓ skills-library pruned') + c.d(` — skills now download from ${up} when added`));
 }
 
+
+// Files that only serve the template's GitHub page. A new project does not need them.
+const PAGE_ONLY = ['CODE_OF_CONDUCT.md', 'SECURITY.md', 'CONTRIBUTING.md', '.github/ISSUE_TEMPLATE', '.github/PULL_REQUEST_TEMPLATE.md', '.template-root',
+  'docs/assets/structure.svg', 'docs/assets/how-it-works.svg', 'docs/assets/plain-to-spec.svg', 'docs/assets/safety.svg', 'docs/assets/windows.svg'];
+
+function cmdInitProject() {
+  const reg = registry(); const up = resolveUpstream(reg) || '';
+  if (up && (originSlug() || '').toLowerCase() === up.toLowerCase()) die('This checkout is the template itself, so nothing was changed.');
+  const readme = join(ROOT, 'README.md');
+  if (existsSync(readme) && !readFileSync(readme, 'utf8').includes('claude-code-saas-starter/generate')) { console.log(c.d('Already set up as your own project. Nothing to do.')); return; }
+  const dry = flags['dry-run']; const done = [];
+  for (const p of PAGE_ONLY) { const full = join(ROOT, p); if (existsSync(full)) { if (!dry) rmSync(full, { recursive: true, force: true }); done.push('remove ' + p); } }
+  const assets = join(ROOT, 'docs/assets'); if (!dry && existsSync(assets) && readdirSync(assets).length === 0) rmSync(assets, { recursive: true });
+  const lic = join(ROOT, 'LICENSE');
+  if (existsSync(lic) && readFileSync(lic, 'utf8').includes('Ali Sheikh')) { if (!dry) { writeFileSync(join(ROOT, 'TEMPLATE-LICENSE'), readFileSync(lic, 'utf8')); rmSync(lic); } done.push('LICENSE -> TEMPLATE-LICENSE (the template credit stays with your copy; pick your own licence)'); }
+  const name = ROOT.split(/[\\/]/).filter(Boolean).pop();
+  if (!dry) writeFileSync(readme, `# ${name}\n\nWhat it does: Unknown (kickoff fills this in).\n\n## Run it\n\nCommands live in \`CLAUDE.md\` once the stack is chosen. \`node scripts/kit.mjs status\` shows where the project stands.\n\n---\n\nStarted from [Claude Code SaaS Starter](https://github.com/threadali/claude-code-saas-starter).\n`);
+  done.push('README.md -> a short README for your own product');
+  for (const d of done) console.log((dry ? c.d('  would ') : c.g('  ✓ ')) + d);
+  console.log(dry ? c.d('Dry run, nothing changed.') : c.g('✓ Template page files removed. This is now your project.'));
+}
+
 function help() {
   console.log(`${c.b('Claude Code SaaS Starter — kit')}
   status [--brief]                     phase, artifacts present/missing per phase, next step
@@ -397,8 +419,9 @@ function help() {
   secrets [--staged|--history]         scan files, staged changes or git history for secrets
   registry sync                        refresh per-skill file lists (template maintainers)
   set-upstream <owner/repo> [--ref main]   (override the skills source; KIT_UPSTREAM env also works)
-  prune-library                        keep only the index; skill bodies download on demand`);
+  prune-library                        keep only the index; skill bodies download on demand
+  init-project [--dry-run]             remove the template's GitHub page files and give you your own README`);
 }
 
-const cmds = { status: cmdStatus, hooks: cmdHooks, get: cmdGet, doctor: cmdDoctor, skills: cmdSkills, scaffold: cmdScaffold, secrets: cmdSecrets, 'set-upstream': cmdSetUpstream, 'prune-library': cmdPrune, registry: () => pos[1] === 'sync' ? cmdRegistrySync() : help(), help };
+const cmds = { status: cmdStatus, hooks: cmdHooks, get: cmdGet, doctor: cmdDoctor, skills: cmdSkills, scaffold: cmdScaffold, secrets: cmdSecrets, 'set-upstream': cmdSetUpstream, 'prune-library': cmdPrune, 'init-project': cmdInitProject, registry: () => pos[1] === 'sync' ? cmdRegistrySync() : help(), help };
 await (cmds[pos[0]] || help)();

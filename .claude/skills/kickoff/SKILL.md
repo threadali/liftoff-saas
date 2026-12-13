@@ -32,6 +32,10 @@ side-by-side decision review in step 5.
   `node scripts/kit.mjs prune-library` (keeps only the index; skills download fresh on demand from the
   pinned template repo — never ask the user for an owner/repo). It refuses to run inside the template
   itself (its git origin is the template repo); then just continue.
+- Then run `node scripts/kit.mjs init-project`: it removes the files that only serve the template's
+  GitHub page (its README, images, contribution and issue files), keeps the template credit as
+  `TEMPLATE-LICENSE`, and writes a short README for the user's product. Later, ask which licence
+  they want for their own code (MIT, proprietary/all rights reserved, or another) and add it.
 - If application code already exists, this is an
   **adoption**: audit first (actual language, framework, data stores, auth, tenancy, commands,
   deploy) and record verified facts in `project.yml`. Do not re-decide what already exists unless
