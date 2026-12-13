@@ -1,0 +1,54 @@
+# Analytics pitfalls and test checklist
+
+## Pitfalls
+1. **Counting events instead of tenants.** One busy user inflates "activation". Count distinct tenants.
+2. **Tenant id from the client.** A forged payload pollutes another tenant's data. Derive on server.
+3. **Revenue from events.** Retries and refunds make event revenue wrong. Use billing records.
+4. **Renamed events.** Dashboards silently go flat. Version the plan, retire old names with a date.
+5. **PII in properties.** Emails and free text leak into a vendor and break deletion requests.
+6. **No deletion path.** You cannot honour a request if you cannot find the subject's rows.
+7. **Staff and test traffic in metrics.** Exclude impersonation, internal tenants and seed data (flag the tenants).
+8. **Timezones.** Store UTC; define "day" and "week" boundaries once; label dashboards.
+9. **Survivorship in retention.** Include churned tenants in the denominator.
+10. **Percent on tiny samples.** Show counts and a small-sample note.
+11. **Ad-blocked client events** treated as complete. Compare against server-side counts.
+12. **Vanity metrics** (page views, signups) steering decisions instead of activation and retention.
+13. **Experiment peeking.** Stopping when the chart looks good gives false winners.
+14. **Dashboards without a source or date.** Nobody can tell if they are stale.
+15. **Unbounded growth.** Set retention for raw events (for example 13 months, decide with the owner) and roll up.
+
+## Test checklist
+Unit
+- [ ] `track()` rejects unknown events and missing required properties.
+- [ ] Properties containing blocked keys (email, password, token) are rejected or stripped.
+- [ ] Consent off means client events are not sent.
+Integration
+- [ ] Each critical event (signup, activation, invite, upgrade, cancel, core action) is written once after the action; a retry does not duplicate (same `event_id`).
+- [ ] A failed business action writes no event.
+- [ ] Outbox row is created in the same transaction; killing the worker mid-send loses nothing.
+Cross-tenant negatives
+- [ ] Logged in as tenant A, the usage endpoint returns zero rows of tenant B even when passing B's id in query or body.
+- [ ] Event with a forged `tenant_id` in the payload is stored under A (session value) or rejected.
+- [ ] Cache and export files for A never contain B's rows (run both tenants in sequence).
+- [ ] Staff cross-tenant reporting needs the staff role and leaves an audit entry.
+Data quality
+- [ ] Daily check job flags a zero-count critical event.
+- [ ] Billing reconciliation script prints paying tenants and MRR from both sources, difference shown.
+Privacy
+- [ ] Deleting a user removes or anonymises their analytics rows and triggers the vendor deletion call.
+- [ ] No event property in the sample export matches an email or phone pattern.
+Docs
+- [ ] The tracking plan lists every event found by grepping the code for `track(`; no extras either way.
+
+## Review questions before sign-off
+1. If this dashboard number surprised the owner, could they trace it to rows in under 10 minutes?
+2. If one vendor disappeared tomorrow, what would be lost?
+3. Which event would hurt most if it silently stopped firing, and is it monitored?
+4. Does any property let a reader identify a person who has not consented?
+5. Is there at least one decision this data has already changed? If not, trim events.
+
+## Quick cleanup routine (quarterly)
+- List events with no query using them in 90 days; propose retiring them (needs owner approval).
+- Check the share of events from client versus server; investigate big shifts.
+- Re-read consent text against what is actually sent.
+- Verify retention jobs actually delete (count rows older than the retention limit; expect zero).
