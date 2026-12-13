@@ -66,3 +66,12 @@ Docs
 - Test run output for the event and cross-tenant tests, exactly as printed.
 - The reconciliation printout with the date and both sources.
 - A screenshot of one dashboard showing its source and as-of line.
+
+## Minimal acceptance run (do this by hand once)
+1. Create a fresh test tenant and a second one.
+2. Sign up, create the first project, invite a user, perform the core action in tenant A.
+3. Open the events table or dashboard: expect each step exactly once, all with tenant A's id.
+4. Repeat one step with a refresh or a retry: expect no duplicate.
+5. Switch to tenant B: expect none of A's rows visible anywhere, including exports.
+6. Cancel the test subscription in the provider's test mode: expect the revenue snapshot to change the next day.
+7. Delete the test user: expect their analytics rows gone or anonymised.
