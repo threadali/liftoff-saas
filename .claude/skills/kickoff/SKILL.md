@@ -47,6 +47,16 @@ if they don't appear yet, read their SKILL.md files directly from `.claude/skill
 Ask at most 8 questions in one batch, skip anything already answered. Produce the product
 brief and a short PRD. Mark gaps `Unknown`.
 
+## 2a. Growth level (one plain question)
+Ask: **"Who pays: one person, or a team/company?"** and, if team or company: **"Will big customers need
+SSO, dedicated data or a data region?"** Set `project.yml -> level`:
+- **Solo**: one person pays. Personal accounts, but every user still gets a hidden one-member workspace
+  from day one, so adding teams later is easy.
+- **Teams**: a team or company pays. Organisations with members, roles and invites.
+- **Enterprise**: large customers need SSO, their own data space, a data region or audit trails.
+Say it in one sentence each, recommend the lowest level that is true today, and note that moving up
+later is a planned step (tenancy-architect `references/growth-levels.md`).
+
 ## 2b. How much should I pause for you?
 Ask once and set `project.yml → review_mode`: **full** (approve every decision + independent agent
 reviews), **lean** (approve at phase boundaries and risky changes — default), **solo** (no pauses;
@@ -59,7 +69,7 @@ expected tenants and data volume at launch and in 2 years, real-time needs, AI f
 offline/mobile needs, integrations. These feed the next three skills.
 
 ## 4. Decide (each skill writes a draft, not a final)
-1. `tenancy-architect` → tenancy model + tenant resolution.
+1. `tenancy-architect` → tenancy model + tenant resolution, matched to the level from 2a.
 2. `data-architect` → data store **categories** per workload, system of record, sync strategy.
 3. `stack-selector` → researched, dated, concrete choices for every layer, including the
    products that fill each data category.

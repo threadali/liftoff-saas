@@ -13,6 +13,13 @@ Tenant safety comes first in this kit: a leak between customers is the one bug y
 - **Row-level security (RLS)**: the database itself filters rows by the current tenant.
 - **Noisy neighbour**: one tenant's load slowing the others. **Tenant resolution**: mapping a request to a tenant.
 
+## Growth level (read first)
+The level in `project.yml` (solo, teams, enterprise) sets how much of this skill applies; see
+`references/growth-levels.md`. **Solo**: personal accounts, but every user still gets a hidden
+one-member account from day one; skip steps 3-5 below and just scope data by account id. **Teams**:
+the full procedure, pooled with RLS by default. **Enterprise**: add isolation options (schema or
+database per tenant), SSO/SCIM, data residency and audit. Upgrade path and migration notes are in the reference.
+
 ## Procedure
 1. **Is it multi-tenant at all?** Ask: only our own company (internal tool), our clients log in
    (client portal), or other businesses sign up and pay (SaaS)?
@@ -44,6 +51,7 @@ Tenant safety comes first in this kit: a leak between customers is the one bug y
 - Support/admin cross-tenant access is a separate audited path, never a bypass flag.
 
 ## Load more
+- `references/growth-levels.md`: when setting or changing the level, or planning Solo to Teams to Enterprise.
 - `references/model-comparison.md`: when choosing or defending the model, or when a customer asks for isolation.
 - `references/isolation-patterns.md`: when writing the enforcement code (examples for 3 stacks).
 - `references/lifecycle-and-tests.md`: when designing tenant create/suspend/delete and the test suite, or reviewing a PR.

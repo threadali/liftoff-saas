@@ -16,6 +16,10 @@ paths:
   - "**/cache/**"
 ---
 # Tenant isolation (applies whatever tenancy model project.yml records)
+This full rule set applies at **Teams** and **Enterprise** (`project.yml -> level`). At **Solo** the
+only rule is: scope every read and write by the account id from the session (each user has a hidden
+one-member account). Moving up a level turns the rest on; see tenancy-architect `references/growth-levels.md`.
+
 - Resolve the tenant once, from the verified session/token, into a request-scoped context.
   Never from the request body, a query param alone, or a client header without verification.
 - Every read/write of tenant-owned data is scoped by that context. Prefer enforcement in the
