@@ -30,9 +30,12 @@
         "business idea",
         "app idea"
       ],
-      "description": "Turn a SaaS idea into a short product brief - problem, target customer, value, competitors, pricing hypothesis, success metrics and riskiest assumptions. Use at project start or when scope or audience is unclear.",
+      "description": "Turn a SaaS idea into a short product brief with a PROCEED / PIVOT / KILL verdict - problem, customer, value, competitors, pricing hypothesis, success metrics, riskiest assumptions and cheap tests. Use at project start, before committing build time, or when scope or audience is unclear.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/assumption-tests.md",
+        "references/competitor-research.md",
+        "references/validation-playbook.md"
       ]
     },
     {
@@ -53,9 +56,12 @@
         "current process",
         "map the process"
       ],
-      "description": "Write a lean PRD with numbered requirements, user stories, acceptance criteria and non-functional requirements (security, performance, tenancy, compliance), traceable to features and tests. Use after discovery or when a feature needs a spec.",
+      "description": "Write a lean PRD with numbered requirements (REQ-###), user stories, Given/When/Then acceptance criteria, non-functional requirements (tenancy, security, performance, privacy, accessibility), user flows and an MVP cut, traceable to features and tests. Use after discovery or when a feature needs a spec.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/flows-and-traceability.md",
+        "references/nfr-checklist.md",
+        "references/writing-requirements.md"
       ]
     },
     {
@@ -78,9 +84,12 @@
         "clients log in",
         "internal tool"
       ],
-      "description": "Decide whether the app needs multi-tenancy (internal tool, client portal or SaaS) and design the model (shared, schema-per-tenant, database-per-tenant or hybrid), tenant resolution and isolation enforcement, explained side by side. Use when starting a SaaS, adding enterprise/regulated customers, or when isolation, noisy neighbours or per-tenant data residency come up.",
+      "description": "Decide whether the app needs multi-tenancy (internal tool, client portal or SaaS) and design the model (shared, schema-per-tenant, database-per-tenant or hybrid), tenant resolution and isolation enforcement, explained side by side. Use when starting a SaaS, adding enterprise/regulated customers, or when isolation, noisy neighbours, per-tenant data residency or tenant lifecycle (suspend, export, delete) come up.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/isolation-patterns.md",
+        "references/lifecycle-and-tests.md",
+        "references/model-comparison.md"
       ]
     },
     {
@@ -102,9 +111,12 @@
         "warehouse",
         "store"
       ],
-      "description": "Decide which data store categories a SaaS needs (relational, document, key-value, wide-column, graph, search, vector, time-series, analytical, cache), which one is the system of record, and how they stay in sync - side by side, before picking products. Use for data modeling, adding a new kind of store, or when one database stops fitting a workload.",
+      "description": "Decide which data store categories a SaaS needs (relational, document, key-value, wide-column, graph, search, vector, time-series, analytical, cache), which is the system of record, how stores stay in sync, and how entities are modeled - side by side, before picking products. Use for data modeling, adding a new kind of store, retention/audit design, or when one database stops fitting a workload.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/lifecycle-and-governance.md",
+        "references/modeling-patterns.md",
+        "references/store-categories.md"
       ]
     },
     {
@@ -128,9 +140,12 @@
       "requires": [
         "data-architect"
       ],
-      "description": "Research and recommend a concrete, current tech stack for every layer of a SaaS from the project's own constraints, with live web research, a scored side-by-side comparison and at least one clear recommendation. Use when choosing or re-evaluating any framework, database product, host, auth, billing or AI provider.",
+      "description": "Research and recommend a concrete, current tech stack for every layer of a SaaS from the project's own constraints, with live web research, a weighted side-by-side comparison, dated sources and one clear recommendation. Use when choosing or re-evaluating any framework, database product, host, auth, billing, email, storage, queue or AI provider.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/explain-to-owner.md",
+        "references/layer-questions.md",
+        "references/research-method.md"
       ]
     },
     {
@@ -153,9 +168,12 @@
         "passkey",
         "invite"
       ],
-      "description": "Implement authentication and identity for a multi-tenant SaaS - signup, login, sessions, MFA, passwordless, social login, enterprise SSO, invitations and account recovery. Use when building or changing any login, session or identity flow.",
+      "description": "Implement authentication and identity for a multi-tenant SaaS - signup, login, sessions, MFA, passkeys, social login, enterprise SSO/SCIM, invitations, account recovery and API keys. Use when building or changing any login, session, token or identity flow, or when a customer asks for SSO.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/decision-guide.md",
+        "references/patterns.md",
+        "references/security-and-tests.md"
       ]
     },
     {
@@ -174,9 +192,11 @@
         "who can",
         "policy"
       ],
-      "description": "Design and implement authorization - roles, permissions, RBAC/ABAC, resource ownership, plan entitlements and policy checks per tenant. Use when adding roles, protecting endpoints, or deciding who can do what.",
+      "description": "Design and implement authorization - roles, permissions, RBAC/ABAC, resource ownership and sharing, plan entitlements, custom roles, impersonation and policy checks per tenant. Use when adding roles, protecting endpoints or screens, or deciding who can do what.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/implementation.md",
+        "references/models-and-matrix.md"
       ]
     },
     {
@@ -197,9 +217,12 @@
         "api key",
         "sdk"
       ],
-      "description": "Design consistent, versioned, tenant-safe APIs - resource naming, contracts/schemas, pagination, errors, idempotency, rate limits and docs. Use when adding or changing endpoints, public APIs or SDK surfaces.",
+      "description": "Design consistent, versioned, tenant-safe APIs - style choice (REST, RPC, GraphQL), resource naming, contracts and schemas, pagination, filtering, errors, idempotency, rate limits, API keys, webhooks hooks and docs. Use when adding or changing endpoints, public APIs, SDK surfaces or internal service contracts.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/conventions-and-patterns.md",
+        "references/review-and-tests.md",
+        "references/style-and-contract.md"
       ]
     },
     {
@@ -217,9 +240,12 @@
         "rename column",
         "zero downtime"
       ],
-      "description": "Write and run safe schema and data migrations across environments and tenants - expand/contract, backfills, zero-downtime changes, rollback plans. Use for any schema change, data backfill or migration across many tenant databases or schemas.",
+      "description": "Write and run safe schema and data migrations across environments and tenants - expand/migrate/contract, zero-downtime changes, batched backfills, lock-aware DDL, rollback plans and many-tenant runners. Use for any schema change, data backfill, index build, rename, type change or migration across tenant schemas or databases.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/backfills-and-data-migrations.md",
+        "references/many-tenants-and-rollback.md",
+        "references/zero-downtime-recipes.md"
       ]
     },
     {
@@ -240,9 +266,12 @@
         "landing",
         "accessibility"
       ],
-      "description": "Set up and apply a SaaS design system - tokens, components, layout shells (app, settings, billing, admin), empty/loading/error states, accessibility and a non-generic visual direction. Use when building UI, choosing a component library or reviewing how the product looks.",
+      "description": "Set up and apply a SaaS design system - design direction, tokens, components, layout shells (auth, app, settings, billing, admin), data-view states, forms, tables, accessibility and responsive behaviour - with a non-generic visual identity. Use when building UI, choosing a component library, or reviewing how the product looks and feels.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/accessibility-and-review.md",
+        "references/components-and-shells.md",
+        "references/direction-and-tokens.md"
       ]
     },
     {
@@ -261,9 +290,12 @@
         "checklist",
         "sample data"
       ],
-      "description": "Build signup-to-value onboarding for a SaaS - tenant creation, trial, invites, setup checklist, sample data and activation tracking. Use when designing first-run experience, trials or activation.",
+      "description": "Build signup-to-value onboarding for a SaaS - activation event, tenant creation, trials, invites, setup checklist, sample data, lifecycle messages, empty states and activation tracking. Use when designing first-run experience, trials, invites, or fixing sign-up drop-off.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/activation-and-journey.md",
+        "references/measurement-and-experiments.md",
+        "references/tenant-and-trial-mechanics.md"
       ]
     },
     {
@@ -287,9 +319,12 @@
         "dunning",
         "tax"
       ],
-      "description": "Implement SaaS billing - plans, pricing models (flat, per-seat, usage/metered, hybrid), checkout, subscriptions, trials, proration, dunning, invoices, tax and entitlements, with secure webhooks. Use for anything involving payments, plans or limits.",
+      "description": "Implement SaaS billing - plans, pricing models (flat, per-seat, usage/metered, hybrid), checkout, subscriptions, trials, proration, dunning, invoices, tax, refunds and entitlements, with secure idempotent webhooks and nightly reconciliation. Use for anything involving payments, plans, limits or customer billing screens.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/lifecycle-and-webhooks.md",
+        "references/pricing-and-provider.md",
+        "references/testing-and-pitfalls.md"
       ]
     },
     {
@@ -317,9 +352,12 @@
         "reminder",
         "report"
       ],
-      "description": "Design queues, workers, scheduled jobs and event processing that are idempotent, retry-safe, tenant-aware and observable. Use for emails, imports, exports, webhooks, AI processing, reports or anything slow or async.",
+      "description": "Design queues, workers, scheduled jobs, workflows and event processing that are idempotent, retry-safe, tenant-aware, fair and observable. Use for emails, imports, exports, webhooks, AI processing, reports, billing syncs, cron-style tasks or anything slow, async or that must survive a restart.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/queue-options-and-design.md",
+        "references/reliability-and-ops.md",
+        "references/tests-and-pitfalls.md"
       ]
     },
     {
@@ -338,9 +376,12 @@
         "unsubscribe",
         "in-app"
       ],
-      "description": "Build transactional email, in-app, push and chat notifications with templates, preferences, deliverability and tenant branding. Use when sending any message to users.",
+      "description": "Build transactional email, in-app, push, SMS and chat notifications with templates, preferences, digests, deliverability, consent and tenant branding. Use when sending any message to users, designing a notification center, or fixing emails landing in spam.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/channels-and-delivery.md",
+        "references/templates-and-preferences.md",
+        "references/testing-and-compliance.md"
       ]
     },
     {
@@ -360,9 +401,12 @@
         "download",
         "pdf"
       ],
-      "description": "Handle uploads, downloads and generated files securely - object storage layout per tenant, signed URLs, size/type validation, scanning, image processing, quotas and retention. Use for avatars, attachments, imports, exports or any user files.",
+      "description": "Handle uploads, downloads and generated files securely - object storage layout per tenant, signed URLs, size/type validation, malware scanning, image/document processing, quotas, exports, retention and deletion. Use for avatars, attachments, imports, exports, invoices, media or any user-provided or generated file.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/layout-and-uploads.md",
+        "references/lifecycle-and-tests.md",
+        "references/security-and-serving.md"
       ]
     },
     {
@@ -394,9 +438,12 @@
         "xero",
         "api integration"
       ],
-      "description": "Build third-party integrations (OAuth connections, API clients, imports/sync) and outbound webhooks for customers - secure, retryable and tenant-isolated. Use when connecting external services or letting customers subscribe to events.",
+      "description": "Build third-party integrations (OAuth connections, API clients, imports/sync, marketplaces) plus inbound and outbound webhooks for customers - signed, replay-safe, retryable, SSRF-safe and tenant-isolated. Use when connecting external services, receiving provider events, or letting customers subscribe to events.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/inbound-integrations.md",
+        "references/security-and-tests.md",
+        "references/webhook-receiving-and-sending.md"
       ]
     },
     {
@@ -414,9 +461,12 @@
         "impersonate",
         "internal tool"
       ],
-      "description": "Build the internal back office - tenant lookup, plan overrides, support impersonation with audit, feature flag control, usage and health views. Use when support or operations need tooling.",
+      "description": "Build the internal back office safely - staff identity and roles, tenant lookup, support impersonation with audit, plan and limit overrides, feature flag control, usage and health views, dangerous-action guards. Use when support or operations need tooling, or before giving staff any cross-tenant access.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/architecture-options.md",
+        "references/impersonation-and-overrides.md",
+        "references/staff-access-and-audit.md"
       ]
     },
     {
@@ -434,9 +484,12 @@
         "a/b",
         "canary"
       ],
-      "description": "Add feature flags for gradual rollout, per-tenant beta access, kill switches and experiments, with cleanup. Use when shipping risky changes, betas, A/B tests or plan-gated features.",
+      "description": "Add feature flags for gradual rollout, per-tenant beta access, ops kill switches and experiments, with evaluation rules, a registry and cleanup. Use when shipping risky changes, betas, A/B tests or plan-gated features, or when old flags are piling up.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/evaluation-and-rollout.md",
+        "references/lifecycle-and-cleanup.md",
+        "references/mechanisms-compared.md"
       ]
     },
     {
@@ -463,9 +516,13 @@
         "extract",
         "ai agent"
       ],
-      "description": "Build LLM/AI features into a SaaS - provider abstraction, prompt versioning, retrieval, evaluations, guardrails, per-tenant cost metering and data isolation. Use for any chat, agent, generation, summarization or semantic search feature.",
+      "description": "Build LLM features into a SaaS safely - provider abstraction, prompt versioning, retrieval with tenant isolation, evaluations, guardrails against prompt injection, per-tenant cost metering and privacy. Use for any chat, agent, generation, summarization, extraction or semantic-search feature.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/architecture-and-providers.md",
+        "references/cost-and-privacy.md",
+        "references/evals-and-quality.md",
+        "references/retrieval-and-tenant-safety.md"
       ]
     },
     {
@@ -486,9 +543,13 @@
         "retention",
         "funnel"
       ],
-      "description": "Instrument product analytics and SaaS business metrics - event taxonomy, activation, retention, MRR, churn, expansion - privacy-safely and per tenant. Use when adding tracking, dashboards or reporting KPIs.",
+      "description": "Instrument product analytics and SaaS business metrics - event taxonomy, tracking plan, activation, retention, MRR, churn, expansion, funnels and experiments - privacy-safely and per tenant. Use when adding tracking, dashboards, KPI reporting or when numbers disagree.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/decision-guide.md",
+        "references/event-taxonomy-and-metrics.md",
+        "references/implementation-patterns.md",
+        "references/pitfalls-and-tests.md"
       ]
     },
     {
@@ -506,9 +567,12 @@
         "flaky",
         "fixture"
       ],
-      "description": "Set up and apply the testing strategy - test pyramid, tooling, fixtures, tenant-isolation and permission tests, E2E for critical journeys, CI gating. Use when setting up tests, writing tests for a feature, or when coverage of critical paths is unknown.",
+      "description": "Set up and apply the testing strategy - test pyramid, tooling, fixtures, tenant-isolation and permission tests, contract and E2E tests for critical journeys, flaky-test policy, CI gating and test-data hygiene. Use when setting up tests, writing tests for a feature, or when coverage of critical paths is unknown.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/decision-guide.md",
+        "references/implementation-patterns.md",
+        "references/pitfalls-and-checklist.md"
       ]
     },
     {
@@ -526,9 +590,12 @@
         "deprecate",
         "remove feature"
       ],
-      "description": "Protect existing features during changes - impact analysis, preservation registry, regression test selection, before/after comparison and approved deprecations. Use before refactors, redesigns, dependency upgrades or any change to shared code.",
+      "description": "Protect existing features during changes - impact analysis, preservation registry, characterization tests, before/after comparison, dependency upgrades, deprecations and API compatibility. Use before refactors, redesigns, dependency or framework upgrades, data migrations or any change to shared code.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/compatibility-and-upgrades.md",
+        "references/impact-and-preservation.md",
+        "references/pitfalls-and-checklist.md"
       ]
     },
     {
@@ -546,9 +613,12 @@
         "audit",
         "hardening"
       ],
-      "description": "Run a SaaS security audit and threat model - tenant isolation, authn/authz, OWASP risks, secrets, dependencies, headers, rate limits, LLM risks - with prioritized fixes. Use before launch, before big releases, or after security-sensitive changes.",
+      "description": "Run a SaaS security audit and threat model - tenant isolation, authentication and authorization, injection, SSRF, uploads, secrets, dependencies, headers, rate limits, webhooks, admin tooling, LLM risks - with evidence and prioritized fixes. Use before launch, before big releases, after security-sensitive changes, or when a customer sends a security questionnaire.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/findings-pitfalls-and-tests.md",
+        "references/stack-patterns.md",
+        "references/threat-modeling-and-checklist.md"
       ]
     },
     {
@@ -568,9 +638,12 @@
         "index",
         "optimize"
       ],
-      "description": "Measure and improve performance and scalability - budgets, profiling, query/index tuning, caching, load tests, noisy-neighbour controls and capacity planning. Use when something is slow, before launch, or when planning for growth.",
+      "description": "Measure and improve performance and scalability - budgets, profiling, query and index tuning, caching, payload and frontend weight, background work, load tests, noisy-neighbour controls, cost and capacity planning. Use when something is slow, before launch, when a big customer is coming, or when planning for growth.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/measurement-and-load-testing.md",
+        "references/optimization-patterns.md",
+        "references/scaling-decisions-and-pitfalls.md"
       ]
     },
     {
@@ -593,9 +666,13 @@
         "staging",
         "production"
       ],
-      "description": "Set up CI and deployment for the chosen host - fast checks, environments, secrets, migrations, release + rollback, health checks and smoke tests. Supports self-managed servers over SSH (native, Docker optional), managed platforms and serverless. Use when setting up or changing pipelines or deploys.",
+      "description": "Set up CI and deployment for the chosen host - fast checks, environments, secrets, migrations, release and rollback, health checks, smoke tests, preview environments and backups. Covers self-managed servers over SSH, managed platforms, containers and serverless. Use when creating or changing pipelines, deploys or rollback plans.",
       "files": [
         "SKILL.md",
+        "references/environments-and-secrets.md",
+        "references/pipeline-patterns.md",
+        "references/pitfalls-and-checklist.md",
+        "references/release-strategies.md",
         "scripts/backup.sh",
         "scripts/deploy.sh",
         "scripts/health-check.sh",
@@ -626,9 +703,12 @@
         "audit log",
         "runbook"
       ],
-      "description": "Add logging, metrics, tracing, error tracking, uptime checks, alerts, audit logs and runbooks - tenant-aware and privacy-safe. Use when preparing for production, debugging incidents or adding monitoring.",
+      "description": "Add logging, metrics, tracing, error tracking, uptime checks, alerts, SLOs, audit logs and runbooks - tenant-aware and privacy-safe. Use when preparing for production, debugging incidents, adding monitoring, or when users report problems you cannot see.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/audit-and-runbooks.md",
+        "references/logging-and-privacy.md",
+        "references/metrics-slos-alerts.md"
       ]
     },
     {
@@ -651,9 +731,12 @@
         "disaster recovery",
         "dpa"
       ],
-      "description": "Build privacy and compliance into a SaaS - data inventory, retention, user/tenant data export and deletion, consent, subprocessors, DPA, backups and disaster recovery, readiness for common audits. Use when handling personal data, selling to businesses, or preparing for a security questionnaire.",
+      "description": "Build privacy and compliance into a SaaS - data inventory, retention, user and tenant data export and deletion, consent, subprocessors, DPA, security questionnaires, backups and disaster recovery, audit readiness. Use when handling personal data, selling to businesses, preparing for a questionnaire or an audit, or entering a new region.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/audit-readiness-and-questionnaires.md",
+        "references/data-inventory-and-retention.md",
+        "references/rights-requests-and-consent.md"
       ]
     },
     {
@@ -672,9 +755,12 @@
         "stakeholder",
         "version"
       ],
-      "description": "Prepare releases and keep documentation true - changelog, release notes for users, executive status report, roadmap and feature status updates, version tagging. Use before a release, at sprint end, or when stakeholders need a progress update.",
+      "description": "Prepare releases and keep documentation true - changelog, user release notes, executive status report, roadmap and feature status updates, versioning, launch checklist, deprecation notices and in-app announcements. Use before a release, at sprint end, at first launch, or when stakeholders need a progress update.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "references/changelog-and-versioning.md",
+        "references/communication-and-notes.md",
+        "references/launch-and-release-checklists.md"
       ]
     }
   ],
