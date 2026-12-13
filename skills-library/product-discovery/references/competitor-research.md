@@ -58,3 +58,24 @@ Record as a hypothesis in `product/02-strategy/pricing.md`; billing implementati
 - [ ] Every row has a source and date, or `Unknown`.
 - [ ] One positioning sentence and one named gap, confirmed by a customer conversation.
 - [ ] Pricing hypothesis recorded with the metric chosen and why.
+
+## Worked example of a gap statement (illustrative)
+"Rival tools target teams of 50+ and need weeks of setup (source, date). Interviewees with 3-10
+staff said setup time was the reason they kept a spreadsheet (5 of 8). Our gap: five-minute
+setup for small teams, with exports so they are never locked in."
+Notice: the gap names a segment, a measurable pain, and where the evidence came from.
+
+## Substitute analysis questions
+- What does the customer do at the exact moment of the problem?
+- What does the substitute cost in time, errors and money per month?
+- What would make them stop using it (trigger events: audit, hiring, growth, a mistake)?
+- What do they lose by switching (history, habits, integrations)? Plan an import path early.
+
+## Platform-risk check
+- Does a big platform they already use offer a "good enough" version? Note its release notes (dated).
+- Is your product a feature or a product? A feature survives only with a niche, data advantage or workflow depth.
+- Are you dependent on one API owner who could change terms? Record it as a risk.
+
+## Reporting format
+End the research with five lines: top three rivals, the substitute that matters most, the gap,
+the risk, and what you could not verify. Keep the full table in an appendix of the brief.

@@ -61,3 +61,19 @@ Status uses the repo's fixed words: Planned, In progress, Completed, Blocked, De
 - [ ] Results are dated and linked; failures are written down, not softened.
 - [ ] The verdict cites results, not feelings.
 - [ ] Surviving assumptions feed `requirements-prd` as stated constraints.
+
+## Worked example: AI quality assumption (illustrative)
+Assumption: "The model can extract invoice totals accurately enough to skip human review."
+Test: 30 real-looking invoices, hand-labelled; run the candidate model; count exact matches.
+Pass line written first: at least 95 percent exact and under a set cost per document.
+Result paths: pass -> build with a review screen anyway for low-confidence cases; fail -> keep human
+in the loop and price the product as assisted, not automatic. See `ai-features` for evals.
+
+## Reviewing results as a group
+- Read results aloud against the pass line before discussing causes.
+- For each failed test choose exactly one: change the idea, change the segment, change the price, or kill.
+- Add the decision to `docs/02-architecture/decisions` as an ADR when it changes scope.
+
+## Staleness
+Assumption results age. Mark a date; if the test is older than a few months and the market moved
+(new rival, price change), re-run the cheapest version before a large build decision.

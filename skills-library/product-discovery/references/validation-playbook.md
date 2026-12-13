@@ -55,3 +55,21 @@ If a threshold is missed, the default verdict is PIVOT or KILL, not "test again 
 - [ ] At least one disconfirming finding is listed honestly.
 - [ ] A named first-customer channel exists.
 - [ ] Open questions are at the top of the brief.
+
+## Worked example (illustrative, invented numbers for shape only)
+Idea: scheduling tool for home-visit nurses.
+1. Ten interviews: 7 use a shared sheet plus messaging; 4 missed a visit last month (level 2).
+2. Landing page to a nurse community: 40 sign-ups from one post (level 3, one channel only).
+3. Paid pilot offer at a stated monthly price to 8 agencies: 2 accept (level 4).
+Reading: pain is real, price accepted by a minority. Verdict PIVOT toward the agency size that accepted,
+rerun the pilot offer there. Note what is still `Unknown`: churn, support load, regional rules.
+
+## Reading mixed signals
+- Strong interest, no payment: the problem is real but not budgeted. Find who owns the budget.
+- Payment from one odd segment: investigate before dismissing; it may be your real ICP.
+- Everyone asks for a different feature: you have a horizontal tool; pick one job.
+- Competitors exist and are thriving: that proves demand; your question becomes why switch.
+
+## Record keeping
+Keep an `evidence log` table in the brief: date, source (person role, not name), claim, level, link
+to notes. Private data stays out of the repo: use roles ("clinic owner, 3 locations"), never names.
