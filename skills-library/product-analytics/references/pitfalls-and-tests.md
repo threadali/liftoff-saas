@@ -75,3 +75,5 @@ Docs
 5. Switch to tenant B: expect none of A's rows visible anywhere, including exports.
 6. Cancel the test subscription in the provider's test mode: expect the revenue snapshot to change the next day.
 7. Delete the test user: expect their analytics rows gone or anonymised.
+8. Run the tests from the checklist and paste the printed summary into the report.
+9. Keep the screenshot and printouts with the report, not in chat only.

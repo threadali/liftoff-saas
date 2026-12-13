@@ -59,3 +59,28 @@ the money and permission modules if you have time, and branch coverage as a hint
 | Cross-tenant and permission matrix | Author, reviewed by `code-review` | With every tenant-owned endpoint |
 | E2E critical journey | Author or QA | When the journey is first built |
 | Exploratory checks | A person using the product | Before each release |
+
+## 10. CI gating options
+| Gate | On every PR | Nightly | Before release |
+|---|---|---|---|
+| Lint, types | yes | yes | yes |
+| Unit | yes | yes | yes |
+| Integration (real database) | yes | yes | yes |
+| Cross-tenant and permission suites | yes (cheap, never skip) | yes | yes |
+| E2E critical journeys | only when relevant paths change | full | full on staging |
+| Dependency audit and secret scan | quick scan | full history | yes |
+| Load and performance | no | scheduled | against budget |
+Speed levers: cache dependencies, run suites in parallel shards, run only affected tests on a PR
+(while the nightly runs everything), keep E2E to a handful.
+
+## 11. Tool categories by stack (examples, verify live)
+- JavaScript or TypeScript: the project's native runner for unit and integration, a browser automation tool for E2E, an HTTP assertion helper for API tests.
+- Python: pytest with a database fixture plugin, an HTTP client test helper, a browser automation tool for E2E.
+- PHP, Ruby, Go, Java or .NET: the framework's own test harness first; add a browser tool only for E2E.
+Choose what the framework community defaults to; an unusual tool costs onboarding time.
+
+## 12. Decision record
+Write the chosen shape, tools, commands and the "not tested" list in `tests/qa-plan.md`, and date it. Revisit when escapes (bugs found in production) show the shape is wrong: count them by layer that should have caught them.
+
+## 13. Escape analysis
+For each production bug ask: which layer should have caught it, and why did it not? Add that test first, then fix. Review the list monthly; if most escapes are integration-level, shift effort there.
