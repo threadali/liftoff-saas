@@ -72,3 +72,7 @@ Redesigns change workflows, not only looks. List tasks users complete today and 
 
 ## 12. Example: a framework major upgrade in a multi-tenant app
 Besides the general playbook, re-run: tenant resolution middleware tests, row-level policy tests, session and cookie behaviour (defaults often change), background job serialization, and any code that relies on internals of the framework (monkey patches, private APIs).
+
+## 13. Communication snippets (adapt wording)
+- In-app: "On <date> we are replacing <old way> with <new way>. Nothing changes until then. Here is how to switch: <link>."
+- Email subject: "Action needed by <date>: <thing> is changing". First line says what to do, second says what happens if nothing is done.

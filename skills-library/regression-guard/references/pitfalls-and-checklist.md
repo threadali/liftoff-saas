@@ -73,3 +73,7 @@ through a change request. Do not adjust the test to hide it.
 - [ ] Constraints and indexes present.
 - [ ] Orphan rows query returns zero.
 - [ ] Reports and exports for two sample tenants match their previous output.
+
+## Evidence to keep
+Keep before/after captures in `tests/regression/` or the release folder with dates and the commit ids they came from, so a later question ("did this ever work differently?") has an answer.
+Mark anything not checked as Unknown in the report rather than leaving it out.
