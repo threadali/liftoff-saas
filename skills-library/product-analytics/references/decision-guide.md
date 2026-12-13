@@ -76,3 +76,6 @@ long it would take. If the answer is "we cannot", keep the copy in your own tabl
 - Content users create (documents, messages, prompts) - track that it happened, not what it said.
 - Anything you have no question for. Every event costs maintenance and carries privacy risk.
 - Precise location, device fingerprints or anything used to follow a person across sites.
+
+## 12. Record the decision
+Write the choice, the alternatives you rejected and the date in the project's decision log (ADR from `templates/docs/adr.md`). Add the subprocessor to the list kept by `compliance-privacy` if a hosted service is used, and the review date (suggest 6 months) when you will recheck cost and fit.

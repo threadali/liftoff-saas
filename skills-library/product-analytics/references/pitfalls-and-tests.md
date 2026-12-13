@@ -52,3 +52,17 @@ Docs
 - Check the share of events from client versus server; investigate big shifts.
 - Re-read consent text against what is actually sent.
 - Verify retention jobs actually delete (count rows older than the retention limit; expect zero).
+
+## Failure stories to recognise
+- "Signups doubled" after a release: a duplicate `account_created` fired on page refresh. Fix: fire server-side once, dedupe on `event_id`.
+- "Churn is zero": cancelled subscriptions kept status active until period end and were never re-checked. Fix: snapshot state daily and define churn at the end date.
+- "Retention fell off a cliff": the core action was renamed and the old name stopped firing. Fix: plan changes reviewed, alerts on zero counts.
+- "One huge customer is our growth": a single tenant imported 50,000 records. Fix: cap per-tenant contribution or show median next to totals.
+- "Dashboard disagrees with the invoice": events were used for revenue. Fix: read billing data.
+- "A customer asked what we know about them": no way to list their events. Fix: an export query by `user_id` and `tenant_id`, tested.
+
+## Evidence to attach to the done report
+- Output of the tracking-plan versus code comparison.
+- Test run output for the event and cross-tenant tests, exactly as printed.
+- The reconciliation printout with the date and both sources.
+- A screenshot of one dashboard showing its source and as-of line.

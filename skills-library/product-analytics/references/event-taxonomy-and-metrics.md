@@ -74,3 +74,12 @@ and MRR; most revenue questions (churn, expansion, NRR) are then simple joins be
 - Weekly: activation, weekly active tenants, new MRR, churned MRR. Five numbers, one page.
 - Monthly: cohorts, NRR, reconciliation with billing, data-quality log.
 - Each report states the date range and data cut-off time.
+
+## Deprecating an event
+1. Mark it Deprecated in the plan with a date and the replacement name.
+2. Dual-fire old and new for one full reporting period so charts can be compared.
+3. Remove the old call, keep the row in the plan as Removed with the date. Ids and names are never reused.
+
+## Naming examples to avoid
+- `clicked_button` (says nothing about meaning), `Page View 2` (versioned by accident), `user_signed_up_with_google_on_mobile_v2` (properties belong in properties).
+- Use `account_created` with `method` and `device_class` properties instead.
