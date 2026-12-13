@@ -527,6 +527,43 @@
       ]
     },
     {
+      "id": "content-writing",
+      "phase": "build",
+      "tags": [
+        "content",
+        "copy",
+        "writing",
+        "email",
+        "landing",
+        "blog",
+        "ux-writing"
+      ],
+      "triggers": [
+        "write copy",
+        "copy",
+        "landing page",
+        "email",
+        "onboarding text",
+        "blog",
+        "release notes",
+        "microcopy",
+        "error message",
+        "empty state",
+        "pricing page",
+        "push notification",
+        "tone of voice",
+        "ai slop"
+      ],
+      "description": "Write and review user-facing copy so it sounds like a person and the product, not a template. Covers UI microcopy, error and empty states, emails, landing and pricing pages, docs, blog posts, release notes, push notifications and any AI-generated text shown to users. Use whenever words will reach a customer.",
+      "files": [
+        "SKILL.md",
+        "references/before-after.md",
+        "references/checklist.md",
+        "references/slop-patterns.md",
+        "references/voice-guide.md"
+      ]
+    },
+    {
       "id": "product-analytics",
       "phase": "build",
       "tags": [

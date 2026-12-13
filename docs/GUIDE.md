@@ -122,17 +122,17 @@ Always on (7): **`plain-to-spec`** (everyday words to a precise spec), **`kickof
 **`code-review`**, and the tidy-up pair **`structure-audit`** and **`structure-fix`**. The core working principles (plan before you type,
 smallest working change, stay in scope, prove it) are in `CLAUDE.md`.
 
-The remaining 28 download on demand, by phase:
+The remaining 29 download on demand, by phase:
 
 | Phase | Skills |
 |---|---|
 | **Discover** | `product-discovery` · `requirements-prd` · `tenancy-architect` · `data-architect` · `stack-selector` |
 | **Foundation** | `auth-identity` · `access-control` · `api-design` · `db-migrations` · `ui-design-system` · `onboarding-flows` |
-| **Build** | `billing-subscriptions` · `background-jobs` · `notifications` · `file-storage` · `integrations-webhooks` · `admin-console` · `feature-flags` · `ai-features` · `product-analytics` |
+| **Build** | `billing-subscriptions` · `background-jobs` · `notifications` · `file-storage` · `integrations-webhooks` · `admin-console` · `feature-flags` · `ai-features` · `content-writing` · `product-analytics` |
 | **Quality** | `test-strategy` · `regression-guard` · `security-audit` · `performance-scaling` |
 | **Ship & operate** | `ci-cd-deploy` · `observability` · `compliance-privacy` · `release-docs` |
 
-All 28 live in `skills-library/` in the template repo, which is the source that
+All 29 live in `skills-library/` in the template repo, which is the source that
 installs download from. For when to add or remove skills, see `.claude/skills/skill-manager/SKILL.md`;
 the full list with descriptions is `node scripts/kit.mjs skills list`. Keep **8 or fewer** project
 skills active; the CLI warns above that.
@@ -282,7 +282,7 @@ checkout contains a `.template-root` marker so `prune-library` can never delete 
   `description` saying what and when), add a registry entry (`phase`, `tags`, `triggers`), then run
   `node scripts/kit.mjs registry sync` and `node scripts/kit.mjs doctor`.
 - **Always-on skills** live in `.claude/skills/` (7 today) and are listed in `CORE` in `scripts/kit.mjs`.
-  Everything else lives only in `skills-library/`, so the counts stay "7 always on + 28 on demand".
+  Everything else lives only in `skills-library/`, so the counts stay "7 always on + 29 on demand".
 - **Skills source:** pinned in `skills-library/registry.json` (`upstream`, `ref`); `KIT_UPSTREAM` overrides it.
 - **Hooks:** after changing `.claude/hooks/*.mjs`, pipe sample JSON into them (a blocked command exits 2).
 - **Doc paths:** the numbered folders are defined in `templates/blueprint.json`; update skills, rules and

@@ -25,7 +25,7 @@ folders and skills are decided per project, at runtime, and recorded in `project
 ## Skills (keep the context small)
 - Always installed (7): `kickoff`, `plain-to-spec`, `skill-manager`, the writing-code skills `feature-builder` and
   `code-review`, and `structure-audit` / `structure-fix` (tidy an existing project's folders and docs).
-  Every other skill (28) is listed only as a one-line index in
+  Every other skill (29) is listed only as a one-line index in
   `skills-library/registry.json` and **downloaded fresh when needed**:
   `node scripts/kit.mjs skills suggest "<task>"` → `skills add <id>`.
 - When a request needs expertise no installed skill covers (e.g. "is my site SEO/GEO optimized?"),

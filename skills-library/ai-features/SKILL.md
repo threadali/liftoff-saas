@@ -29,6 +29,7 @@ not felt; cost is metered per tenant.
    unless contract and consent allow; record provider as a subprocessor (`compliance-privacy`).
 9. **Operate** - evals in CI for prompt or model changes; dashboards for quality, latency, cost;
    kill switch via `feature-flags`; fallback when the provider is down.
+10. **User-facing text** - AI-generated text shown to customers passes the `content-writing` checklist (or a small lint for its banned patterns) before it ships.
 
 ## Questions to ask the user (max 3 if you must stop)
 - What is the one task and what happens if the AI is wrong? (changes review step; default: human reviews before anything is sent or saved)
