@@ -62,3 +62,15 @@ Record the choice in the ADR with `tenancy-architect`.
 3. Is there a regulated audience that requires MFA, session timeouts or IP allow-lists?
 4. What happens when a member is removed: sessions, tokens, API keys, shared items?
 5. What is the account-recovery path for a locked-out owner (with identity checks)?
+
+## 8. Recommended defaults (override with evidence)
+- Web app: server session cookie, email + one social login, authenticator-app MFA, passkeys as an option.
+- API: scoped, hashed API keys per tenant; OAuth only if third parties build on you.
+- Enterprise: add OIDC/SAML when the first buyer asks; sell it on a higher plan.
+- Keep an `auth` adapter (interface: `signIn`, `signOut`, `currentUser`, `revokeSessions`) so a managed
+  provider can replace framework auth later without touching feature code.
+
+## 9. Migration notes
+Moving from one provider to another: export users with hashes if the format is portable (verify), or
+migrate lazily at login (verify against old system once, rehash into the new one). Plan the cutover
+with the expand-contract approach from `db-migrations`; keep both paths until traffic proves the new one.

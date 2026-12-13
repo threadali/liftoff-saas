@@ -70,3 +70,17 @@ Laravel: Sanctum for SPA cookie auth or personal access tokens, Fortify for flow
 authorization. Django: `django-allauth` or the project's chosen package for social and MFA (verify the
 package is maintained), `django-axes`-style lockout, DRF token classes only for API clients.
 Verify package names and maintenance live before adopting.
+
+## Step-up authentication (example)
+Store `session.reauthed_at`. Sensitive routes require `now - reauthed_at < 10 minutes`, otherwise return
+a "reauth required" response and let the UI prompt for password, passkey or MFA code. Do it on the
+server; a UI-only prompt is not a control.
+
+## Logout everywhere
+Keep `user.session_version` (integer). Sessions copy it at creation; any mismatch is invalid. Bumping it
+revokes every session at once with a single write. Do the same for API-key epochs when a member is removed.
+
+## Social login (OIDC) callback checklist
+exact redirect URI registered; `state` bound to the browser session; PKCE; verify `iss`, `aud`, `exp`;
+require `email_verified`; match existing user by verified email only after proving control; store the
+provider subject id, not just the email (emails change).

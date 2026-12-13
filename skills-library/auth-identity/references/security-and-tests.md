@@ -66,3 +66,18 @@ Use fake mail and fake identity providers in tests; no real network.
 - Plan for the provider outage case: what degrades, and can existing sessions continue?
 - Document the owner lockout procedure in `docs/` with the identity checks support must do.
 - Privacy: store the minimum profile data; deletion removes identities and tokens (see `compliance-privacy`).
+
+## Example: reuse test (Python / pytest, illustrative)
+```python
+def test_reset_token_single_use(client, user):
+    raw = request_reset(client, user.email)
+    assert client.post("/reset", {"token": raw, "password": "A-new-long-passphrase-1"}).status_code == 200
+    again = client.post("/reset", {"token": raw, "password": "Another-long-passphrase-2"})
+    assert again.status_code in (400, 410)
+    assert not user.reload().check_password("Another-long-passphrase-2")
+```
+
+## Incident playbook (write it before you need it)
+Suspected account takeover: bump session version, force reset, review audit log, notify the user.
+Leaked API key: revoke, list usage since leak, notify tenant owner. Provider breach: rotate secrets,
+invalidate tokens, force re-authentication, tell customers per contract and law.
