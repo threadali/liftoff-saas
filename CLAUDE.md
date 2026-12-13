@@ -1,6 +1,7 @@
 # Project instructions
 
-This repo is built from **Claude Code SaaS Starter**. It ships almost empty on purpose: the stack,
+This repo is built from **Claude Code SaaS Starter**, a SaaS starter template for Claude Code that grows
+with you (`project.yml -> level`: solo, teams, enterprise). It ships almost empty on purpose: the stack,
 folders and skills are decided per project, at runtime, and recorded in `project.yml`.
 
 ## Talking to the user
@@ -11,6 +12,8 @@ folders and skills are decided per project, at runtime, and recorded in `project
   to paste and say why.
 - Ask few questions, offer choices with your recommendation first, and always allow
   "not sure, you decide". When they say that, decide sensibly and say what you picked.
+- Run `plain-to-spec` on any feature request written in everyday words: restate it in precise
+  developer terms, ask at most 3 questions, and wait for a yes before building.
 - "Where are we?", "what's next?" → run `node scripts/kit.mjs status` and explain it in plain words.
 
 ## First run
@@ -20,7 +23,7 @@ folders and skills are decided per project, at runtime, and recorded in `project
   `unknown`, ask or run the matching skill (`stack-selector`, `tenancy-architect`, `data-architect`).
 
 ## Skills (keep the context small)
-- Always installed (6): `kickoff`, `skill-manager`, the writing-code skills `feature-builder` and
+- Always installed (7): `kickoff`, `plain-to-spec`, `skill-manager`, the writing-code skills `feature-builder` and
   `code-review`, and `structure-audit` / `structure-fix` (tidy an existing project's folders and docs).
   Every other skill (28) is listed only as a one-line index in
   `skills-library/registry.json` and **downloaded fresh when needed**:
@@ -51,7 +54,7 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
 - Never claim done without running the relevant check. Show the command and its result.
 - Never commit, print or read secrets (`.env*` except `.env.example`, keys, tokens).
 - Never remove or silently change an existing feature without approval (see rules).
-- Multi-tenant: tenant identity comes only from the verified server-side session; every
+- At level Teams or Enterprise (`project.yml -> level`; at Solo just scope by account id): tenant identity comes only from the verified server-side session; every
   tenant-owned read/write is scoped; cross-tenant tests are required.
 - Production deploys, destructive migrations and data deletion need explicit approval.
 - Prefer small reversible changes. Plan first for anything risky or cross-cutting.

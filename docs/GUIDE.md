@@ -2,10 +2,13 @@
 
 > New here and don't code? Start with the [README](../README.md) instead.
 
-**A lean GitHub template for building multi-tenant SaaS with Claude Code.**
-It picks no stack for you. It ships an index of 28 SaaS skills that download only when a task
-needs them. And it walks you through the tech-stack, tenancy and database decisions, explaining
-the options side by side before anything is final.
+**A SaaS starter template for Claude Code that grows with you: Solo, Teams, Enterprise.**
+It picks no stack for you, brings in expert help only when a feature needs it, and walks you
+through the stack, account and database decisions, explaining the options side by side before
+anything is final. Multi-tenancy is the Teams and Enterprise stage; Solo keeps one hidden account
+per user so you can grow into it without a rewrite.
+
+The sections below are the technical reference.
 
 > Template, not a framework. No application code, no hard-coded stack, no 200 empty folders.
 > Your project starts small and grows only into the parts it needs.
@@ -35,6 +38,10 @@ That keeps it from guessing between near-duplicate options.
 ---
 
 ## Quick start
+
+Install steps for every device (macOS, Linux, Windows PowerShell, CMD, npm) are in the
+[README](../README.md#quick-start). In short: install Claude Code, create `my-saas` from the template,
+`cd my-saas`, run `claude`, type `kickoff`.
 
 ### A. Starting a new SaaS from it
 
@@ -111,7 +118,7 @@ category, auth, billing, email, storage, search, AI, hosting, CI, observability,
 
 ## The skills
 
-Always on (6): **`kickoff`**, **`skill-manager`**, the writing-code pair **`feature-builder`** and
+Always on (7): **`plain-to-spec`** (everyday words to a precise spec), **`kickoff`**, **`skill-manager`**, the writing-code pair **`feature-builder`** and
 **`code-review`**, and the tidy-up pair **`structure-audit`** and **`structure-fix`**. The core working principles (plan before you type,
 smallest working change, stay in scope, prove it) are in `CLAUDE.md`.
 
@@ -274,8 +281,8 @@ checkout contains a `.template-root` marker so `prune-library` can never delete 
 - **Add a skill:** create `skills-library/<id>/SKILL.md` (frontmatter `name` = folder name, a one-line
   `description` saying what and when), add a registry entry (`phase`, `tags`, `triggers`), then run
   `node scripts/kit.mjs registry sync` and `node scripts/kit.mjs doctor`.
-- **Always-on skills** live in `.claude/skills/` (6 today) and are listed in `CORE` in `scripts/kit.mjs`.
-  Everything else lives only in `skills-library/`, so the counts stay "6 always on + 28 on demand".
+- **Always-on skills** live in `.claude/skills/` (7 today) and are listed in `CORE` in `scripts/kit.mjs`.
+  Everything else lives only in `skills-library/`, so the counts stay "7 always on + 28 on demand".
 - **Skills source:** pinned in `skills-library/registry.json` (`upstream`, `ref`); `KIT_UPSTREAM` overrides it.
 - **Hooks:** after changing `.claude/hooks/*.mjs`, pipe sample JSON into them (a blocked command exits 2).
 - **Doc paths:** the numbered folders are defined in `templates/blueprint.json`; update skills, rules and

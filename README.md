@@ -2,8 +2,8 @@
 
 # Claude Code SaaS Starter
 
-**A Claude Code template for building a multi-tenant SaaS with AI.**
-28 on-demand SaaS skills · no hard-coded stack · tenant isolation, billing, auth and CI/CD built in.
+**A SaaS starter template for Claude Code that grows with you: Solo, Teams, Enterprise.**
+Any stack, safety built in, and expert help that appears only when you need it.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)](https://github.com/threadali/claude-code-saas-starter/generate)
@@ -13,76 +13,144 @@
 
 </div>
 
+## Why I built this
+
+I have built 50+ SaaS businesses, studied Claude Code in depth and worked with 100+ AI developers
+and automation engineers. I kept seeing the same mistakes: a stack picked in five minutes, user
+accounts that could not become teams later, secrets pushed to git, and "done" with nothing run.
+This template is how I avoid them. You describe your idea in plain words; Claude does the rest.
+
+## What you get
+
+- **It grows with you.** Start Solo (one person pays), move to Teams (workspaces, members, roles,
+  invites), then Enterprise (SSO, dedicated data, data region, audit). Each step is planned, so you
+  never rebuild from scratch.
+- **Any stack.** Nothing is pre-chosen. Claude researches options for your product and shows them
+  side by side, with monthly cost, before anything is final.
+- **Fast and light.** Expert help (billing, auth, jobs, security, deploys) appears when a feature
+  needs it, so Claude stays quick and focused.
+- **Safety built in.** It stops leaked passwords, force-pushes, production deploys and risky
+  database commands before they happen. "Done" means the checks actually ran.
+- **You speak plainly.** Say what you want in everyday words; Claude restates it as a precise spec
+  and waits for your yes before building.
+- **Your folders grow with the project.** Nothing is created until you need it.
+
 ## Quick start
 
+Requirements: a Claude Pro, Max, Team or Enterprise plan, or a Console account (the free plan does not
+include Claude Code); Node.js 18+; Git (Git for Windows on Windows).
+Details: [official setup guide](https://code.claude.com/docs/en/setup).
+
+<details open>
+<summary><b>macOS / Linux / WSL</b></summary>
+
 ```bash
+# 1. Install Claude Code (Homebrew alternative: brew install --cask claude-code)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# 2. Get the template (with the GitHub CLI)
 gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+# without gh:
+git clone --depth 1 https://github.com/threadali/claude-code-saas-starter my-saas
+cd my-saas && rm -rf .git && git init && cd ..
+
+# 3. Start
 cd my-saas
-claude        # then type: kickoff
+claude          # then type: kickoff
 ```
+</details>
 
-Claude interviews you in plain words, recommends a stack, explains every choice side by side,
-and builds only after you approve. No terminal skills needed. Requirements:
-[Claude Code](https://code.claude.com/docs/en/overview), Node.js 18+, git. It also works in the
+<details>
+<summary><b>Windows PowerShell</b></summary>
+
+```powershell
+# 1. Install Claude Code (WinGet alternative: winget install Anthropic.ClaudeCode)
+irm https://claude.ai/install.ps1 | iex
+
+# 2. Get the template (with the GitHub CLI)
+gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+# without gh:
+git clone --depth 1 https://github.com/threadali/claude-code-saas-starter my-saas
+cd my-saas; Remove-Item -Recurse -Force .git; git init; cd ..
+
+# 3. Start
+cd my-saas
+claude          # then type: kickoff
+```
+</details>
+
+<details>
+<summary><b>Windows CMD</b></summary>
+
+```bat
+:: 1. Install Claude Code
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+
+:: 2. Get the template (with the GitHub CLI)
+gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+:: without gh:
+git clone --depth 1 https://github.com/threadali/claude-code-saas-starter my-saas
+cd my-saas && rmdir /s /q .git && git init && cd ..
+
+:: 3. Start
+cd my-saas
+claude
+:: then type: kickoff
+```
+</details>
+
+<details>
+<summary><b>npm (any OS)</b></summary>
+
+```bash
+# 1. Install Claude Code (Node 18+, never use sudo)
+npm install -g @anthropic-ai/claude-code@latest
+
+# 2. Get the template, no git history
+npx degit threadali/claude-code-saas-starter my-saas
+
+# 3. Start
+cd my-saas
+claude          # then type: kickoff
+```
+</details>
+
+Claude asks one plain question first (who pays: one person, or a team or company?), then interviews you
+about your idea, recommends a stack, and builds only after you approve. No terminal skills needed. It also works in the
 Claude desktop app and at [claude.ai/code](https://claude.ai/code).
-
-## Why this template
-
-- **No stack is hard-coded.** The stack, tenancy model and database are researched for *your*
-  product, dated, and shown side by side before anything is final.
-- **Small context.** 6 skills are always on; the remaining 28 are one-line index entries that download
-  fresh only when a feature needs them.
-- **Guardrails that run.** Hooks block secrets, force-pushes, production deploys and destructive
-  SQL. Done means the checks actually ran.
-- **Grows with the project.** Folders come from an optional menu, created only when needed.
 
 ## From idea to launched SaaS
 
 1. **Discovery (about 5 minutes).** A plain-language interview ending in an honest
-   PROCEED / PIVOT / KILL read on the idea. "You decide" is always a valid answer.
-2. **Architecture, explained first.** Tenancy (shared, schema, database, hybrid), data stores,
-   billing, AI and hosting, each with a recommendation, an alternative and a monthly cost.
-3. **Build, feature by feature.** Plan, tests first, code, verification, docs. The right expert
-   skill (billing, jobs, integrations, AI) downloads only when needed.
-4. **Harden and launch.** Security audit, cross-tenant tests, backups, monitoring, a staging to
-   production pipeline with rollback, and a launch checklist backed by evidence.
-
-## What it covers
-
-Multi-tenancy and isolation tests · auth, SSO, MFA, teams · roles and plan entitlements ·
-subscription billing with signed webhooks · onboarding · email and notifications · integrations ·
-background jobs · AI features with cost limits · admin console · feature flags · analytics · API
-design, uploads, migrations · security audit and privacy · CI/CD, observability, releases ·
-SEO and GEO plugins on request.
+   proceed / pivot / stop read on the idea. "You decide" is always a valid answer.
+2. **Architecture, explained first.** Accounts and data separation, data storage, billing, AI and
+   hosting, each with a recommendation, an alternative and a monthly cost.
+3. **Build, feature by feature.** Plan, tests first, code, check, docs.
+4. **Harden and launch.** Security review, backups, monitoring, a safe staging-to-production
+   release with rollback, and a launch checklist backed by evidence.
 
 ## Things you can say
 
 | You say | Claude does |
 |---|---|
-| *"Charge $99/month per workspace with a 14-day trial."* | Designs plans and entitlements, builds checkout and verified webhooks |
-| *"Each agency should only see its own clients."* | Enforces tenant isolation in the data layer and adds cross-tenant tests |
-| *"Add Google sign-in and team invites."* | Auth, organizations and roles, with security tests |
-| *"Use AI to summarize campaign results."* | AI feature with evals, per-tenant cost limits, human approval |
-| *"Is my landing page GEO optimized?"* | Installs the SEO/GEO plugin and audits AI-search visibility |
+| *"Make the login remember me."* | Restates it as a precise spec (long-lived session, timeouts), asks you to confirm, then builds |
+| *"Charge $99/month per workspace with a 14-day trial."* | Designs plans, builds checkout and verified payment events |
+| *"Each agency should only see its own clients."* | Separates customer data and adds tests proving it holds |
+| *"Add Google sign-in and team invites."* | Sign-in, organisations and roles, with security tests |
+| *"Use AI to summarize campaign results."* | AI feature with cost limits and human approval |
+| *"Is my landing page GEO optimized?"* | Brings in the SEO/GEO plugin and audits AI-search visibility |
 | *"Where are we?"* | Phase, what is done, what is missing, next step |
-| *"Tidy up my docs folder."* | Audits the layout read-only, then fixes it in small approved batches |
+| *"Tidy up my docs folder."* | Reviews the layout read-only, then fixes it in small approved batches |
 
-## What's inside
+## Under the hood
 
-| | |
-|---|---|
-| **Lean `CLAUDE.md`** | About 60 lines of core rules. Detailed rules for security, tenancy, database, billing, testing and deployment load only when Claude touches matching files. |
-| **28 SaaS skills + 6 always on** | Discover, foundation, build, quality, ship. Indexed in one small file, downloaded on demand. Plus 30 optional community skills and SEO/GEO plugins. |
-| **3 reviewer agents** | `architect`, `security-reviewer`, `verifier`, with review modes full / lean / solo. |
-| **Hooks** | Secret guard, dangerous-command guard, post-edit lint and typecheck, session-start summary. |
-| **Blueprint** | Optional modules for product docs, requirements, database, tests, ops, releases and more, with numbered doc folders. |
-| **CI/CD** | Auto-detecting CI from day one; staging and production deploys with rollback on demand. |
-| **`kit` CLI** | Status, skills, scaffold, secrets, git hooks. Zero dependencies: `node scripts/kit.mjs help`. |
+For developers who want the mechanics (details in the [developer guide](docs/GUIDE.md)):
+a lean `CLAUDE.md` plus safety rules that load only for matching files; an index of expert skills
+(`skills-library/registry.json`) downloaded on demand; reviewer agents; hooks (secret guard,
+dangerous-command guard, post-edit lint, session summary); an optional folder blueprint; auto-detecting
+CI/CD with rollback; and the zero-dependency `kit` CLI (`node scripts/kit.mjs help`).
 
-## Docs
-
-- [Developer guide](docs/GUIDE.md): how the skills system, `kit` CLI, blueprint, CI/CD, hooks and review modes work.
-- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+- [Developer guide](docs/GUIDE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## Credits
 

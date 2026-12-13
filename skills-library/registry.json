@@ -87,6 +87,7 @@
       "description": "Decide whether the app needs multi-tenancy (internal tool, client portal or SaaS) and design the model (shared, schema-per-tenant, database-per-tenant or hybrid), tenant resolution and isolation enforcement, explained side by side. Use when starting a SaaS, adding enterprise/regulated customers, or when isolation, noisy neighbours, per-tenant data residency or tenant lifecycle (suspend, export, delete) come up.",
       "files": [
         "SKILL.md",
+        "references/growth-levels.md",
         "references/isolation-patterns.md",
         "references/lifecycle-and-tests.md",
         "references/model-comparison.md"
