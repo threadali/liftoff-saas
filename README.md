@@ -30,7 +30,7 @@ Claude desktop app and at [claude.ai/code](https://claude.ai/code).
 
 - **No stack is hard-coded.** The stack, tenancy model and database are researched for *your*
   product, dated, and shown side by side before anything is final.
-- **Small context.** 6 skills are always on; the other 28 are one-line index entries that download
+- **Small context.** 6 skills are always on; the remaining 28 are one-line index entries that download
   fresh only when a feature needs them.
 - **Guardrails that run.** Hooks block secrets, force-pushes, production deploys and destructive
   SQL. Done means the checks actually ran.

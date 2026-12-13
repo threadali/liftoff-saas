@@ -115,7 +115,7 @@ Always on (6): **`kickoff`**, **`skill-manager`**, the writing-code pair **`feat
 **`code-review`**, and the tidy-up pair **`structure-audit`** and **`structure-fix`**. The core coding principles (think before coding,
 simplicity first, surgical changes, goal-driven execution) are in `CLAUDE.md`.
 
-The other 28 download on demand, by phase:
+The remaining 28 download on demand, by phase:
 
 | Phase | Skills |
 |---|---|

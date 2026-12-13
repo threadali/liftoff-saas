@@ -21,9 +21,9 @@ in one line each. Missing means "the project needs it and it has none", not "the
 
 ## Map other layouts, do not fight them
 Projects often use other names. Map them to the closest standard folder and propose the move:
-`docs/features/` or `docs/specs/` -> `docs/03-features/`; `DECISIONS.md`, `docs/adr/` ->
-`docs/02-architecture/decisions/`; `HANDOFF.md`, `docs/notes` -> `product/05-progress/` or
-`docs/07-operations/`; `docs/api*` -> `docs/04-api/`. If a mapping is unclear, mark it
+a `features` or `specs` folder under docs -> `docs/03-features/`; `DECISIONS.md` or an `adr` folder ->
+`docs/02-architecture/decisions/`; `HANDOFF.md` or a notes folder -> `product/05-progress/` or
+`docs/07-operations/`; an `api` folder under docs -> `docs/04-api/`. If a mapping is unclear, mark it
 "unsure, ask" instead of guessing.
 
 ## Steps
