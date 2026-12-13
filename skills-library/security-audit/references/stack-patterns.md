@@ -72,3 +72,12 @@ Return a generic message and a request id; log details server-side; 404 (not 403
 
 ## 9. CI security jobs (shape)
 Dependency audit, secret scan on history, static analysis for the language, container or image scan if images are used, PR dependency review. Run nightly plus on PRs; see `ci-cd-deploy`. Tool choice: verify live.
+
+## 10. Session cookie example (shape)
+```
+Set-Cookie: sid=<random>; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=<decided lifetime>
+```
+Rotate the id at login; store sessions server-side or sign tokens with a rotating key; keep a revocation path.
+
+## 11. Password reset example (shape)
+Generate a random token, store only its hash with expiry and user id; email a link; on use compare hashes in constant time, invalidate all sessions, delete the token; respond identically whether or not the email exists.

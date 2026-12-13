@@ -76,3 +76,6 @@ AI
 
 ## 6. Limits of this skill
 It is a structured review, not a penetration test or certification. Say when an external test is advisable (handling payments or health data, a large enterprise contract, or a high-impact threat model).
+
+## 7. Evidence hygiene
+Redact tokens, personal data and real tenant names in the report. Store raw evidence outside the repository if it contains anything sensitive.
