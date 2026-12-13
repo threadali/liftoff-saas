@@ -372,8 +372,9 @@ function cmdSetUpstream() {
 async function cmdPrune() {
   const reg = registry();
   const up = resolveUpstream(reg); if (!up) die('Skills source unknown, so the local copies are kept.');
-  if (existsSync(join(ROOT, '.template-root'))) die('This is the template itself (.template-root exists). Pruning would delete the skill sources, so nothing was deleted.');
   if ((originSlug() || '').toLowerCase() === up.toLowerCase()) die(`This checkout's origin is the skills source (${up}), so it is the template itself. Nothing was deleted.`);
+  // A project made from the template inherits the marker; its origin is not the template, so drop it.
+  if (existsSync(join(ROOT, '.template-root'))) rmSync(join(ROOT, '.template-root'));
   try { await fetchText(`https://raw.githubusercontent.com/${up}/${reg.ref || 'main'}/skills-library/stack-selector/SKILL.md`); }
   catch (e) { die(`Test download from ${up} failed (${e.message.split(' for ')[0]}), so the local copies are kept. Nothing was deleted.`); }
   for (const d of readdirSync(LIB)) if (d !== 'registry.json') rmSync(join(LIB, d), { recursive: true, force: true });

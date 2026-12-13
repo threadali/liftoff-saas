@@ -31,7 +31,7 @@ side-by-side decision review in step 5.
 - Make the project light and always-current: if `skills-library/` still holds skill folders, run
   `node scripts/kit.mjs prune-library` (keeps only the index; skills download fresh on demand from the
   pinned template repo — never ask the user for an owner/repo). It refuses to run inside the template
-  itself (`.template-root` exists); then just continue.
+  itself (its git origin is the template repo); then just continue.
 - If application code already exists, this is an
   **adoption**: audit first (actual language, framework, data stores, auth, tenancy, commands,
   deploy) and record verified facts in `project.yml`. Do not re-decide what already exists unless
