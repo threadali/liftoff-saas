@@ -3,6 +3,7 @@
 # Every value is either a verified decision (with a link to its ADR) or `unknown`.
 
 status: uninitialized   # uninitialized | discovery | foundation | build | quality | launch | operate
+level: unknown        # solo | teams | enterprise  (set by kickoff: who pays - one person, a team, or a large company)
 review_mode: lean       # full: approve every decision + agent reviews · lean: approve at phase boundaries and risky changes · solo: no pauses (still never deploys/deletes)
 
 project:
@@ -48,4 +49,4 @@ deploy:                  # filled by ci-cd-deploy after hosting is decided; read
 modules: []              # scaffolded modules (kit.mjs scaffold), e.g. product, docs, database, tests
 
 skills:
-  installed: [code-review, feature-builder, kickoff, skill-manager, structure-audit, structure-fix]
+  installed: [code-review, feature-builder, kickoff, skill-manager, structure-audit, structure-fix, plain-to-spec]

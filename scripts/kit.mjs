@@ -12,7 +12,7 @@ const LIB = join(ROOT, 'skills-library');
 const REG_PATH = join(LIB, 'registry.json');
 const ACTIVE = join(ROOT, '.claude', 'skills');
 // Always installed: the two workflow skills, the writing-code skills and the two structure skills. Everything else is fetched on demand.
-const CORE = ['kickoff', 'skill-manager', 'feature-builder', 'code-review', 'structure-audit', 'structure-fix'];
+const CORE = ['kickoff', 'skill-manager', 'feature-builder', 'code-review', 'structure-audit', 'structure-fix', 'plain-to-spec'];
 const PROJECT = join(ROOT, 'project.yml');
 const BLUEPRINT = join(ROOT, 'templates', 'blueprint.json');
 
@@ -256,14 +256,15 @@ function cmdStatus() {
   const y = existsSync(PROJECT) ? readFileSync(PROJECT, 'utf8') : '';
   const status = y.match(/^status:\s*(\S+)/m)?.[1] || 'unknown';
   const review = y.match(/^review_mode:\s*(\S+)/m)?.[1] || 'lean';
+  const level = y.match(/^level:\s*(\S+)/m)?.[1] || 'unknown';
   const bp = existsSync(BLUEPRINT) ? readJSON(BLUEPRINT) : { gates: {} };
   const mods = getListLine('modules');
   const unknowns = (y.match(/:\s*unknown\b/g) || []).length;
   if (flags.brief) {   // one line for the SessionStart hook
     const missing = Object.entries(bp.gates || {}).filter(([k]) => !k.startsWith('_')).flatMap(([, ps]) => ps).filter(p => !existsSync(join(ROOT, p))).length;
-    return console.log(`[kit] phase: ${status} · review: ${review} · skills: ${installed().length} · unknown fields: ${unknowns}${status === 'uninitialized' ? ' · run the kickoff skill' : ` · missing artifacts: ${missing} (kit status)`}`);
+    return console.log(`[kit] phase: ${status} · level: ${level} · review: ${review} · skills: ${installed().length} · unknown fields: ${unknowns}${status === 'uninitialized' ? ' · run the kickoff skill' : ` · missing artifacts: ${missing} (kit status)`}`);
   }
-  console.log(`${c.b('Phase')}: ${status}   ${c.b('Review mode')}: ${review}   ${c.b('Unknown fields in project.yml')}: ${unknowns}`);
+  console.log(`${c.b('Phase')}: ${status}   ${c.b('Level')}: ${level}   ${c.b('Review mode')}: ${review}   ${c.b('Unknown fields in project.yml')}: ${unknowns}`);
   console.log(`${c.b('Modules')}: ${mods.join(', ') || 'none yet'}   ${c.b('Skills')}: ${installed().join(', ')}`);
   for (const [phase, paths] of Object.entries(bp.gates || {})) {
     if (phase.startsWith('_')) continue;
@@ -354,6 +355,10 @@ function cmdDoctor() {
   for (const core of CORE) if (!installed().includes(core)) err(`core skill ${core} missing from .claude/skills`);
   const status = existsSync(PROJECT) ? readFileSync(PROJECT, 'utf8').match(/^status:\s*(\S+)/m)?.[1] : null;
   status ? ok(`project status: ${status}${status === 'uninitialized' ? c.d('  → ask Claude to run the kickoff skill') : ''}`) : err('project.yml missing');
+  const lvl = existsSync(PROJECT) ? readFileSync(PROJECT, 'utf8').match(/^level:\s*(\S+)/m)?.[1] : null;
+  if (!lvl) err('project.yml has no level field (solo | teams | enterprise | unknown)');
+  else if (!['solo', 'teams', 'enterprise', 'unknown'].includes(lvl)) err('project.yml level must be solo, teams, enterprise or unknown (found: ' + lvl + ')');
+  else ok('growth level: ' + lvl);
   const review = existsSync(PROJECT) ? readFileSync(PROJECT, 'utf8').match(/^\s*review_by:\s*(\d{4}-\d{2}-\d{2})/m)?.[1] : null;
   if (review && new Date(review) < new Date()) warn(`stack review date ${review} has passed — re-run stack-selector for painful layers`);
   if (problems) process.exit(1);
