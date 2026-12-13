@@ -112,7 +112,7 @@ category, auth, billing, email, storage, search, AI, hosting, CI, observability,
 ## The skills
 
 Always on (6): **`kickoff`**, **`skill-manager`**, the writing-code pair **`feature-builder`** and
-**`code-review`**, and the tidy-up pair **`structure-audit`** and **`structure-fix`**. The core coding principles (think before coding,
+**`code-review`**, and the tidy-up pair **`structure-audit`** and **`structure-fix`**. The core working principles (plan before you type,
 smallest working change, stay in scope, prove it) are in `CLAUDE.md`.
 
 The remaining 28 download on demand, by phase:
