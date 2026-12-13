@@ -53,3 +53,23 @@ Rollback: how and who. Open risks: list.
 ## When you find an unplanned difference
 Stop merging. Decide with the owner: fix the code to match the old behaviour, or accept the new one
 through a change request. Do not adjust the test to hide it.
+
+## Warning signs during a change
+- You cannot say what the old behaviour was; characterize first.
+- The diff touches code with no owner and no tests; add a pin test.
+- A single pull request mixes upgrade, refactor and feature; split it.
+- Reviewers see only green checkmarks and no evidence; ask for the pasted output.
+
+## Quick triage after a regression reaches production
+1. Stop the bleeding: flag off, or roll back (approval rules for production still apply).
+2. Write the failing test that reproduces it before the fix.
+3. Fix, run the regression subset, deploy through the normal path.
+4. Add the behaviour to the preservation registry if customers depend on it.
+5. Note the cause and the missed check in the release notes or incident record.
+
+## Data checks after a migration
+- [ ] Row counts per tenant before and after.
+- [ ] Checksums or sampled rows compared.
+- [ ] Constraints and indexes present.
+- [ ] Orphan rows query returns zero.
+- [ ] Reports and exports for two sample tenants match their previous output.

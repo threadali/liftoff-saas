@@ -64,3 +64,21 @@ and snapshot untouched. If a test had to change, it is a behaviour change: say s
 ## 7. Evidence format
 Paste: commands, summary lines, links to the diff or screenshot folder, list of expected differences,
 list of unexpected differences with decision.
+
+## 8. Worked example (illustrative)
+Change: replace the hand-written invoice total with the billing provider's computed total.
+- Protected: invoice PDF layout, totals to the minor unit, tax lines, rounding, currency.
+- Callers found: invoice page, monthly email, CSV export, revenue snapshot job, API `GET /invoices`.
+- Characterization: 30 stored invoices (all plans, with discounts and tax) recorded before the change.
+- Shadow run: for one week, compute both, return old, log any difference above zero minor units.
+- Result: three differences, all from half-cent rounding; decision recorded as an approved change (CHG) with a customer note.
+
+## 9. Questions for the owner when the impact is large
+1. Which customers would notice first, and how would they tell us?
+2. Can this ship to staff tenants for a week before everyone?
+3. What is the worst plausible failure, and how fast can we undo it?
+4. Is there a quiet period for deployment (billing runs, month end, big customer events)?
+
+## 10. Registry hygiene
+Review the registry each release: rows with no enforcing test get one or are marked Unknown;
+rows whose feature was removed are closed through the change request that removed it.

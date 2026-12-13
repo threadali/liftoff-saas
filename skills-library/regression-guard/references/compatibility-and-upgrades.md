@@ -57,3 +57,18 @@ Redesigns change workflows, not only looks. List tasks users complete today and 
 - Old-client test: replay recorded requests from the previous release against the new server.
 - Webhook payload schema validation against the published schema.
 - Migration test with data from the previous schema version.
+
+## 10. Questions to ask before a breaking change
+- Who calls this today (tenants, partners, our own mobile app, scripts)? How do we know?
+- Can both shapes be served for a while at low cost?
+- What is the message to customers, and who sends it?
+- What is the date after which support will refuse to help with the old way?
+
+## 11. Example: renaming an API field safely
+1. Add `plan_name` next to the existing `tier`; both return the same value; docs mark `tier` deprecated.
+2. Add a test asserting both fields are equal for every plan.
+3. Log requests that send the old field name in writes, grouped by tenant.
+4. After the notice period and a quiet usage log, stop returning `tier` behind a flag; watch a week; delete.
+
+## 12. Example: a framework major upgrade in a multi-tenant app
+Besides the general playbook, re-run: tenant resolution middleware tests, row-level policy tests, session and cookie behaviour (defaults often change), background job serialization, and any code that relies on internals of the framework (monkey patches, private APIs).
