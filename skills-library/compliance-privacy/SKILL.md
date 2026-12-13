@@ -8,7 +8,7 @@ Not legal advice — flag where a lawyer is needed.
 1. Find which regimes apply now (regions, industry, customer contracts) by asking and researching
    current requirements with dates. Don't assume one regime.
 2. Data inventory: each personal data field → purpose, legal basis, where stored (incl. backups,
-   logs, analytics, AI providers), retention, who can access. `docs/security/data-protection.md`.
+   logs, analytics, AI providers), retention, who can access. `docs/05-security/data-protection.md`.
 3. Rights flows: export (machine-readable, per user and per tenant), deletion with propagation to
    files, search indexes, caches, analytics, backups-by-expiry; verified requests; audit-logged.
 4. Retention jobs that actually delete; soft-deleted data purged on schedule.

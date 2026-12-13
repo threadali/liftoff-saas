@@ -2,8 +2,8 @@
 // Claude Code SaaS Starter CLI — zero dependencies, Node 18+.
 // node scripts/kit.mjs help
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, cpSync, chmodSync } from 'node:fs';
-import { join, dirname, relative } from 'node:path';
-import { execSync } from 'node:child_process';
+import { join, dirname, relative, sep } from 'node:path';
+import { execSync, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { findSecrets } from '../.claude/hooks/lib.mjs';
 
@@ -11,8 +11,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LIB = join(ROOT, 'skills-library');
 const REG_PATH = join(LIB, 'registry.json');
 const ACTIVE = join(ROOT, '.claude', 'skills');
-// Always installed: the two workflow skills + the writing-code skills. Everything else is fetched on demand.
-const CORE = ['kickoff', 'skill-manager', 'feature-builder', 'code-review'];
+// Always installed: the two workflow skills, the writing-code skills and the two structure skills. Everything else is fetched on demand.
+const CORE = ['kickoff', 'skill-manager', 'feature-builder', 'code-review', 'structure-audit', 'structure-fix'];
 const PROJECT = join(ROOT, 'project.yml');
 const BLUEPRINT = join(ROOT, 'templates', 'blueprint.json');
 
@@ -24,46 +24,35 @@ const writeJSON = (p, o) => writeFileSync(p, JSON.stringify(o, null, 2) + '\n');
 // ---------- args ----------
 const argv = process.argv.slice(2);
 const flags = {}; const pos = [];
+const BOOL = new Set(['dry-run', 'local', 'brief', 'installed', 'list', 'staged', 'history', 'verbose', 'help']);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
-  if (a.startsWith('--')) { const [k, v] = a.slice(2).split('='); flags[k] = v ?? (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true); }
-  else pos.push(a);
+  if (a.startsWith('--')) {
+    const body = a.slice(2); const eq = body.indexOf('=');
+    if (eq >= 0) flags[body.slice(0, eq)] = body.slice(eq + 1);
+    else flags[body] = !BOOL.has(body) && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : true;
+  } else pos.push(a);
 }
 
 // ---------- registry & upstream ----------
 function registry() { if (!existsSync(REG_PATH)) die('skills-library/registry.json is missing.'); return readJSON(REG_PATH); }
 
-function upstream(reg) {
-  if (process.env.KIT_UPSTREAM) return process.env.KIT_UPSTREAM;
-  if (reg.upstream) return reg.upstream;
-  try {
-    const url = execSync('git remote get-url origin', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    const m = url.match(/github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?$/); if (m) return m[1];
-  } catch {}
-  return null;
+// Skills source: KIT_UPSTREAM (env) first, then registry.json "upstream" (pinned to the public template).
+function resolveUpstream(reg) {
+  return process.env.KIT_UPSTREAM || reg.upstream || null;
 }
 
-// Pinned upstream, or auto-detected: the repo this project was created from ("Use this template"),
-// else the origin itself when it is the template (it holds skills-library). Result is pinned once found.
-async function resolveUpstream(reg) {
-  if (process.env.KIT_UPSTREAM) return process.env.KIT_UPSTREAM;
-  if (reg.upstream) return reg.upstream;
-  const origin = upstream({});
-  if (!origin) return null;
+// "owner/repo" of this checkout's git origin, or null.
+function originSlug() {
   try {
-    const res = await fetch(`https://api.github.com/repos/${origin}`, { headers: { 'User-Agent': 'claude-code-saas-starter-kit' } });
-    if (res.ok) {
-      const info = await res.json();
-      const found = info.template_repository?.full_name || (existsSync(join(LIB, 'stack-selector')) && !info.fork ? origin : null);
-      if (found) { reg.upstream = found; writeJSON(REG_PATH, reg); console.log(c.d(`  (skills source detected and saved: ${found})`)); return found; }
-    }
-  } catch {}
-  return null;
+    const url = execSync('git remote get-url origin', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    return url.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?\/?$/)?.[1] || null;
+  } catch { return null; }
 }
 
 function skillFiles(id) {
   const dir = join(LIB, id); const out = [];
-  const walk = d => readdirSync(d).forEach(f => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : out.push(relative(dir, p)); });
+  const walk = d => readdirSync(d).forEach(f => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : out.push(relative(dir, p).split(sep).join('/')); });
   if (existsSync(dir)) walk(dir);
   return out.sort();
 }
@@ -98,14 +87,14 @@ function score(skill, text) {
 }
 
 async function fetchText(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
   return res.text();
 }
 
 async function download(reg, entry, dest) {
   // Only a pinned upstream is used for downloads: a project's own git origin holds a stale copy.
-  const up = await resolveUpstream(reg); if (!up) throw new Error('skills source unknown — run: node scripts/kit.mjs set-upstream <owner/repo>');
+  const up = resolveUpstream(reg); if (!up) throw new Error('skills source unknown (registry.json upstream is empty; set KIT_UPSTREAM)');
   const files = entry.files?.length ? entry.files : ['SKILL.md'];
   const got = [];
   for (const f of files) got.push([f, await fetchText(`https://raw.githubusercontent.com/${up}/${reg.ref || 'main'}/skills-library/${entry.id}/${f}`)]);
@@ -246,6 +235,11 @@ function cmdScaffold() {
       let body;
       if (tpl === 'stub') body = `# ${title}\n\nUnknown — fill in from verified information only.\n`;
       else if (tpl.startsWith('inline:')) body = tpl.slice(7);
+      else if (tpl.startsWith('skill:')) {   // a file shipped inside a skill (installed copy first, then the local library)
+        const rel = tpl.slice(6); const src = [join(ACTIVE, rel), join(LIB, rel)].find(existsSync);
+        if (!src) { console.log(c.y(`? ${file}: run "skills add ${rel.split('/')[0]}" first, then scaffold again`)); continue; }
+        body = readFileSync(src, 'utf8');
+      }
       else { const src = join(ROOT, 'templates', tpl); body = existsSync(src) ? readFileSync(src, 'utf8') : `# ${title}\n\nUnknown — fill in.\n`; }
       writeFileSync(p, body); if (p.endsWith('.sh')) chmodSync(p, 0o755);
     }
@@ -287,8 +281,11 @@ function cmdHooks() {
   const dir = join(ROOT, '.git', 'hooks'); if (!existsSync(dir)) die('not a git repository (run git init first)');
   const pre = `#!/bin/sh\n# installed by kit: block secrets and real env files in commits\nnode scripts/kit.mjs secrets --staged || { echo "Commit blocked. Remove the secret (use an env var) and retry."; exit 1; }\n`;
   const push = `#!/bin/sh\n# installed by kit: warn before pushing to protected branches\nwhile read local_ref local_sha remote_ref remote_sha; do\n  case "$remote_ref" in refs/heads/main|refs/heads/master|refs/heads/production)\n    printf "Pushing directly to %s. Continue? [y/N] " "\${remote_ref#refs/heads/}"; read ans < /dev/tty; [ "$ans" = y ] || exit 1;; esac\ndone\n`;
-  writeFileSync(join(dir, 'pre-commit'), pre); chmodSync(join(dir, 'pre-commit'), 0o755);
-  writeFileSync(join(dir, 'pre-push'), push); chmodSync(join(dir, 'pre-push'), 0o755);
+  for (const [name, body] of [['pre-commit', pre], ['pre-push', push]]) {
+    const f = join(dir, name);
+    if (existsSync(f) && !readFileSync(f, 'utf8').includes('installed by kit')) { cpSync(f, f + '.bak'); console.log(c.y(`! existing ${name} hook saved as ${name}.bak`)); }
+    writeFileSync(f, body); chmodSync(f, 0o755);
+  }
   console.log(c.g('✓ git pre-commit (secret scan) and pre-push (protected branch warning) installed'));
 }
 
@@ -312,7 +309,7 @@ function cmdSecrets() {
   let bad = 0;
   for (const f of files) {
     if (/(^|\/)\.env(\.(?!example$).*)?$/.test(f) || /\.(pem|key)$/.test(f)) { console.log(c.r(`✖ ${f}: credential file is tracked`)); bad++; continue; }
-    let txt; try { txt = flags.staged ? execSync(`git show :${JSON.stringify(f).slice(1, -1)}`, { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString() : readFileSync(join(ROOT, f), 'utf8'); } catch { continue; }
+    let txt; try { txt = flags.staged ? execFileSync('git', ['show', ':' + f], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString() : readFileSync(join(ROOT, f), 'utf8'); } catch { continue; }
     if (txt.length > 2_000_000) continue;
     const hits = findSecrets(txt, f); if (hits.length) { console.log(c.r(`✖ ${f}: ${hits.join(', ')}`)); bad++; }
   }
@@ -352,7 +349,7 @@ function cmdDoctor() {
     }
     if (!problems) ok(`skills-library: ${dirs.length} skills, registry consistent`);
   } else ok('skills-library pruned — skills download from upstream on demand (index: registry.json)');
-  reg.upstream ? ok(`skills source: ${reg.upstream}`) : ok('skills source: auto-detected on first download (the repo this project was created from)');
+  reg.upstream ? ok(`skills source: ${reg.upstream}`) : err('registry.json has no upstream (skills cannot be downloaded)');
   ok(`active skills: ${installed().join(', ') || 'none'}`);
   for (const core of CORE) if (!installed().includes(core)) err(`core skill ${core} missing from .claude/skills`);
   const status = existsSync(PROJECT) ? readFileSync(PROJECT, 'utf8').match(/^status:\s*(\S+)/m)?.[1] : null;
@@ -369,7 +366,9 @@ function cmdSetUpstream() {
 
 async function cmdPrune() {
   const reg = registry();
-  const up = await resolveUpstream(reg); if (!up) die('Skills source unknown, so the local copies are kept. (Optional: set-upstream <owner/repo>)');
+  const up = resolveUpstream(reg); if (!up) die('Skills source unknown, so the local copies are kept.');
+  if (existsSync(join(ROOT, '.template-root'))) die('This is the template itself (.template-root exists). Pruning would delete the skill sources, so nothing was deleted.');
+  if ((originSlug() || '').toLowerCase() === up.toLowerCase()) die(`This checkout's origin is the skills source (${up}), so it is the template itself. Nothing was deleted.`);
   try { await fetchText(`https://raw.githubusercontent.com/${up}/${reg.ref || 'main'}/skills-library/stack-selector/SKILL.md`); }
   catch (e) { die(`Test download from ${up} failed (${e.message.split(' for ')[0]}), so the local copies are kept. Nothing was deleted.`); }
   for (const d of readdirSync(LIB)) if (d !== 'registry.json') rmSync(join(LIB, d), { recursive: true, force: true });
@@ -391,7 +390,7 @@ function help() {
   scaffold [--list] | <module...> | --profile saas[,ai,...] [--dry-run]
   secrets [--staged|--history]         scan files, staged changes or git history for secrets
   registry sync                        refresh per-skill file lists (template maintainers)
-  set-upstream <owner/repo> [--ref main]
+  set-upstream <owner/repo> [--ref main]   (override the skills source; KIT_UPSTREAM env also works)
   prune-library                        keep only the index; skill bodies download on demand`);
 }
 

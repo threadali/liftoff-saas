@@ -16,4 +16,4 @@ description: Design consistent, versioned, tenant-safe APIs - resource naming, c
 - Versioning: additive changes by default; breaking changes need a new version + deprecation window
   recorded as a change request. Never remove a field silently.
 - Public API keys: scoped, hashed at rest, rotatable, show once.
-Output: endpoint docs under `docs/api/` and contract tests.
+Output: endpoint docs under `docs/04-api/` and contract tests.

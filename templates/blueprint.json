@@ -1,38 +1,41 @@
 {
-  "_note": "A menu, not a standard. Every module is optional; rename paths, skip modules or add new ones to fit the project. Nothing exists until scaffolded: node scripts/kit.mjs scaffold <module> | --profile <p>. File values: a template path under templates/ (docs/... or cicd/...), or 'stub' for a titled placeholder.",
+  "_note": "A menu, not a standard. Every module is optional; rename paths, skip modules or add new ones to fit the project. Nothing exists until scaffolded: node scripts/kit.mjs scaffold <module> | --profile <p>. File values: a template path under templates/ (docs/...), 'skill:<skill-id>/<file>' (a file shipped inside a skill, e.g. CI/CD workflows), or 'stub' for a titled placeholder. Doc folders are numbered so they sort in reading order.",
   "modules": {
     "product": {
       "purpose": "Product overview, strategy, UX, progress and stakeholder communication (non-technical readers)",
       "dirs": [
-        "product/features",
-        "product/ux",
-        "product/releases",
-        "product/stakeholder-updates",
-        "product/meeting-summaries"
+        "product/01-overview",
+        "product/02-strategy",
+        "product/03-features",
+        "product/04-ux",
+        "product/05-progress",
+        "product/06-releases",
+        "product/07-stakeholders/updates",
+        "product/07-stakeholders/meeting-summaries"
       ],
       "files": {
-        "product/product-brief.md": "docs/product-brief.md",
-        "product/pricing.md": "docs/pricing.md",
-        "product/ux/user-flows.md": "stub",
-        "product/status-report.md": "docs/status-report.md",
-        "product/faq.md": "stub"
+        "product/01-overview/product-brief.md": "docs/product-brief.md",
+        "product/01-overview/faq.md": "stub",
+        "product/02-strategy/pricing.md": "docs/pricing.md",
+        "product/04-ux/user-flows.md": "stub",
+        "product/05-progress/status-report.md": "stub"
       }
     },
     "docs": {
       "purpose": "Requirements, architecture, features, API, security, integrations, operations",
       "dirs": [
-        "docs/requirements",
-        "docs/architecture",
-        "docs/features",
-        "docs/api/endpoints",
-        "docs/security",
-        "docs/integrations",
-        "docs/operations"
+        "docs/01-requirements",
+        "docs/02-architecture/decisions",
+        "docs/03-features",
+        "docs/04-api/endpoints",
+        "docs/05-security",
+        "docs/06-integrations",
+        "docs/07-operations"
       ],
       "files": {
-        "docs/requirements/prd.md": "docs/prd.md",
-        "docs/architecture/system-overview.md": "stub",
-        "docs/security/threat-model.md": "docs/threat-model.md"
+        "docs/01-requirements/prd.md": "docs/prd.md",
+        "docs/02-architecture/system-overview.md": "stub",
+        "docs/05-security/threat-model.md": "docs/threat-model.md"
       }
     },
     "planning": {
@@ -43,7 +46,7 @@
         "planning/completed"
       ],
       "files": {
-        "planning/roadmap.md": "docs/roadmap.md",
+        "planning/roadmap.md": "stub",
         "planning/backlog.md": "stub"
       }
     },
@@ -102,29 +105,6 @@
         "data/.gitignore": "inline:*\n!.gitignore\n!schemas/\n!schemas/**\n!*/\n!**/.gitkeep\n"
       }
     },
-    "feedback": {
-      "purpose": "Feedback intake, assessment and decisions (approved / rejected / deferred / implemented)",
-      "dirs": [
-        "feedback/inbox",
-        "feedback/assessments",
-        "feedback/decided"
-      ],
-      "files": {
-        "feedback/registry.md": "docs/feedback-item.md"
-      }
-    },
-    "change-management": {
-      "purpose": "Change requests, impact assessments, approvals and deprecations",
-      "dirs": [
-        "change-management/requests",
-        "change-management/impact-assessments",
-        "change-management/deprecations"
-      ],
-      "files": {
-        "change-management/TEMPLATE.md": "docs/change-request.md",
-        "change-management/registry.md": "stub"
-      }
-    },
     "feature-management": {
       "purpose": "Feature flags, protected-behaviour registry, experiments and rollout plans",
       "dirs": [
@@ -146,7 +126,7 @@
         "memory/lessons-learned"
       ],
       "files": {
-        "memory/MEMORY.md": "docs/memory.md"
+        "memory/MEMORY.md": "stub"
       }
     },
     "prompts": {
@@ -172,8 +152,8 @@
     "pipeline-quality": {
       "purpose": "Extra CI: nightly regression + dependency audit + history secret scan; PR dependency review",
       "files": {
-        ".github/workflows/nightly.yml": "cicd/workflows/nightly.yml",
-        ".github/workflows/security.yml": "cicd/workflows/security.yml"
+        ".github/workflows/nightly.yml": "skill:ci-cd-deploy/workflows/nightly.yml",
+        ".github/workflows/security.yml": "skill:ci-cd-deploy/workflows/security.yml"
       }
     },
     "pipeline-ssh": {
@@ -185,22 +165,16 @@
         "infrastructure/server-requirements"
       ],
       "files": {
-        ".github/workflows/_deploy-ssh.yml": "cicd/workflows/_deploy-ssh.yml",
-        ".github/workflows/deploy-staging.yml": "cicd/workflows/deploy-staging.yml",
-        ".github/workflows/deploy-production.yml": "cicd/workflows/deploy-production.yml",
-        ".github/workflows/smoke-tests.yml": "cicd/workflows/smoke-tests.yml",
-        "infrastructure/deploy/deploy.sh": "cicd/scripts/deploy.sh",
-        "infrastructure/deploy/release-symlink.sh": "cicd/scripts/release-symlink.sh",
-        "infrastructure/deploy/health-check.sh": "cicd/scripts/health-check.sh",
-        "infrastructure/deploy/backup.sh": "cicd/scripts/backup.sh",
+        ".github/workflows/_deploy-ssh.yml": "skill:ci-cd-deploy/workflows/_deploy-ssh.yml",
+        ".github/workflows/deploy-staging.yml": "skill:ci-cd-deploy/workflows/deploy-staging.yml",
+        ".github/workflows/deploy-production.yml": "skill:ci-cd-deploy/workflows/deploy-production.yml",
+        ".github/workflows/smoke-tests.yml": "skill:ci-cd-deploy/workflows/smoke-tests.yml",
+        "infrastructure/deploy/deploy.sh": "skill:ci-cd-deploy/scripts/deploy.sh",
+        "infrastructure/deploy/release-symlink.sh": "skill:ci-cd-deploy/scripts/release-symlink.sh",
+        "infrastructure/deploy/health-check.sh": "skill:ci-cd-deploy/scripts/health-check.sh",
+        "infrastructure/deploy/backup.sh": "skill:ci-cd-deploy/scripts/backup.sh",
         "infrastructure/deploy-profile.md": "docs/deploy-profile.md"
       }
-    },
-    "docker": {
-      "purpose": "Optional containerization (only when the chosen host or team needs it)",
-      "dirs": [
-        "infrastructure/docker"
-      ]
     },
     "ops": {
       "purpose": "Runbooks, monitoring, alerts, incident management, maintenance",
@@ -235,18 +209,6 @@
         "releases/launch-checklist.md": "docs/launch-checklist.md",
         "releases/registry.md": "stub"
       }
-    },
-    "artifacts": {
-      "purpose": "Generated reports, exports and screenshots (generated/ is git-ignored)",
-      "dirs": [
-        "artifacts/reports",
-        "artifacts/exports",
-        "artifacts/screenshots",
-        "artifacts/generated"
-      ],
-      "files": {
-        "artifacts/.gitignore": "inline:generated/*\n!generated/.gitkeep\n"
-      }
     }
   },
   "profiles": {
@@ -266,8 +228,6 @@
       "data"
     ],
     "enterprise": [
-      "change-management",
-      "feedback",
       "disaster-recovery",
       "ops"
     ],
@@ -304,8 +264,6 @@
       "tests",
       "benchmarks",
       "data",
-      "feedback",
-      "change-management",
       "feature-management",
       "memory",
       "prompts",
@@ -313,8 +271,7 @@
       "pipeline-quality",
       "ops",
       "disaster-recovery",
-      "releases",
-      "artifacts"
+      "releases"
     ],
     "automation": [
       "docs",
@@ -328,21 +285,21 @@
   "gates": {
     "_note": "Used by `kit status` to show what exists per phase. Paths are checked if their module was scaffolded; edit freely.",
     "discover": [
-      "product/product-brief.md",
-      "docs/requirements/prd.md",
-      "docs/decisions/stack-decision.md"
+      "product/01-overview/product-brief.md",
+      "docs/01-requirements/prd.md",
+      "docs/02-architecture/decisions/stack-decision.md"
     ],
     "foundation": [
-      "docs/security/permissions.md",
+      "docs/05-security/permissions.md",
       "database/data-dictionary.md",
-      "product/pricing.md"
+      "product/02-strategy/pricing.md"
     ],
     "build": [
-      "docs/features",
+      "docs/03-features",
       "tests/qa-plan.md"
     ],
     "quality": [
-      "docs/security/threat-model.md",
+      "docs/05-security/threat-model.md",
       "feature-management/preservation-registry.md"
     ],
     "ship": [

@@ -9,7 +9,7 @@ description: Prepare releases and keep documentation true - changelog, release n
 2. `CHANGELOG.md` (Keep a Changelog style: Added/Changed/Deprecated/Removed/Fixed/Security).
 3. User release notes (`templates/docs/release-notes.md`): plain language, benefits first, any action
    required, deprecations with dates.
-4. Executive status (`templates/docs/status-report.md`): one-paragraph summary, done / next / blocked,
+4. Executive status (`product/05-progress/status-report.md`): one-paragraph summary, done / next / blocked,
    risks, decisions needed. Every status backed by evidence (PR, test run, deploy). Unknown stays Unknown.
 5. Update feature statuses, roadmap, `project.yml → status` if the phase changed.
 6. First production launch: work through `releases/launch-checklist.md` (scaffold `releases`),

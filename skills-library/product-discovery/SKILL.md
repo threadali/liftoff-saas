@@ -17,4 +17,4 @@ description: Turn a SaaS idea into a short product brief - problem, target custo
    KILL is a legitimate, money-saving outcome. The user decides.
 5. Mark every unknown `Unknown`. Never invent market sizes or metrics; cite or omit.
 
-Output: `product/product-brief.md` (scaffold `product` module if missing).
+Output: `product/01-overview/product-brief.md` (scaffold `product` module if missing).

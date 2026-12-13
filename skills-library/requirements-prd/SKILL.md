@@ -15,8 +15,8 @@ description: Write a lean PRD with numbered requirements, user stories, acceptan
    - MVP cut: Must / Should / Could / Won't (this release).
 3. **User flows**: for each core journey (signup → activation, invite, upgrade, cancel, the main
    value action) a short Mermaid flowchart incl. error, empty and no-permission branches →
-   `product/ux/user-flows.md`.
+   `product/04-ux/user-flows.md`.
 4. Map REQ → FEAT ids in a traceability table; leave TEST ids for test-strategy.
 5. Flag contradictions and open questions at the top, not buried.
 
-Output: `docs/requirements/prd.md`. Feature specs later use `templates/docs/feature-spec.md`.
+Output: `docs/01-requirements/prd.md`. Feature specs later use `templates/docs/feature-spec.md`.

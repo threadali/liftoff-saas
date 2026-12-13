@@ -5,7 +5,7 @@ description: Implement SaaS billing - plans, pricing models (flat, per-seat, usa
 # Billing & subscriptions
 
 1. **Pricing model** (with the user): flat / per-seat / usage / tiered / hybrid; trial; annual
-   discount; free tier. Research competitor pricing (sourced, dated). Write `product/pricing.md`
+   discount; free tier. Research competitor pricing (sourced, dated). Write `product/02-strategy/pricing.md`
    from `templates/docs/pricing.md`; record the model as an ADR — later changes need grandfathering.
 2. **Provider**: pick via `stack-selector` (research current providers, fees, tax handling,
    merchant-of-record vs not, regions). Let the provider own card data — never store PANs.

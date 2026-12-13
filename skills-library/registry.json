@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "upstream": null,
+  "upstream": "threadali/claude-code-saas-starter",
   "ref": "main",
   "phases": [
     "discover",
@@ -262,24 +262,6 @@
         "sample data"
       ],
       "description": "Build signup-to-value onboarding for a SaaS - tenant creation, trial, invites, setup checklist, sample data and activation tracking. Use when designing first-run experience, trials or activation.",
-      "files": [
-        "SKILL.md"
-      ]
-    },
-    {
-      "id": "feature-builder",
-      "phase": "build",
-      "tags": [
-        "workflow"
-      ],
-      "triggers": [
-        "feature",
-        "implement",
-        "build",
-        "add",
-        "create"
-      ],
-      "description": "Build a feature end to end with a plan, tests first, small commits, verification and doc updates - preserving existing behaviour. Use for any new feature or significant change to an existing one.",
       "files": [
         "SKILL.md"
       ]
@@ -550,24 +532,6 @@
       ]
     },
     {
-      "id": "code-review",
-      "phase": "quality",
-      "tags": [
-        "quality"
-      ],
-      "triggers": [
-        "review",
-        "pr",
-        "pull request",
-        "diff",
-        "audit code"
-      ],
-      "description": "Review a diff or PR for correctness, tenant safety, security, simplicity, tests and maintainability, with ranked, actionable findings. Use before merging, or when the user asks to review code.",
-      "files": [
-        "SKILL.md"
-      ]
-    },
-    {
       "id": "security-audit",
       "phase": "quality",
       "tags": [
@@ -631,7 +595,17 @@
       ],
       "description": "Set up CI and deployment for the chosen host - fast checks, environments, secrets, migrations, release + rollback, health checks and smoke tests. Supports self-managed servers over SSH (native, Docker optional), managed platforms and serverless. Use when setting up or changing pipelines or deploys.",
       "files": [
-        "SKILL.md"
+        "SKILL.md",
+        "scripts/backup.sh",
+        "scripts/deploy.sh",
+        "scripts/health-check.sh",
+        "scripts/release-symlink.sh",
+        "workflows/_deploy-ssh.yml",
+        "workflows/deploy-production.yml",
+        "workflows/deploy-staging.yml",
+        "workflows/nightly.yml",
+        "workflows/security.yml",
+        "workflows/smoke-tests.yml"
       ]
     },
     {

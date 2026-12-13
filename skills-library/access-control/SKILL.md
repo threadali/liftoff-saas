@@ -5,7 +5,7 @@ description: Design and implement authorization - roles, permissions, RBAC/ABAC,
 # Access control
 
 1. Write a permission matrix: roles × actions × resources (incl. tenant owner, admin, member,
-   viewer, billing, internal support). Get it approved; store in `docs/security/permissions.md`.
+   viewer, billing, internal support). Get it approved; store in `docs/05-security/permissions.md`.
 2. Separate three questions and check all on the server:
    - **Membership** — is the user in this tenant?
    - **Permission** — does their role allow this action on this resource? (RBAC; add attribute

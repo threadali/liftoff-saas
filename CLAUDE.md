@@ -58,7 +58,7 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
 - Prefer small reversible changes. Plan first for anything risky or cross-cutting.
 
 ## Where things live
-- Decisions: `docs/decisions/` (ADRs, stack decision). Scoped rules: `.claude/rules/`
+- Decisions: `docs/02-architecture/decisions/` (ADRs, stack decision). Scoped rules: `.claude/rules/`
   (they load only when you touch matching files). Doc templates: `templates/docs/`.
 - Folders beyond these are created only when needed from a menu (`templates/blueprint.json`):
   `node scripts/kit.mjs scaffold --list`. It is a suggestion, not a standard — adapt names freely.

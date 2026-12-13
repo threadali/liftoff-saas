@@ -28,10 +28,10 @@ side-by-side decision review in step 5.
 
 ## 0. Look before asking
 - `node scripts/kit.mjs doctor` and `git status`.
-- Make the project light and always-current: if `skills-library/` still holds skill folders and
-  `registry.json → upstream` is set, run `node scripts/kit.mjs prune-library` (keeps only the
-  index; skills download fresh on demand). If upstream is not set, ask the user for the template's
-  `owner/repo` and run `set-upstream` first.
+- Make the project light and always-current: if `skills-library/` still holds skill folders, run
+  `node scripts/kit.mjs prune-library` (keeps only the index; skills download fresh on demand from the
+  pinned template repo — never ask the user for an owner/repo). It refuses to run inside the template
+  itself (`.template-root` exists); then just continue.
 - If application code already exists, this is an
   **adoption**: audit first (actual language, framework, data stores, auth, tenancy, commands,
   deploy) and record verified facts in `project.yml`. Do not re-decide what already exists unless
@@ -77,8 +77,8 @@ Then a short "Words you'll hear" list with one-line explanations.
 Ask: approve / change X / explain Y. Iterate until approved.
 
 ## 6. Finalize (only after approval)
-- Write ADRs into `docs/decisions/` from `templates/docs/adr.md`; write
-  `docs/decisions/stack-decision.md`.
+- Write ADRs into `docs/02-architecture/decisions/` from `templates/docs/adr.md`; write
+  `docs/02-architecture/decisions/stack-decision.md`.
 - Update `project.yml` (`status: foundation`, tenancy, stack with `decided_on` and `review_by`
   (default +6 months), data stores, commands incl. `lint_file`). Update the Commands line in `CLAUDE.md`.
 - Propose folders from the blueprint menu — a suggestion, not a standard: run

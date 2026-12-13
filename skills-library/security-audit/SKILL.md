@@ -4,7 +4,7 @@ description: Run a SaaS security audit and threat model - tenant isolation, auth
 ---
 # Security audit
 
-1. Threat model (`docs/security/threat-model.md`, from `templates/docs/threat-model.md`): assets (tenant data, credentials, billing,
+1. Threat model (`docs/05-security/threat-model.md`, from `templates/docs/threat-model.md`): assets (tenant data, credentials, billing,
    admin), actors (anonymous, user, tenant admin, other tenant, staff, compromised dependency),
    entry points, trust boundaries. Rank threats by likelihood × impact.
 2. Check, with evidence from the code and config:

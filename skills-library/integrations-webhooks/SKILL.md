@@ -10,7 +10,7 @@ description: Build third-party integrations (OAuth connections, API clients, imp
 - Client wrapper per provider: timeouts, retries with backoff on safe calls, rate-limit awareness,
   typed errors; never log tokens.
 - Sync jobs are incremental (cursors/updated-since), idempotent, per-tenant, resumable.
-- Record provider limitations in `docs/integrations/<provider>.md` (verified, dated).
+- Record provider limitations in `docs/06-integrations/<provider>.md` (verified, dated).
 
 **Inbound webhooks (they call us)** — verify signature on raw body, replay window, idempotency,
 respond fast and process in a job.

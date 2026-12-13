@@ -42,5 +42,5 @@ Tenant key on every tenant-owned record; ids not guessable where exposed; soft-d
 purge job; audit fields; enums documented in a data dictionary; migration-first changes.
 
 ## Output
-Draft section for `docs/decisions/stack-decision.md` (data part) + ADR; `project.yml → data.stores`
+Draft section for `docs/02-architecture/decisions/stack-decision.md` (data part) + ADR; `project.yml → data.stores`
 with `category`, `role`, `system_of_record`, `choice: pending stack-selector`.

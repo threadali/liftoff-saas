@@ -12,7 +12,7 @@ project:
   profile: [saas]        # add: ai, website, api-only, mobile-backend, internal-tool ...
 
 tenancy:
-  model: unknown         # decided by tenancy-architect; see docs/decisions/
+  model: unknown         # decided by tenancy-architect; see docs/02-architecture/decisions/
   tenant_resolution: unknown
   adr: null
 
@@ -35,7 +35,7 @@ commands:
   smoke: unknown         # critical-journey smoke tests against $BASE_URL (optional)
   test_full: unknown     # full regression for nightly (optional)
 
-deploy:                  # filled by ci-cd-deploy after hosting is decided; read by templates/cicd
+deploy:                  # filled by ci-cd-deploy after hosting is decided; read by the ci-cd-deploy workflows
   target: unknown        # ssh-server | managed-platform | container-platform | serverless
   artifact_dir: unknown  # what to ship after build (e.g. a build output dir, or . for interpreted apps)
   remote_install: unknown  # run inside the new release on the server (deps, cache warm-up)

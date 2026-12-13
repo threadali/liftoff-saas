@@ -51,7 +51,7 @@ total · key trade-off · cost note · lock-in/exit · sources. Then:
   couldn't be fetched, say so.
 
 ## 6. Output (after the user approves, via kickoff step 6)
-- `docs/decisions/stack-decision.md` from `templates/docs/stack-decision.md` (tables + sources + date).
+- `docs/02-architecture/decisions/stack-decision.md` from `templates/docs/stack-decision.md` (tables + sources + date).
 - One ADR per hard-to-reverse choice. `project.yml → stack.layers`, `decided_on`, `review_by`.
 - Commands (install/dev/lint/lint_file/typecheck/test/build) for the chosen stack, verified by running
   them once the scaffold exists.
