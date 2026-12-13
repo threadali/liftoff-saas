@@ -1,46 +1,49 @@
 ---
 name: data-architect
-description: Decide which data store categories a SaaS needs (relational, document, key-value, wide-column, graph, search, vector, time-series, analytical, cache), which one is the system of record, and how they stay in sync - side by side, before picking products. Use for data modeling, adding a new kind of store, or when one database stops fitting a workload.
+description: Decide which data store categories a SaaS needs (relational, document, key-value, wide-column, graph, search, vector, time-series, analytical, cache), which is the system of record, how stores stay in sync, and how entities are modeled - side by side, before picking products. Use for data modeling, adding a new kind of store, retention/audit design, or when one database stops fitting a workload.
 ---
 # Data architect
 
-Decide **categories and responsibilities first**; concrete products are picked afterwards by
-`stack-selector` with live research. Do not name products in this step.
+Decide **categories and responsibilities first**; products are picked afterwards by `stack-selector`
+with live research. Do not name products in this step.
 
-## Categories (one-line meanings to show the user)
-| Category | Good at | Weak at | Pick when the workload… |
-|---|---|---|---|
-| Relational (transactional / OLTP) | integrity, joins, transactions, constraints | huge write fan-out, schemaless data | has money, permissions, relationships, invariants |
-| Document | flexible nested records, per-entity reads | cross-entity transactions/joins | is entity-shaped with varying fields, read by id |
-| Key-value | very fast get/set by key | querying by anything else | is sessions, flags, counters, idempotency keys |
-| Wide-column | massive write throughput, partitioned scale | ad-hoc queries, joins | is append-heavy, queried by a known partition key |
-| Graph | multi-hop relationship traversal | bulk aggregates | asks "who is connected to whom, N hops away" often |
-| Search | full-text, ranking, facets, fuzzy match | being the source of truth | needs relevance search over text |
-| Vector | similarity search over embeddings | exact filtering at scale (alone) | powers semantic search / retrieval for AI |
-| Time-series | high-rate timestamped metrics, rollups | relational updates | is events/metrics over time with retention |
-| Analytical (OLAP / warehouse) | big scans and aggregates | row-level transactional writes | is reporting, BI, cross-tenant analytics |
-| Cache | cutting latency/load | durability | repeats expensive reads |
+## Procedure
+1. **List workloads** from the PRD: entities, access patterns (read/write ratio, query shapes,
+   latency), volumes now and in 2 years, consistency needs, retention, residency, reporting.
+2. **Default**: one transactional (relational) store is the **system of record** for tenants, users,
+   billing and permissions. Compare categories with `references/store-categories.md`.
+3. **Add a category only on a measurable trigger** the default cannot meet (query shape, volume,
+   latency, cost). Write the trigger as a number or a test the team can run.
+4. **For every extra store** record: what it holds, derived (rebuildable) or authoritative, how it
+   syncs (transactional outbox or change capture; avoid dual writes), staleness allowed, tenant
+   isolation method, backup and restore, who gets paged.
+5. **Model the entities** with `references/modeling-patterns.md`: tenant key on every tenant-owned
+   table, ids, audit fields, soft delete with a purge job, status enums in a dictionary, money,
+   time, JSON use, and per-tenant uniqueness.
+6. **Plan the lifecycle** in `references/lifecycle-and-governance.md`: retention, export, deletion,
+   backups and restore tests, reporting copy, data dictionary.
+7. **Present side by side**: workload, category, why, alternative, "only if" trigger, ops cost.
+   Mark the minimum viable set for launch vs later additions.
+8. **Output**: data section of `docs/02-architecture/decisions/stack-decision.md`, an ADR, and
+   `project.yml -> data.stores` (`category`, `role`, `system_of_record`, `choice: pending stack-selector`).
 
-Many modern stores span categories (e.g. a relational DB with JSON, full-text or vector support).
-**Prefer one store that covers several needs well enough** over adding a store per need.
+## Questions for the user (with defaults)
+- "What are the main things your customers store or create?" Default: derive entities from the PRD.
+- "Do you need reports across all customers, or only per customer?" Default: per customer in the app,
+  cross-customer in a read-only copy later.
+- "How long must data be kept, and can customers ask for deletion?" Default: keep while subscribed plus a
+  30-day grace, honour deletion requests; confirm with counsel for regulated data.
+- "Will you do search over text or AI-style semantic search?" Default: start with the main database's search;
+  add a dedicated search or vector store only when it fails an agreed test.
 
-## Process
-1. List workloads from the PRD: entities, access patterns (read/write ratio, query shapes, latency),
-   volumes now and in 2 years, consistency needs, retention, residency.
-2. Default: one transactional store is the **system of record** for core business data
-   (tenants, users, billing, permissions).
-3. Add another category only when a workload hits a trigger the default can't meet — state the
-   trigger in measurable terms for this project (query pattern, volume, latency, cost).
-4. For each extra store: what data it holds, whether it is derived (rebuildable) or authoritative,
-   how it syncs (transactional outbox, change data capture, dual-write is discouraged), staleness
-   allowed, tenant isolation method, backup/restore.
-5. Present side by side: workload → category → why → alternative → "only if" trigger → ops cost.
-   Mark the minimum viable set (what to run at launch) vs later additions.
+## Done when
+- Each workload maps to a category with a reason, and the launch set is as small as honestly possible.
+- Extra stores have sync, isolation, backup and ownership written down.
+- The entity model has tenant keys, constraints, audit fields and a data dictionary entry.
+- Retention, export and deletion are specified and testable.
 
-## Modeling rules
-Tenant key on every tenant-owned record; ids not guessable where exposed; soft-delete only with a
-purge job; audit fields; enums documented in a data dictionary; migration-first changes.
-
-## Output
-Draft section for `docs/02-architecture/decisions/stack-decision.md` (data part) + ADR; `project.yml → data.stores`
-with `category`, `role`, `system_of_record`, `choice: pending stack-selector`.
+## Load more
+- `references/store-categories.md`: category table, "when to add" triggers, sync patterns, a worked decision example.
+- `references/modeling-patterns.md`: keys, constraints, soft delete, audit, money, time, JSON, enums (SQL, Django, Laravel examples).
+- `references/lifecycle-and-governance.md`: retention, deletion, backups, reporting copy, dictionaries, pitfalls and tests.
+- Related: `tenancy-architect`, `db-migrations`, `performance-scaling`, `compliance-privacy`, `ai-features`.
