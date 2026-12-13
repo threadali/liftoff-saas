@@ -66,3 +66,7 @@ REQ/FEAT/TEST and approver. Removing behaviour needs approval and a deprecation 
 - [ ] Traceability has no orphans; Won't items listed with reason.
 - [ ] MVP cut passes the "remove each Must" test.
 - [ ] Open questions listed first, each with owner and due date.
+
+## Reading a flow with the team
+Walk each chart with one role at a time: "as a member, as an admin, as someone from another
+workspace". Any step where the answer is "not sure" becomes an open question with an owner.

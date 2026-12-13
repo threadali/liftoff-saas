@@ -69,3 +69,10 @@ Deferred, Deprecated, Removed. Do not upgrade status without evidence. Ids are s
 - [ ] No unmeasured adjectives.
 - [ ] Money, time zones, limits and units are specified.
 - [ ] A new teammate could write the tests from this page alone.
+
+## Requirement smells (quick scan)
+- Passive voice hiding the actor ("the report is generated").
+- "etc.", "and so on", "as needed", "where appropriate".
+- Two numbers that conflict across sections.
+- A criterion that cannot fail.
+When found, rewrite or move to Open questions.

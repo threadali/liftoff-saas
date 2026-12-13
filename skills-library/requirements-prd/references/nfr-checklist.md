@@ -71,3 +71,8 @@ Example: "The projects list shall render within 1.5 s at p95 with 500 projects, 
 - [ ] Isolation line present and linked to cross-tenant tests.
 - [ ] A tier (pilot / business / enterprise) chosen and justified.
 - [ ] Each NFR names how it will be verified.
+
+## Recording format
+Keep NFRs in one table in the PRD: id (NFR-###), statement, target, verification, owner, status.
+Link each to a test or monitor id so the number is checked, not just written.
+Revisit the table at each release and whenever a customer contract adds a demand.
