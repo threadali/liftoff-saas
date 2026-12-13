@@ -287,4 +287,4 @@ checkout contains a `.template-root` marker so `prune-library` can never delete 
 - **Hooks:** after changing `.claude/hooks/*.mjs`, pipe sample JSON into them (a blocked command exits 2).
 - **Doc paths:** the numbered folders are defined in `templates/blueprint.json`; update skills, rules and
   templates in the same commit when a path changes.
-- **Releases:** update `CHANGELOG.md`, tag, and publish through your usual GitHub flow.
+- **Releases:** tag and publish through your usual GitHub flow.
