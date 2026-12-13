@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Claude Code SaaS Starter CLI — zero dependencies, Node 18+.
+// Liftoff SaaS CLI — zero dependencies, Node 18+.
 // node scripts/kit.mjs help
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, cpSync, chmodSync } from 'node:fs';
 import { join, dirname, relative, sep } from 'node:path';
@@ -390,21 +390,21 @@ function cmdInitProject() {
   const reg = registry(); const up = resolveUpstream(reg) || '';
   if (up && (originSlug() || '').toLowerCase() === up.toLowerCase()) die('This checkout is the template itself, so nothing was changed.');
   const readme = join(ROOT, 'README.md');
-  if (existsSync(readme) && !readFileSync(readme, 'utf8').includes('claude-code-saas-starter/generate')) { console.log(c.d('Already set up as your own project. Nothing to do.')); return; }
+  if (existsSync(readme) && !readFileSync(readme, 'utf8').includes('liftoff-saas/generate')) { console.log(c.d('Already set up as your own project. Nothing to do.')); return; }
   const dry = flags['dry-run']; const done = [];
   for (const p of PAGE_ONLY) { const full = join(ROOT, p); if (existsSync(full)) { if (!dry) rmSync(full, { recursive: true, force: true }); done.push('remove ' + p); } }
   const assets = join(ROOT, 'docs/assets'); if (!dry && existsSync(assets) && readdirSync(assets).length === 0) rmSync(assets, { recursive: true });
   const lic = join(ROOT, 'LICENSE');
   if (existsSync(lic) && readFileSync(lic, 'utf8').includes('Ali Sheikh')) { if (!dry) { writeFileSync(join(ROOT, 'TEMPLATE-LICENSE'), readFileSync(lic, 'utf8')); rmSync(lic); } done.push('LICENSE -> TEMPLATE-LICENSE (the template credit stays with your copy; pick your own licence)'); }
   const name = ROOT.split(/[\\/]/).filter(Boolean).pop();
-  if (!dry) writeFileSync(readme, `# ${name}\n\nWhat it does: Unknown (kickoff fills this in).\n\n## Run it\n\nCommands live in \`CLAUDE.md\` once the stack is chosen. \`node scripts/kit.mjs status\` shows where the project stands.\n\n---\n\nStarted from [Claude Code SaaS Starter](https://github.com/threadali/claude-code-saas-starter).\n`);
+  if (!dry) writeFileSync(readme, `# ${name}\n\nWhat it does: Unknown (kickoff fills this in).\n\n## Run it\n\nCommands live in \`CLAUDE.md\` once the stack is chosen. \`node scripts/kit.mjs status\` shows where the project stands.\n\n---\n\nStarted from [Liftoff SaaS](https://github.com/threadali/liftoff-saas).\n`);
   done.push('README.md -> a short README for your own product');
   for (const d of done) console.log((dry ? c.d('  would ') : c.g('  ✓ ')) + d);
   console.log(dry ? c.d('Dry run, nothing changed.') : c.g('✓ Template page files removed. This is now your project.'));
 }
 
 function help() {
-  console.log(`${c.b('Claude Code SaaS Starter — kit')}
+  console.log(`${c.b('Liftoff SaaS — kit')}
   status [--brief]                     phase, artifacts present/missing per phase, next step
   doctor                               check template health and project status
   hooks install                        git pre-commit secret scan + pre-push protected-branch warning

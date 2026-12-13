@@ -1,13 +1,13 @@
 <div align="center">
 
-# Claude Code SaaS Starter
+# Liftoff SaaS · Claude Code Starter Template
 
 ### Describe your SaaS in plain words. Claude Code builds it on foundations that hold up.
 
 Security, billing and scaling are already thought through, so you can start solo and grow into teams and enterprise.<br>
 Growing pains not included.
 
-[![License MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE) [![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github&logoColor=white)](https://github.com/threadali/claude-code-saas-starter/generate) [![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-d97757)](https://code.claude.com/docs/en/overview)
+[![License MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE) [![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github&logoColor=white)](https://github.com/threadali/liftoff-saas/generate) [![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-d97757)](https://code.claude.com/docs/en/overview)
 
 <!-- demo.gif: add docs/assets/demo.gif -->
 
@@ -19,7 +19,7 @@ Growing pains not included.
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
-gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+gh repo create my-saas --template threadali/liftoff-saas --private --clone
 cd my-saas && claude
 ```
 
@@ -32,7 +32,7 @@ You need a paid Claude plan or a Console account, Node.js 18 or newer, and Git. 
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
-gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+gh repo create my-saas --template threadali/liftoff-saas --private --clone
 cd my-saas; claude
 ```
 </details>
@@ -42,7 +42,7 @@ cd my-saas; claude
 
 ```bat
 curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
-gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+gh repo create my-saas --template threadali/liftoff-saas --private --clone
 cd my-saas && claude
 ```
 </details>
@@ -52,7 +52,7 @@ cd my-saas && claude
 
 ```bash
 npm install -g @anthropic-ai/claude-code@latest
-npx degit threadali/claude-code-saas-starter my-saas
+npx degit threadali/liftoff-saas my-saas
 cd my-saas && claude
 ```
 
@@ -63,7 +63,7 @@ Install with your own user and never with `sudo`. The `degit` step copies the fi
 <summary><img src="https://cdn.simpleicons.org/git/f05032" height="16" alt="Git logo"> <b>No GitHub CLI</b></summary>
 
 ```bash
-git clone --depth 1 https://github.com/threadali/claude-code-saas-starter my-saas
+git clone --depth 1 https://github.com/threadali/liftoff-saas my-saas
 cd my-saas && rm -rf .git && git init
 claude
 ```
@@ -96,7 +96,7 @@ Claude then asks one plain question (does one person pay, or a team or company?)
 
 ## What's inside
 
-Small on purpose. A handful of files you can read in ten minutes, with everything else arriving only when a feature needs it.
+Liftoff SaaS is a Claude Code starter template that stays small on purpose. A handful of files you can read in ten minutes, with everything else arriving only when a feature needs it.
 
 <p align="center"><img src="docs/assets/structure.svg" alt="Project tree showing CLAUDE.md and project.yml always loaded, a .claude folder with skills, rules, hooks and agents, and an expert skills library, templates, a helper CLI and CI that load or run on demand" width="820"></p>
 
@@ -145,7 +145,7 @@ For developers who want the mechanics, the [developer guide](docs/GUIDE.md) has 
 
 ## Contributing
 
-Ideas and fixes are welcome. Open an issue before anything bigger than a typo, keep skills short, and be kind to everyone here (we follow the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)). Found a security problem? Please report it privately through [GitHub security advisories](https://github.com/threadali/claude-code-saas-starter/security/advisories/new) instead of an open issue.
+Ideas and fixes are welcome. Open an issue before anything bigger than a typo, keep skills short, and be kind to everyone here (we follow the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/)). Found a security problem? Please report it privately through [GitHub security advisories](https://github.com/threadali/liftoff-saas/security/advisories/new) instead of an open issue.
 
 ## Credits
 

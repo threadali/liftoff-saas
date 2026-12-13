@@ -1,6 +1,6 @@
 ---
 name: structure-audit
-description: Read-only audit of an existing project's folders and docs against this template's standard (numbered docs layout, blueprint modules, root files). Reports what is present, missing, misplaced, duplicated or has stale links, with a proposed git mv for each, and changes nothing. Use when adopting an existing codebase, when docs feel messy, or before structure-fix. Source - https://github.com/threadali/claude-code-saas-starter
+description: Read-only audit of an existing project's folders and docs against this template's standard (numbered docs layout, blueprint modules, root files). Reports what is present, missing, misplaced, duplicated or has stale links, with a proposed git mv for each, and changes nothing. Use when adopting an existing codebase, when docs feel messy, or before structure-fix. Source - https://github.com/threadali/liftoff-saas
 ---
 # Structure audit (read-only)
 

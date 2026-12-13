@@ -1,4 +1,4 @@
-# Claude Code SaaS Starter, developer guide
+# Liftoff SaaS developer guide (Claude Code Starter Template)
 
 > New here and don't code? Start with the [README](../README.md) instead.
 
@@ -46,7 +46,7 @@ Install steps for every device (macOS, Linux, Windows PowerShell, CMD, npm) are 
 ### A. Starting a new SaaS from it
 
 ```bash
-gh repo create my-saas --template threadali/claude-code-saas-starter --private --clone
+gh repo create my-saas --template threadali/liftoff-saas --private --clone
 cd my-saas
 node scripts/kit.mjs doctor          # Node 18+ is the only requirement
 claude                               # open Claude Code

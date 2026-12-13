@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
-  <title id="t">How Claude Code SaaS Starter takes an idea to a launched SaaS</title>
+  <title id="t">How Liftoff SaaS takes an idea to a launched SaaS</title>
   <desc id="d">Five steps left to right: you describe the idea in plain words; kickoff asks a few questions and sets your level; the stack, data and costs are explained side by side and you approve; features are built one at a time with a spec, tests and checks; then security, backups and a release with rollback for launch. Below, the growth path from Solo to Teams to Enterprise, each step planned so nothing is rebuilt.</desc>
   <style>
     .t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#2d3142}

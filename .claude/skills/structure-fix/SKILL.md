@@ -1,6 +1,6 @@
 ---
 name: structure-fix
-description: Apply an approved structure-audit in small batches - git mv to keep history, repair every relative link after each batch, add a README.md index per docs folder, never delete content, commit per batch and ask before each one. Use after structure-audit when the user approves reorganising an existing project's folders and docs. Source - https://github.com/threadali/claude-code-saas-starter
+description: Apply an approved structure-audit in small batches - git mv to keep history, repair every relative link after each batch, add a README.md index per docs folder, never delete content, commit per batch and ask before each one. Use after structure-audit when the user approves reorganising an existing project's folders and docs. Source - https://github.com/threadali/liftoff-saas
 ---
 # Structure fix (applies an approved audit)
 

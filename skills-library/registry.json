@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "upstream": "threadali/claude-code-saas-starter",
+  "upstream": "threadali/liftoff-saas",
   "ref": "main",
   "phases": [
     "discover",

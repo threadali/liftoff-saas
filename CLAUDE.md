@@ -1,6 +1,6 @@
 # Project instructions
 
-This repo is built from **Claude Code SaaS Starter**, a SaaS starter template for Claude Code that grows
+This repo is built from **Liftoff SaaS**, a SaaS starter template for Claude Code that grows
 with you (`project.yml -> level`: solo, teams, enterprise). It ships almost empty on purpose: the stack,
 folders and skills are decided per project, at runtime, and recorded in `project.yml`.
 
