@@ -57,3 +57,16 @@ you think, so say so before the decision.
 - If two options are close, say so, and choose the one the team already knows.
 - If the owner's preferred tool is weaker for this project, say it once with evidence, then respect the decision and record it.
 - If the stack must change later, treat it as normal planned work, not a failure.
+
+## Example summary page for the owner (shape only)
+1. What we are building and the three choices that matter most (hosting, database, payments).
+2. Recommended stack in one table: layer, pick, monthly cost now, monthly cost at 1,000 customers (dated).
+3. The alternative stack and when it would be better.
+4. What could make us change our mind, and the review date.
+5. What we need from you: approval, accounts to create, any country or compliance facts we assumed.
+
+## Common owner questions
+- "Is this the cheapest?" Show the cost table and the lowest-cost whole stack side by side.
+- "Will it handle growth?" Name the first limit that will bite and the step that fixes it.
+- "Can another developer take over?" Point to the popularity and hiring notes and the written decisions.
+- "Can we change later?" Show the exit plan sentence for each layer and its rough effort.

@@ -51,3 +51,20 @@ parts you do not need. A starter that fails tenant isolation tests is a liabilit
 - [ ] Exit plan per layer.
 - [ ] Commands verified on the scaffold.
 - [ ] Review-by date set (suggest 6 months, or earlier for fast-moving layers such as AI providers).
+
+## Worked mini-example (illustrative, no real products named)
+Project: scheduling tool for small clinics, two developers, launch in 3 months, EU customers.
+- Hard constraints: EU data region; invoices with VAT; email reminders; SMS optional later.
+- Layers in scope: web framework, relational store, auth, billing, email, object storage, hosting, error tracking.
+- Dropped for now: search, vector store, analytics warehouse, workflow engine (no workload needs them).
+- Research output per layer: three candidates, fact sheet, weighted score, one recommendation, one alternative.
+- Cross-layer check: region availability for each layer, billing provider supports VAT and the seller's country.
+- Result file: stack decision with sources and dates, one ADR for the database and one for billing, review in 6 months.
+
+## When the user already chose a tool
+Treat it as a candidate with a head start. Run the same fact sheet. If it fails a hard constraint, say which
+and show evidence; if it merely scores lower, record the gap and proceed with the owner's choice.
+
+## When live research is unavailable
+State it at the top of the output. Provide the criteria, the fact-sheet template and the questions only,
+mark every pick "unverified, check before committing", and schedule the verification step in the plan.
