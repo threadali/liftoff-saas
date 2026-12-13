@@ -77,3 +77,4 @@ Docs
 7. Delete the test user: expect their analytics rows gone or anonymised.
 8. Run the tests from the checklist and paste the printed summary into the report.
 9. Keep the screenshot and printouts with the report, not in chat only.
+10. Re-run the whole checklist after any fix.
