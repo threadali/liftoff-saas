@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="t d">
+  <title id="t">What is inside Claude Code SaaS Starter</title>
+  <desc id="d">A small project tree: CLAUDE.md, project.yml, .claude with skills, rules, hooks and agents, an expert skills library, templates, a helper CLI and CI.</desc>
+  <style>
+    .bg{fill:#0f1720}.card{fill:#16202b;stroke:#26323f}
+    .tree{font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c9d4df}
+    .dir{fill:#7cc4ff}.file{fill:#e8edf2}
+    .note{font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8fa3b5}
+    .h{font:600 17px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#ffffff}
+    .tag{font:600 11px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+  </style>
+  <rect class="bg" width="880" height="470" rx="14"/>
+  <circle cx="28" cy="26" r="6" fill="#ff5f57"/><circle cx="48" cy="26" r="6" fill="#febc2e"/><circle cx="68" cy="26" r="6" fill="#28c840"/>
+  <text class="h" x="92" y="31">my-saas/  <tspan class="note">— small on day one, grows only when you need it</tspan></text>
+  <rect class="card" x="20" y="50" width="840" height="400" rx="10"/>
+  <g class="tree">
+    <text x="44" y="88"><tspan class="file">CLAUDE.md</tspan></text>            <text class="note" x="330" y="88">How Claude works with you: plain words, prove it works, never guess</text>
+    <text x="44" y="122"><tspan class="file">project.yml</tspan></text>          <text class="note" x="330" y="122">Every decision in one place: stack, level (solo / teams / enterprise)</text>
+    <text x="44" y="156"><tspan class="dir">.claude/</tspan></text>
+    <text x="44" y="186">├─ <tspan class="dir">skills/</tspan></text>             <text class="note" x="330" y="186">Core skills: kickoff, plain-to-spec, feature-builder, code-review</text>
+    <text x="44" y="216">├─ <tspan class="dir">rules/</tspan></text>              <text class="note" x="330" y="216">Safety rules that switch on for the files you touch</text>
+    <text x="44" y="246">├─ <tspan class="dir">hooks/</tspan></text>              <text class="note" x="330" y="246">Stop leaked secrets, force-pushes and risky commands</text>
+    <text x="44" y="276">└─ <tspan class="dir">agents/</tspan></text>             <text class="note" x="330" y="276">Architect, security reviewer, verifier</text>
+    <text x="44" y="310"><tspan class="dir">skills-library/</tspan></text>      <text class="note" x="330" y="310">Expert skills (auth, billing, tenancy, AI, deploys) fetched when needed</text>
+    <text x="44" y="344"><tspan class="dir">templates/</tspan></text>           <text class="note" x="330" y="344">Docs and a folder menu, created only when a feature needs them</text>
+    <text x="44" y="378"><tspan class="file">scripts/kit.mjs</tspan></text>     <text class="note" x="330" y="378">Zero-dependency helper: status, skills, scaffold, secret scan</text>
+    <text x="44" y="412"><tspan class="dir">.github/</tspan></text>             <text class="note" x="330" y="412">CI that detects your stack: lint, types, tests, build</text>
+  </g>
+  <rect x="196" y="72" width="122" height="22" rx="12" fill="#1f3a2b"/><text class="tag" x="257" y="88" fill="#5fd38d" text-anchor="middle">ALWAYS LOADED</text>
+  <rect x="196" y="294" width="122" height="22" rx="12" fill="#2b2f45"/><text class="tag" x="257" y="310" fill="#a5b4fc" text-anchor="middle">LOADS ON DEMAND</text>
+</svg>

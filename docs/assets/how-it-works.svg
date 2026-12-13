@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="330" viewBox="0 0 880 330" role="img" aria-labelledby="t d">
+  <title id="t">How Claude Code SaaS Starter takes an idea to a launched SaaS</title>
+  <desc id="d">Five steps left to right: you describe the idea in plain words; kickoff asks a few questions and sets your level; the stack, data and costs are explained side by side and you approve; features are built one at a time with a spec, tests and checks; then security, backups and a release with rollback for launch. Below, the growth path from Solo to Teams to Enterprise, each step planned so nothing is rebuilt.</desc>
+  <style>
+    .t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#2d3142}
+    .s{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#5c6378}
+    .n{font:600 11px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8a90a2;letter-spacing:.08em}
+    .box{fill:#ffffff;stroke:#d6d8de}
+    .focal{fill:#fff4ef;stroke:#bf4520;stroke-width:1.5}
+    .ln{stroke:#9aa0b0;stroke-width:1.5;fill:none}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0b0"/></marker></defs>
+  <rect width="880" height="330" rx="14" fill="#f5f5f5"/>
+
+  <text class="n" x="20" y="34">FROM IDEA TO LAUNCH</text>
+  <rect class="box" x="20" y="48" width="150" height="128" rx="10"/>
+  <text class="t" x="36" y="78">1  Your idea</text>
+  <text class="s" x="36" y="104">Say it in plain</text><text class="s" x="36" y="122">words. No tech</text><text class="s" x="36" y="140">talk needed.</text>
+
+  <rect class="box" x="192" y="48" width="150" height="128" rx="10"/>
+  <text class="t" x="208" y="78">2  Kickoff</text>
+  <text class="s" x="208" y="104">A few questions,</text><text class="s" x="208" y="122">an honest verdict,</text><text class="s" x="208" y="140">your level set.</text>
+
+  <rect class="focal" x="364" y="48" width="150" height="128" rx="10"/>
+  <text class="t" x="380" y="78" fill="#bf4520">3  You approve</text>
+  <text class="s" x="380" y="104">Stack, data and</text><text class="s" x="380" y="122">cost explained side</text><text class="s" x="380" y="140">by side. Your call.</text>
+
+  <rect class="box" x="536" y="48" width="150" height="128" rx="10"/>
+  <text class="t" x="552" y="78">4  Build</text>
+  <text class="s" x="552" y="104">One feature at a</text><text class="s" x="552" y="122">time: spec, tests,</text><text class="s" x="552" y="140">code, proof.</text>
+
+  <rect class="box" x="708" y="48" width="150" height="128" rx="10"/>
+  <text class="t" x="724" y="78">5  Launch</text>
+  <text class="s" x="724" y="104">Security review,</text><text class="s" x="724" y="122">backups, release</text><text class="s" x="724" y="140">with rollback.</text>
+
+  <path class="ln" d="M170 112 H188" marker-end="url(#a)"/>
+  <path class="ln" d="M342 112 H360" marker-end="url(#a)"/>
+  <path class="ln" d="M514 112 H532" marker-end="url(#a)"/>
+  <path class="ln" d="M686 112 H704" marker-end="url(#a)"/>
+
+  <text class="n" x="20" y="222">GROWS WITH YOU, NO REBUILD</text>
+  <rect x="20" y="236" width="270" height="62" rx="10" fill="#ffffff" stroke="#d6d8de"/>
+  <text class="t" x="36" y="262">Solo</text><text class="s" x="36" y="284">One person pays. Light and fast.</text>
+  <rect x="305" y="236" width="270" height="62" rx="10" fill="#ffffff" stroke="#d6d8de"/>
+  <text class="t" x="321" y="262">Teams</text><text class="s" x="321" y="284">Workspaces, members, roles, invites.</text>
+  <rect x="590" y="236" width="270" height="62" rx="10" fill="#ffffff" stroke="#d6d8de"/>
+  <text class="t" x="606" y="262">Enterprise</text><text class="s" x="606" y="284">SSO, dedicated data, region, audit.</text>
+  <path class="ln" d="M290 267 H301" marker-end="url(#a)"/>
+  <path class="ln" d="M575 267 H586" marker-end="url(#a)"/>
+</svg>

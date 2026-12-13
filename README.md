@@ -2,8 +2,11 @@
 
 # Claude Code SaaS Starter
 
-**A SaaS starter template for Claude Code that grows with you: Solo, Teams, Enterprise.**
-Any stack, safety built in, and expert help that appears only when you need it.
+**Turn your idea into a working SaaS in a single sitting, on enterprise-grade foundations.**
+
+Skip the hiring and the stack debates. Describe what you want in plain words; Claude Code builds it
+with security, billing and scaling already figured out.
+*Starts small, grows up fast: solo → teams → enterprise. Growing pains not included.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Use this template](https://img.shields.io/badge/GitHub-Use%20this%20template-2ea44f?logo=github)](https://github.com/threadali/claude-code-saas-starter/generate)
@@ -34,6 +37,13 @@ This template is how I avoid them. You describe your idea in plain words; Claude
 - **You speak plainly.** Say what you want in everyday words; Claude restates it as a precise spec
   and waits for your yes before building.
 - **Your folders grow with the project.** Nothing is created until you need it.
+
+## What's inside
+
+Small on purpose. A handful of files you can read in ten minutes; everything else arrives only when
+a feature needs it.
+
+<p align="center"><img src="docs/assets/structure.svg" alt="Project tree: CLAUDE.md and project.yml always loaded; .claude with skills, rules, hooks and agents; an expert skills library, templates, a helper CLI and CI that load or run on demand" width="820"></p>
 
 ## Quick start
 
@@ -120,6 +130,8 @@ about your idea, recommends a stack, and builds only after you approve. No termi
 Claude desktop app and at [claude.ai/code](https://claude.ai/code).
 
 ## From idea to launched SaaS
+
+<p align="center"><img src="docs/assets/how-it-works.svg" alt="Five steps: your idea, kickoff, you approve the stack and costs, build feature by feature, launch with rollback; then the growth path Solo, Teams, Enterprise" width="820"></p>
 
 1. **Discovery (about 5 minutes).** A plain-language interview ending in an honest
    proceed / pivot / stop read on the idea. "You decide" is always a valid answer.
