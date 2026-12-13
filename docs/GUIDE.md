@@ -113,7 +113,7 @@ category, auth, billing, email, storage, search, AI, hosting, CI, observability,
 
 Always on (6): **`kickoff`**, **`skill-manager`**, the writing-code pair **`feature-builder`** and
 **`code-review`**, and the tidy-up pair **`structure-audit`** and **`structure-fix`**. The core coding principles (think before coding,
-simplicity first, surgical changes, goal-driven execution) are in `CLAUDE.md`.
+smallest working change, stay in scope, prove it) are in `CLAUDE.md`.
 
 The remaining 28 download on demand, by phase:
 
@@ -256,10 +256,10 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md). Maintainer steps are in the section b
 
 ## Credits
 
-Made by Ali Sheikh — [Rank Arrow](https://rankarrow.com) · [LinkedIn](https://www.linkedin.com/in/thread-ali/) · [YouTube](https://www.youtube.com/@AliSheikhSEO) · [Facebook](https://www.facebook.com/AliSheikhSEO/)
+Built by Ali Sheikh from studying Claude Code in depth, building 50+ successful SaaS businesses and working side by side with 100+ AI developers and automation engineers.
 
-- Core coding principles adapted from **Andrej Karpathy's guidelines** as packaged in
-  [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+[Rank Arrow](https://rankarrow.com) · [LinkedIn](https://www.linkedin.com/in/thread-ali/) · [YouTube](https://www.youtube.com/@AliSheikhSEO) · [Facebook](https://www.facebook.com/AliSheikhSEO/)
+
 - Community skills and plugins belong to their authors and are not bundled.
 
 ## License

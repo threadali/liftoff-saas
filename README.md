@@ -86,10 +86,10 @@ SEO and GEO plugins on request.
 
 ## Credits
 
-Made by Ali Sheikh — [Rank Arrow](https://rankarrow.com) · [LinkedIn](https://www.linkedin.com/in/thread-ali/) · [YouTube](https://www.youtube.com/@AliSheikhSEO) · [Facebook](https://www.facebook.com/AliSheikhSEO/)
+Built by Ali Sheikh from studying Claude Code in depth, building 50+ successful SaaS businesses and working side by side with 100+ AI developers and automation engineers.
 
-Core coding principles adapted from Andrej Karpathy's guidelines as packaged in
-[multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+[Rank Arrow](https://rankarrow.com) · [LinkedIn](https://www.linkedin.com/in/thread-ali/) · [YouTube](https://www.youtube.com/@AliSheikhSEO) · [Facebook](https://www.facebook.com/AliSheikhSEO/)
+
 Community skills and plugins belong to their authors and are not bundled.
 
 **License:** [MIT](LICENSE) © 2026 Ali Sheikh (threadali)

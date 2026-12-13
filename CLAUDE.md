@@ -37,15 +37,13 @@ Filled in by `kickoff` after the stack is chosen. Anytime: `node scripts/kit.mjs
 Pause for approval according to `project.yml → review_mode` (full / lean / solo).
 - install: `unknown` · dev: `unknown` · lint: `unknown` · typecheck: `unknown` · test: `unknown` · build: `unknown`
 
-## How to work (core principles, after Andrej Karpathy's guidelines)
-1. **Think before coding** — state assumptions, name ambiguity and trade-offs, suggest the simpler
-   option when there is one, ask when unsure instead of guessing.
-2. **Simplicity first** — the least code that solves today's problem. No speculative features,
-   abstractions or config "for later".
-3. **Surgical changes** — touch only what the task needs, match the surrounding style, mention
-   unrelated problems instead of fixing them uninvited.
-4. **Goal-driven** — turn the task into checkable success criteria (ideally a failing test), then
-   loop until they pass.
+## How to work
+1. **Plan before you type** — say what you assume and what is unclear, offer the simpler route
+   when there is one, and ask rather than guess.
+2. **Smallest working change** — solve today's problem with the least code. Nothing built "for later".
+3. **Stay in scope** — change only what the task needs, follow the local style, and report other
+   problems instead of fixing them unasked.
+4. **Prove it** — define a check that shows success (a failing test is best) and keep going until it passes.
 
 ## Non-negotiables
 - Never invent facts: status, test results, metrics, versions or "current best" tools.
