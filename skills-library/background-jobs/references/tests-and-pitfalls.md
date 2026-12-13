@@ -50,3 +50,27 @@ def test_context_cleared(tenant_a, tenant_b):
 - Must happen exactly when something else commits? Outbox.
 - Several steps, days, human waits? Workflow.
 - Periodic? Scheduler + lock + last-run status.
+
+## Example: crash recovery test (TypeScript, illustrative)
+```ts
+it('resumes after a crash without duplicating step one', async () => {
+  const job = await enqueue('import.run', { tenantId: A, importId });
+  failOnceAt('step-3');                       // test hook throws during the third step
+  await runWorker(job); await runWorker(job); // first run fails, retry completes
+  expect(await rowsCreated(importId)).toBe(EXPECTED);        // not doubled
+  expect(await emailsSent(importId)).toBe(1);
+});
+```
+
+## Review checklist for a new job type
+- [ ] Payload has tenant id, schema version, ids only.
+- [ ] Idempotency strategy named and tested.
+- [ ] Retry class, max attempts, timeout, queue lane chosen.
+- [ ] Per-tenant concurrency or rate limit considered.
+- [ ] DLQ alert and replay path exist.
+- [ ] Metrics and a log line per run.
+- [ ] Documented owner and what a human does when it fails.
+
+## Local development
+Run the worker in the same process mode as tests (inline execution) for quick feedback, but keep one test
+suite that uses the real queue driver to catch serialisation problems (payloads that cannot be encoded).
