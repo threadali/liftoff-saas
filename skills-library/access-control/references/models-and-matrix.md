@@ -62,3 +62,16 @@ members with a restricted role and an expiry; keep them out of tenant-wide listi
 "We write one table saying who may do what. The server checks that table on every action. The screen
 only hides buttons to be polite. A second, separate check asks whether the customer's plan includes the
 feature. Both checks must pass."
+
+## Common mistakes
+- Checking the role in the front end only.
+- Using "admin" as a catch-all and then special-casing it in twenty files.
+- Treating a plan upgrade as a permission change (it is an entitlement change).
+- Letting API keys inherit the full role of the person who created them.
+- Forgetting non-HTTP doors: exports, scheduled reports, webhooks, realtime, file downloads, admin scripts.
+- Role names in the database that do not match the matrix document: the document is the contract, update both in the same commit.
+
+## Versioning the permission set
+Keep `permissions.md` and the grants table in one commit. Adding a permission: default it to "off" for
+every role except owner, then grant deliberately. Removing one: deprecate, then remove after a release.
+Record meaningful changes (a role gaining export, for example) in the changelog because customers rely on them.
