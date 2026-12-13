@@ -1,0 +1,56 @@
+name: _deploy (reusable, SSH server)
+
+# Reusable deploy for self-managed servers. For managed/serverless hosts, ci-cd-deploy replaces
+# the "Deploy" step with the platform's official action/CLI and keeps the same gates.
+on:
+  workflow_call:
+    inputs:
+      environment: { type: string, required: true }
+      run_migrations: { type: boolean, default: false }
+    secrets:
+      SSH_PRIVATE_KEY: { required: true }
+      SSH_KNOWN_HOSTS: { required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}   # protect "production" with required reviewers in repo settings
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    outputs:
+      release_id: ${{ steps.ship.outputs.release_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install + build (commands from project.yml)
+        run: |
+          INSTALL="$(node scripts/kit.mjs get commands.install)" || { echo "commands.install not set in project.yml"; exit 1; }
+          BUILD="$(node scripts/kit.mjs get commands.build --default '')"
+          bash -c "$INSTALL"; [ -n "$BUILD" ] && bash -c "$BUILD" || true
+      - name: SSH setup
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          printf 'Host *\n  IdentityFile ~/.ssh/id_deploy\n' > ~/.ssh/config
+      - id: ship
+        name: Deploy
+        env:
+          SSH_HOST: ${{ vars.SSH_HOST }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+          APP_ROOT: ${{ vars.APP_ROOT }}
+          RUN_MIGRATIONS: ${{ inputs.run_migrations }}
+        run: bash infrastructure/deploy/deploy.sh
+
+  smoke:
+    needs: deploy
+    uses: ./.github/workflows/smoke-tests.yml
+    with:
+      base_url: ${{ vars.APP_URL }}

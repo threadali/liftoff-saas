@@ -1,0 +1,51 @@
+# Single source of truth for project-level decisions.
+# Filled in by the `kickoff`, `stack-selector`, `tenancy-architect` and `data-architect` skills.
+# Every value is either a verified decision (with a link to its ADR) or `unknown`.
+
+status: uninitialized   # uninitialized | discovery | foundation | build | quality | launch | operate
+review_mode: lean       # full: approve every decision + agent reviews · lean: approve at phase boundaries and risky changes · solo: no pauses (still never deploys/deletes)
+
+project:
+  name: unknown
+  one_liner: unknown
+  owner: unknown
+  profile: [saas]        # add: ai, website, api-only, mobile-backend, internal-tool ...
+
+tenancy:
+  model: unknown         # decided by tenancy-architect; see docs/decisions/
+  tenant_resolution: unknown
+  adr: null
+
+stack:                   # decided by stack-selector; names are researched at decision time
+  decided_on: null
+  review_by: null        # decisions expire; re-run stack-selector after this date
+  layers: {}             # e.g. frontend, backend, auth, billing, hosting, ci ... -> { choice, adr }
+
+data:
+  stores: []             # decided by data-architect: [{ role, category, choice, system_of_record, adr }]
+
+commands:
+  install: unknown
+  dev: unknown
+  lint: unknown
+  lint_file: unknown     # single-file lint used by the post-edit hook; may contain {file}
+  typecheck: unknown
+  test: unknown
+  build: unknown
+  smoke: unknown         # critical-journey smoke tests against $BASE_URL (optional)
+  test_full: unknown     # full regression for nightly (optional)
+
+deploy:                  # filled by ci-cd-deploy after hosting is decided; read by templates/cicd
+  target: unknown        # ssh-server | managed-platform | container-platform | serverless
+  artifact_dir: unknown  # what to ship after build (e.g. a build output dir, or . for interpreted apps)
+  remote_install: unknown  # run inside the new release on the server (deps, cache warm-up)
+  migrate: unknown       # migration command; production runs only with approval
+  restart: unknown       # process reload command on the server
+  health_path: /health   # public path checked by smoke tests
+  health_local_url: unknown  # on-server URL checked before a release is kept, e.g. http://127.0.0.1:<port>/health
+  keep_releases: 5
+
+modules: []              # scaffolded modules (kit.mjs scaffold), e.g. product, docs, database, tests
+
+skills:
+  installed: [code-review, feature-builder, kickoff, skill-manager]

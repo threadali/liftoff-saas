@@ -1,0 +1,999 @@
+{
+  "version": 1,
+  "upstream": null,
+  "ref": "main",
+  "phases": [
+    "discover",
+    "foundation",
+    "build",
+    "quality",
+    "ship"
+  ],
+  "skills": [
+    {
+      "id": "product-discovery",
+      "phase": "discover",
+      "tags": [
+        "product",
+        "strategy"
+      ],
+      "triggers": [
+        "idea",
+        "brief",
+        "market",
+        "competitor",
+        "audience",
+        "icp",
+        "pricing hypothesis",
+        "scope",
+        "agency",
+        "business idea",
+        "app idea"
+      ],
+      "description": "Turn a SaaS idea into a short product brief - problem, target customer, value, competitors, pricing hypothesis, success metrics and riskiest assumptions. Use at project start or when scope or audience is unclear.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "requirements-prd",
+      "phase": "discover",
+      "tags": [
+        "product",
+        "requirements"
+      ],
+      "triggers": [
+        "prd",
+        "requirements",
+        "spec",
+        "user story",
+        "acceptance criteria",
+        "mvp",
+        "process",
+        "current process",
+        "map the process"
+      ],
+      "description": "Write a lean PRD with numbered requirements, user stories, acceptance criteria and non-functional requirements (security, performance, tenancy, compliance), traceable to features and tests. Use after discovery or when a feature needs a spec.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "tenancy-architect",
+      "phase": "discover",
+      "tags": [
+        "architecture",
+        "tenancy"
+      ],
+      "triggers": [
+        "tenant",
+        "multi-tenant",
+        "multitenant",
+        "workspace",
+        "organization",
+        "isolation",
+        "silo",
+        "residency",
+        "client portal",
+        "clients log in",
+        "internal tool"
+      ],
+      "description": "Decide whether the app needs multi-tenancy (internal tool, client portal or SaaS) and design the model (shared, schema-per-tenant, database-per-tenant or hybrid), tenant resolution and isolation enforcement, explained side by side. Use when starting a SaaS, adding enterprise/regulated customers, or when isolation, noisy neighbours or per-tenant data residency come up.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "data-architect",
+      "phase": "discover",
+      "tags": [
+        "architecture",
+        "data"
+      ],
+      "triggers": [
+        "database",
+        "data model",
+        "schema design",
+        "nosql",
+        "graph",
+        "vector",
+        "search index",
+        "time-series",
+        "warehouse",
+        "store"
+      ],
+      "description": "Decide which data store categories a SaaS needs (relational, document, key-value, wide-column, graph, search, vector, time-series, analytical, cache), which one is the system of record, and how they stay in sync - side by side, before picking products. Use for data modeling, adding a new kind of store, or when one database stops fitting a workload.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "stack-selector",
+      "phase": "discover",
+      "tags": [
+        "architecture",
+        "stack"
+      ],
+      "triggers": [
+        "stack",
+        "framework",
+        "which database",
+        "hosting",
+        "provider",
+        "choose",
+        "compare",
+        "library",
+        "vendor"
+      ],
+      "requires": [
+        "data-architect"
+      ],
+      "description": "Research and recommend a concrete, current tech stack for every layer of a SaaS from the project's own constraints, with live web research, a scored side-by-side comparison and at least one clear recommendation. Use when choosing or re-evaluating any framework, database product, host, auth, billing or AI provider.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "auth-identity",
+      "phase": "foundation",
+      "tags": [
+        "security",
+        "auth"
+      ],
+      "triggers": [
+        "login",
+        "signup",
+        "auth",
+        "session",
+        "sso",
+        "saml",
+        "oidc",
+        "mfa",
+        "password",
+        "passkey",
+        "invite"
+      ],
+      "description": "Implement authentication and identity for a multi-tenant SaaS - signup, login, sessions, MFA, passwordless, social login, enterprise SSO, invitations and account recovery. Use when building or changing any login, session or identity flow.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "access-control",
+      "phase": "foundation",
+      "tags": [
+        "security",
+        "auth"
+      ],
+      "triggers": [
+        "role",
+        "permission",
+        "rbac",
+        "abac",
+        "authorization",
+        "who can",
+        "policy"
+      ],
+      "description": "Design and implement authorization - roles, permissions, RBAC/ABAC, resource ownership, plan entitlements and policy checks per tenant. Use when adding roles, protecting endpoints, or deciding who can do what.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "api-design",
+      "phase": "foundation",
+      "tags": [
+        "backend",
+        "api"
+      ],
+      "triggers": [
+        "api",
+        "endpoint",
+        "rest",
+        "graphql",
+        "rpc",
+        "pagination",
+        "versioning",
+        "api key",
+        "sdk"
+      ],
+      "description": "Design consistent, versioned, tenant-safe APIs - resource naming, contracts/schemas, pagination, errors, idempotency, rate limits and docs. Use when adding or changing endpoints, public APIs or SDK surfaces.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "db-migrations",
+      "phase": "foundation",
+      "tags": [
+        "backend",
+        "data"
+      ],
+      "triggers": [
+        "migration",
+        "schema change",
+        "backfill",
+        "alter table",
+        "rename column",
+        "zero downtime"
+      ],
+      "description": "Write and run safe schema and data migrations across environments and tenants - expand/contract, backfills, zero-downtime changes, rollback plans. Use for any schema change, data backfill or migration across many tenant databases or schemas.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ui-design-system",
+      "phase": "foundation",
+      "tags": [
+        "frontend",
+        "design"
+      ],
+      "triggers": [
+        "ui",
+        "design",
+        "component",
+        "theme",
+        "dark mode",
+        "layout",
+        "dashboard ui",
+        "landing",
+        "accessibility"
+      ],
+      "description": "Set up and apply a SaaS design system - tokens, components, layout shells (app, settings, billing, admin), empty/loading/error states, accessibility and a non-generic visual direction. Use when building UI, choosing a component library or reviewing how the product looks.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "onboarding-flows",
+      "phase": "foundation",
+      "tags": [
+        "product",
+        "frontend"
+      ],
+      "triggers": [
+        "onboarding",
+        "trial",
+        "first run",
+        "activation",
+        "setup wizard",
+        "checklist",
+        "sample data"
+      ],
+      "description": "Build signup-to-value onboarding for a SaaS - tenant creation, trial, invites, setup checklist, sample data and activation tracking. Use when designing first-run experience, trials or activation.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "feature-builder",
+      "phase": "build",
+      "tags": [
+        "workflow"
+      ],
+      "triggers": [
+        "feature",
+        "implement",
+        "build",
+        "add",
+        "create"
+      ],
+      "description": "Build a feature end to end with a plan, tests first, small commits, verification and doc updates - preserving existing behaviour. Use for any new feature or significant change to an existing one.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "billing-subscriptions",
+      "phase": "build",
+      "tags": [
+        "billing"
+      ],
+      "triggers": [
+        "billing",
+        "payment",
+        "subscription",
+        "plan",
+        "pricing",
+        "checkout",
+        "invoice",
+        "seat",
+        "metered",
+        "usage-based",
+        "webhook",
+        "dunning",
+        "tax"
+      ],
+      "description": "Implement SaaS billing - plans, pricing models (flat, per-seat, usage/metered, hybrid), checkout, subscriptions, trials, proration, dunning, invoices, tax and entitlements, with secure webhooks. Use for anything involving payments, plans or limits.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "background-jobs",
+      "phase": "build",
+      "tags": [
+        "backend"
+      ],
+      "triggers": [
+        "job",
+        "queue",
+        "worker",
+        "cron",
+        "schedule",
+        "async",
+        "import",
+        "export",
+        "batch",
+        "retry",
+        "automate",
+        "automation",
+        "workflow",
+        "every day",
+        "every week",
+        "reminder",
+        "report"
+      ],
+      "description": "Design queues, workers, scheduled jobs and event processing that are idempotent, retry-safe, tenant-aware and observable. Use for emails, imports, exports, webhooks, AI processing, reports or anything slow or async.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "notifications",
+      "phase": "build",
+      "tags": [
+        "backend",
+        "product"
+      ],
+      "triggers": [
+        "email",
+        "notification",
+        "push",
+        "sms",
+        "digest",
+        "unsubscribe",
+        "in-app"
+      ],
+      "description": "Build transactional email, in-app, push and chat notifications with templates, preferences, deliverability and tenant branding. Use when sending any message to users.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "file-storage",
+      "phase": "build",
+      "tags": [
+        "backend"
+      ],
+      "triggers": [
+        "upload",
+        "file",
+        "attachment",
+        "avatar",
+        "image",
+        "storage",
+        "bucket",
+        "download",
+        "pdf"
+      ],
+      "description": "Handle uploads, downloads and generated files securely - object storage layout per tenant, signed URLs, size/type validation, scanning, image processing, quotas and retention. Use for avatars, attachments, imports, exports or any user files.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "integrations-webhooks",
+      "phase": "build",
+      "tags": [
+        "backend",
+        "integrations"
+      ],
+      "triggers": [
+        "integration",
+        "oauth",
+        "connect",
+        "sync",
+        "third-party",
+        "outbound webhook",
+        "zapier",
+        "slack app",
+        "automate",
+        "automation",
+        "workflow",
+        "crm",
+        "gmail",
+        "google sheets",
+        "hubspot",
+        "notion",
+        "airtable",
+        "quickbooks",
+        "xero",
+        "api integration"
+      ],
+      "description": "Build third-party integrations (OAuth connections, API clients, imports/sync) and outbound webhooks for customers - secure, retryable and tenant-isolated. Use when connecting external services or letting customers subscribe to events.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "admin-console",
+      "phase": "build",
+      "tags": [
+        "backend",
+        "ops"
+      ],
+      "triggers": [
+        "admin",
+        "back office",
+        "backoffice",
+        "support tool",
+        "impersonate",
+        "internal tool"
+      ],
+      "description": "Build the internal back office - tenant lookup, plan overrides, support impersonation with audit, feature flag control, usage and health views. Use when support or operations need tooling.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "feature-flags",
+      "phase": "build",
+      "tags": [
+        "release"
+      ],
+      "triggers": [
+        "flag",
+        "rollout",
+        "beta",
+        "kill switch",
+        "experiment",
+        "a/b",
+        "canary"
+      ],
+      "description": "Add feature flags for gradual rollout, per-tenant beta access, kill switches and experiments, with cleanup. Use when shipping risky changes, betas, A/B tests or plan-gated features.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ai-features",
+      "phase": "build",
+      "tags": [
+        "ai"
+      ],
+      "triggers": [
+        "ai",
+        "llm",
+        "gpt",
+        "claude",
+        "chatbot",
+        "agent",
+        "embedding",
+        "rag",
+        "prompt",
+        "semantic search",
+        "summarize",
+        "generate",
+        "draft",
+        "classify",
+        "extract",
+        "ai agent"
+      ],
+      "description": "Build LLM/AI features into a SaaS - provider abstraction, prompt versioning, retrieval, evaluations, guardrails, per-tenant cost metering and data isolation. Use for any chat, agent, generation, summarization or semantic search feature.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "product-analytics",
+      "phase": "build",
+      "tags": [
+        "product",
+        "metrics"
+      ],
+      "triggers": [
+        "analytics",
+        "tracking",
+        "event",
+        "metric",
+        "kpi",
+        "mrr",
+        "churn",
+        "retention",
+        "funnel"
+      ],
+      "description": "Instrument product analytics and SaaS business metrics - event taxonomy, activation, retention, MRR, churn, expansion - privacy-safely and per tenant. Use when adding tracking, dashboards or reporting KPIs.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "test-strategy",
+      "phase": "quality",
+      "tags": [
+        "quality"
+      ],
+      "triggers": [
+        "test",
+        "testing",
+        "e2e",
+        "unit test",
+        "coverage",
+        "flaky",
+        "fixture"
+      ],
+      "description": "Set up and apply the testing strategy - test pyramid, tooling, fixtures, tenant-isolation and permission tests, E2E for critical journeys, CI gating. Use when setting up tests, writing tests for a feature, or when coverage of critical paths is unknown.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "regression-guard",
+      "phase": "quality",
+      "tags": [
+        "quality"
+      ],
+      "triggers": [
+        "refactor",
+        "redesign",
+        "upgrade",
+        "regression",
+        "breaking",
+        "deprecate",
+        "remove feature"
+      ],
+      "description": "Protect existing features during changes - impact analysis, preservation registry, regression test selection, before/after comparison and approved deprecations. Use before refactors, redesigns, dependency upgrades or any change to shared code.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "code-review",
+      "phase": "quality",
+      "tags": [
+        "quality"
+      ],
+      "triggers": [
+        "review",
+        "pr",
+        "pull request",
+        "diff",
+        "audit code"
+      ],
+      "description": "Review a diff or PR for correctness, tenant safety, security, simplicity, tests and maintainability, with ranked, actionable findings. Use before merging, or when the user asks to review code.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "security-audit",
+      "phase": "quality",
+      "tags": [
+        "security"
+      ],
+      "triggers": [
+        "security",
+        "threat model",
+        "owasp",
+        "pentest",
+        "vulnerability",
+        "audit",
+        "hardening"
+      ],
+      "description": "Run a SaaS security audit and threat model - tenant isolation, authn/authz, OWASP risks, secrets, dependencies, headers, rate limits, LLM risks - with prioritized fixes. Use before launch, before big releases, or after security-sensitive changes.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "performance-scaling",
+      "phase": "quality",
+      "tags": [
+        "quality",
+        "ops"
+      ],
+      "triggers": [
+        "slow",
+        "performance",
+        "latency",
+        "scale",
+        "load test",
+        "cache",
+        "index",
+        "optimize"
+      ],
+      "description": "Measure and improve performance and scalability - budgets, profiling, query/index tuning, caching, load tests, noisy-neighbour controls and capacity planning. Use when something is slow, before launch, or when planning for growth.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "ci-cd-deploy",
+      "phase": "ship",
+      "tags": [
+        "ops"
+      ],
+      "triggers": [
+        "deploy",
+        "ci",
+        "cd",
+        "pipeline",
+        "github actions",
+        "vps",
+        "server",
+        "ssh",
+        "docker",
+        "rollback",
+        "staging",
+        "production"
+      ],
+      "description": "Set up CI and deployment for the chosen host - fast checks, environments, secrets, migrations, release + rollback, health checks and smoke tests. Supports self-managed servers over SSH (native, Docker optional), managed platforms and serverless. Use when setting up or changing pipelines or deploys.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "observability",
+      "phase": "ship",
+      "tags": [
+        "ops"
+      ],
+      "triggers": [
+        "logging",
+        "logs",
+        "monitoring",
+        "metrics",
+        "tracing",
+        "alert",
+        "uptime",
+        "incident",
+        "audit log",
+        "runbook"
+      ],
+      "description": "Add logging, metrics, tracing, error tracking, uptime checks, alerts, audit logs and runbooks - tenant-aware and privacy-safe. Use when preparing for production, debugging incidents or adding monitoring.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "compliance-privacy",
+      "phase": "ship",
+      "tags": [
+        "security",
+        "legal"
+      ],
+      "triggers": [
+        "gdpr",
+        "privacy",
+        "compliance",
+        "soc",
+        "hipaa",
+        "retention",
+        "data export",
+        "delete account",
+        "backup",
+        "disaster recovery",
+        "dpa"
+      ],
+      "description": "Build privacy and compliance into a SaaS - data inventory, retention, user/tenant data export and deletion, consent, subprocessors, DPA, backups and disaster recovery, readiness for common audits. Use when handling personal data, selling to businesses, or preparing for a security questionnaire.",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "id": "release-docs",
+      "phase": "ship",
+      "tags": [
+        "product",
+        "release"
+      ],
+      "triggers": [
+        "release",
+        "changelog",
+        "release notes",
+        "status report",
+        "roadmap",
+        "stakeholder",
+        "version"
+      ],
+      "description": "Prepare releases and keep documentation true - changelog, release notes for users, executive status report, roadmap and feature status updates, version tagging. Use before a release, at sprint end, or when stakeholders need a progress update.",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ],
+  "external": {
+    "_note": "Optional community skills from 'The Skill Plan' (Dec 2026). NOT vetted by this template; repos move, change and may run code. Verify repo, licence and SKILL.md at install time, prefer built-in skills, and ask the user first.",
+    "items": [
+      {
+        "name": "Superpowers",
+        "repo": "obra/superpowers",
+        "row": "code",
+        "saas_fit": "high",
+        "why": "Makes Claude plan and test before it codes"
+      },
+      {
+        "name": "Matt Pocock Skills",
+        "repo": "mattpocock/skills",
+        "row": "code",
+        "saas_fit": "medium",
+        "why": "Engineering skills, TypeScript-leaning"
+      },
+      {
+        "name": "ECC",
+        "repo": "affaan-m/ECC",
+        "row": "code",
+        "saas_fit": "low",
+        "why": "Large pack of skills and agents (heavy on context)"
+      },
+      {
+        "name": "Karpathy Skills",
+        "repo": "multica-ai/andrej-karpathy-skills",
+        "row": "code",
+        "saas_fit": "high",
+        "why": "Core coding principles - already summarized in CLAUDE.md"
+      },
+      {
+        "name": "Ponytail",
+        "repo": "DietrichGebert/ponytail",
+        "row": "code",
+        "saas_fit": "medium",
+        "why": "Writes less code"
+      },
+      {
+        "name": "Agent Skills",
+        "repo": "addyosmani/agent-skills",
+        "row": "code",
+        "saas_fit": "high",
+        "why": "How senior engineers ship"
+      },
+      {
+        "name": "Graphify",
+        "repo": "Graphify-Labs/graphify",
+        "row": "research",
+        "saas_fit": "medium",
+        "why": "Maps a codebase - useful for adoption audits"
+      },
+      {
+        "name": "Agent Reach",
+        "repo": "Panniantong/Agent-Reach",
+        "row": "research",
+        "saas_fit": "medium",
+        "why": "Reads Reddit, X and YouTube - customer/market research"
+      },
+      {
+        "name": "Understand Anything",
+        "repo": "Egonex-AI/Understand-Anything",
+        "row": "research",
+        "saas_fit": "medium",
+        "why": "Guided tour of an unfamiliar codebase"
+      },
+      {
+        "name": "Last 30 Days",
+        "repo": "mvanhorn/last30days-skill",
+        "row": "research",
+        "saas_fit": "medium",
+        "why": "What people said this month - trend research for stack-selector"
+      },
+      {
+        "name": "Career Ops",
+        "repo": "career-ops-hq/career-ops",
+        "row": "research",
+        "saas_fit": "none",
+        "why": "Job search and CV tailoring - not SaaS work"
+      },
+      {
+        "name": "Rea",
+        "repo": "morluto/rea",
+        "row": "research",
+        "saas_fit": "medium",
+        "why": "Takes apart an app - competitor teardown"
+      },
+      {
+        "name": "gstack",
+        "repo": "garrytan/gstack",
+        "row": "tokens",
+        "saas_fit": "low",
+        "why": "A startup team in Claude (overlaps kickoff)"
+      },
+      {
+        "name": "Caveman",
+        "repo": "JuliusBrussee/caveman",
+        "row": "tokens",
+        "saas_fit": "medium",
+        "why": "Terse replies to save tokens"
+      },
+      {
+        "name": "Claude-Mem",
+        "repo": "thedotmack/claude-mem",
+        "row": "tokens",
+        "saas_fit": "high",
+        "why": "Memory across sessions"
+      },
+      {
+        "name": "Headroom",
+        "repo": "headroomlabs-ai/headroom",
+        "row": "tokens",
+        "saas_fit": "medium",
+        "why": "Shrinks what Claude has to read"
+      },
+      {
+        "name": "GSD",
+        "repo": "gsd-build/get-shit-done",
+        "row": "tokens",
+        "saas_fit": "low",
+        "why": "Step-by-step plan/build loop (overlaps feature-builder)"
+      },
+      {
+        "name": "BMAD Method",
+        "repo": "bmad-code-org/BMAD-METHOD",
+        "row": "tokens",
+        "saas_fit": "low",
+        "why": "Agile team inside Claude (overlaps kickoff + skills)"
+      },
+      {
+        "name": "UI UX Pro Max",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "row": "design",
+        "saas_fit": "high",
+        "why": "Deep UI/UX design knowledge"
+      },
+      {
+        "name": "Taste",
+        "repo": "Leonxlnx/taste-skill",
+        "row": "design",
+        "saas_fit": "high",
+        "why": "Stops generic-looking sites"
+      },
+      {
+        "name": "Archify",
+        "repo": "tt-a1i/archify",
+        "row": "design",
+        "saas_fit": "medium",
+        "why": "Ideas as live diagrams"
+      },
+      {
+        "name": "Impeccable",
+        "repo": "pbakaus/impeccable",
+        "row": "design",
+        "saas_fit": "medium",
+        "why": "Design vocabulary for agents"
+      },
+      {
+        "name": "PPT Master",
+        "repo": "hugohe3/ppt-master",
+        "row": "design",
+        "saas_fit": "low",
+        "why": "PowerPoint decks from docs - investor/stakeholder decks"
+      },
+      {
+        "name": "Diagram Design",
+        "repo": "cathrynlavery/diagram-design",
+        "row": "design",
+        "saas_fit": "low",
+        "why": "Magazine-style diagrams for docs"
+      },
+      {
+        "name": "Anthropic Skills",
+        "repo": "anthropics/skills",
+        "row": "writing",
+        "saas_fit": "medium",
+        "why": "Official skills (documents, spreadsheets, etc.)"
+      },
+      {
+        "name": "OpenMontage",
+        "repo": "OpenMontageInc/OpenMontage",
+        "row": "writing",
+        "saas_fit": "low",
+        "why": "Video studio - launch videos"
+      },
+      {
+        "name": "HyperFrames",
+        "repo": "heygen-com/hyperframes",
+        "row": "writing",
+        "saas_fit": "low",
+        "why": "Web code to video - product demos"
+      },
+      {
+        "name": "Humanizer",
+        "repo": "blader/humanizer",
+        "row": "writing",
+        "saas_fit": "medium",
+        "why": "Natural-sounding copy and docs"
+      },
+      {
+        "name": "I Have ADHD",
+        "repo": "ayghri/i-have-adhd",
+        "row": "writing",
+        "saas_fit": "low",
+        "why": "Answer-first, no rambling replies"
+      },
+      {
+        "name": "Marketing Skills",
+        "repo": "coreyhaines31/marketingskills",
+        "row": "writing",
+        "saas_fit": "high",
+        "why": "SEO, copy, CRO and growth for launch"
+      }
+    ]
+  },
+  "plugins": [
+    {
+      "id": "seo",
+      "name": "Claude SEO",
+      "repo": "AgriciDaniel/claude-seo",
+      "licence": "MIT",
+      "phase": "ship",
+      "profiles": [
+        "website",
+        "saas"
+      ],
+      "description": "Technical, on-page and content SEO audits, schema, sitemaps, Core Web Vitals. Install when a web project asks about SEO, rankings or search visibility.",
+      "triggers": [
+        "seo",
+        "search engine",
+        "rank",
+        "ranking",
+        "rankings",
+        "google search",
+        "sitemap",
+        "schema markup",
+        "structured data",
+        "meta tags",
+        "core web vitals",
+        "indexing",
+        "crawl",
+        "backlinks",
+        "organic traffic",
+        "keywords"
+      ],
+      "install": [
+        "/plugin marketplace add AgriciDaniel/claude-seo",
+        "/plugin install claude-seo@agricidaniel-claude-seo",
+        "/seo setup"
+      ],
+      "use": [
+        "/seo audit <url>"
+      ],
+      "needs": "Python 3.11+; /seo setup creates a venv and installs headless Chromium"
+    },
+    {
+      "id": "geo",
+      "name": "Claude SEO - GEO / AI search",
+      "repo": "AgriciDaniel/claude-seo",
+      "licence": "MIT",
+      "phase": "ship",
+      "profiles": [
+        "website",
+        "saas"
+      ],
+      "description": "Generative Engine Optimization: visibility and citation in AI answers (AI Overviews, ChatGPT, Perplexity), AI crawler access, llms.txt. Same plugin as seo.",
+      "triggers": [
+        "geo",
+        "generative engine",
+        "ai search",
+        "ai overviews",
+        "ai mode",
+        "chatgpt",
+        "perplexity",
+        "llms.txt",
+        "cited by ai",
+        "ai visibility",
+        "answer engine",
+        "aeo",
+        "llm optimization"
+      ],
+      "install": [
+        "/plugin marketplace add AgriciDaniel/claude-seo",
+        "/plugin install claude-seo@agricidaniel-claude-seo",
+        "/seo setup"
+      ],
+      "use": [
+        "/seo geo <url>"
+      ],
+      "needs": "Python 3.11+; /seo setup creates a venv and installs headless Chromium"
+    }
+  ]
+}

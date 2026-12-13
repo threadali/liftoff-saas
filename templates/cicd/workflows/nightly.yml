@@ -1,0 +1,36 @@
+name: Nightly
+
+# Slower checks kept out of PR CI: full regression, dependency audit, secret scan of history.
+on:
+  schedule: [{ cron: '17 6 * * *' }]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Secret scan (full history)
+        run: node scripts/kit.mjs secrets --history
+      - name: Install
+        run: |
+          INSTALL="$(node scripts/kit.mjs get commands.install --default '')"
+          [ -n "$INSTALL" ] && bash -c "$INSTALL" || echo "commands.install not set"
+      - name: Full regression (commands.test_full, else commands.test)
+        run: |
+          T="$(node scripts/kit.mjs get commands.test_full --default "$(node scripts/kit.mjs get commands.test --default '')")"
+          [ -n "$T" ] && bash -c "$T" || echo "no test command set"
+      - name: Dependency audit (auto-detected)
+        run: |
+          if [ -f package-lock.json ]; then npm audit --audit-level=high; fi
+          if [ -f pnpm-lock.yaml ]; then npx -y pnpm audit --audit-level high; fi
+          if [ -f requirements.txt ] || [ -f pyproject.toml ]; then pipx run pip-audit || true; fi
+          if [ -f composer.lock ]; then composer audit || true; fi
+          if [ -f go.mod ]; then go run golang.org/x/vuln/cmd/govulncheck@latest ./... || true; fi

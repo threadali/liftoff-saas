@@ -1,0 +1,24 @@
+name: Deploy production
+
+# Manual or on a version tag. The "production" environment must require reviewers (repo settings),
+# so a human approves every production deploy. Migrations are opt-in per run.
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      run_migrations:
+        description: Run approved migrations (must be backward compatible with the previous release)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    uses: ./.github/workflows/_deploy-ssh.yml
+    with:
+      environment: production
+      run_migrations: ${{ inputs.run_migrations || false }}
+    secrets: inherit

@@ -1,0 +1,28 @@
+name: Smoke tests
+
+on:
+  workflow_call:
+    inputs:
+      base_url: { type: string, required: true }
+  workflow_dispatch:
+    inputs:
+      base_url: { type: string, required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Health
+        run: bash infrastructure/deploy/health-check.sh "${{ inputs.base_url }}"
+      - name: Critical journeys (commands.smoke in project.yml, if set)
+        env: { BASE_URL: "${{ inputs.base_url }}" }
+        run: |
+          SMOKE="$(node scripts/kit.mjs get commands.smoke --default '')"
+          if [ -n "$SMOKE" ]; then bash -c "$SMOKE"; else echo "No commands.smoke set — only health was checked."; fi
