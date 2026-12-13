@@ -17,8 +17,9 @@ node scripts/kit.mjs skills external [--row code|research|tokens|design|writing]
 ```
 The project keeps only an **index** (`skills-library/registry.json`: id, phase, one-line
 description, triggers). `add` downloads that skill's files fresh from the pinned upstream template
-repo, so you always get the current version and nothing stale sits in the project. Always on:
-`kickoff`, `skill-manager`, `feature-builder`, `code-review` (writing code).
+repo, so you always get the current version and nothing stale sits in the project. Always on (6):
+`kickoff`, `skill-manager`, `feature-builder`, `code-review` (writing code), `structure-audit`,
+`structure-fix` (tidying folders and docs).
 
 Choose from the index only. Don't load or describe a skill you haven't installed; if two look
 similar, pick the one whose triggers match the task and say why. Prefer one good skill over two

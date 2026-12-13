@@ -20,8 +20,9 @@ folders and skills are decided per project, at runtime, and recorded in `project
   `unknown`, ask or run the matching skill (`stack-selector`, `tenancy-architect`, `data-architect`).
 
 ## Skills (keep the context small)
-- Installed by default: `kickoff`, `skill-manager` and the writing-code skills `feature-builder`,
-  `code-review`. Every other skill is listed only as a one-line index in
+- Always installed (6): `kickoff`, `skill-manager`, the writing-code skills `feature-builder` and
+  `code-review`, and `structure-audit` / `structure-fix` (tidy an existing project's folders and docs).
+  Every other skill (28) is listed only as a one-line index in
   `skills-library/registry.json` and **downloaded fresh when needed**:
   `node scripts/kit.mjs skills suggest "<task>"` → `skills add <id>`.
 - When a request needs expertise no installed skill covers (e.g. "is my site SEO/GEO optimized?"),
