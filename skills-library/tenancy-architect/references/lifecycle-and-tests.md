@@ -57,3 +57,27 @@ Put these in a shared test helper so a new endpoint adds one line to a table-dri
 - Soft-deleted tenants still receive scheduled emails or billing retries.
 - Support tooling with a "view as any tenant" toggle that is unlogged.
 - Admin dashboards counting rows with an unscoped query and exposing per-tenant sizes to tenants.
+
+## Example: table-driven isolation test (TypeScript, illustrative)
+```ts
+const cases = [
+  { name: 'get project', call: (c, id) => c.get(`/projects/${id}`) },
+  { name: 'update project', call: (c, id) => c.patch(`/projects/${id}`, { name: 'x' }) },
+  { name: 'delete project', call: (c, id) => c.delete(`/projects/${id}`) },
+  { name: 'export project', call: (c, id) => c.post(`/projects/${id}/export`) },
+];
+for (const t of cases) it(`tenant A cannot ${t.name} of tenant B`, async () => {
+  const { clientA, projectOfB } = await seedTwoTenants();
+  const res = await t.call(clientA, projectOfB.id);
+  expect(res.status).toBe(404);
+  expect(await rowStillExistsUnchanged(projectOfB)).toBe(true);
+});
+```
+Python: the same shape with `pytest.mark.parametrize`; PHP: a Pest dataset. Add a rule to the PR
+template: "new endpoint = new row in the isolation table".
+
+## What to monitor in production
+- Count of requests that reached the data layer with no tenant context (should be zero; alert on any).
+- Count of policy violations raised by the database.
+- Per-tenant request, job and storage volume, to spot noisy neighbours and plan limits.
+- Audit log of every cross-tenant support access.

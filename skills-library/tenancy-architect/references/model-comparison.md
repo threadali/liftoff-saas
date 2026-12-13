@@ -66,3 +66,28 @@ membership in that tenant before using it.
 - Global unique constraints on tenant-owned natural keys (email, slug, invoice number) without the tenant key.
 - A superuser database role used by the app: RLS is bypassed silently. The app role must not own tables.
 - Treating "organization" and "user" as the same row, which makes multi-membership impossible.
+
+## Worked example (illustrative numbers, replace with the project's own)
+A B2B tool expects 300 customers in two years, five of them large, one asking for an EU-only copy.
+- Default: pooled, RLS on, composite tenant keys. Cost: one database, one migration run.
+- Door for the EU customer: routing table with a `tier` and `region` column from day one; the first
+  silo is provisioned by hand when the contract is signed, not before.
+- Noisy-neighbour defence at launch: per-tenant job concurrency, statement timeout, API rate limit.
+- Review date: when tenant count doubles or the first silo request arrives.
+
+## ADR skeleton (paste into `templates/docs/adr.md` flow)
+```
+Status: Proposed        Date: <today>
+Context: who the tenants are, expected counts, contract constraints, team size
+Decision: pooled with RLS (or other), resolution = session claim + membership check
+Options considered: the table above, one line each
+Consequences: migrations run once; per-tenant restore is a scripted export; silo door = routing table
+Switch triggers: <the measurable ones from this file>
+Review by: <date>
+```
+
+## Plain-words explanation for a non-technical owner
+"Imagine an office building. Pooled is one open-plan floor where each company has locked cabinets:
+cheapest, and safe if the locks are good. Schema-per-tenant is a separate room per company in the same
+building. Silo is a separate building per company: the most private and the most expensive to run. We
+start with locked cabinets and keep the option to give a big customer their own room later."
