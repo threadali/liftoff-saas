@@ -1,12 +1,12 @@
-# Claude Code SaaS Starter — Developer guide
+# Claude Code SaaS Starter, developer guide
 
 > New here and don't code? Start with the [README](../README.md) instead.
 
-**A SaaS starter template for Claude Code that grows with you: Solo, Teams, Enterprise.**
-It picks no stack for you, brings in expert help only when a feature needs it, and walks you
-through the stack, account and database decisions, explaining the options side by side before
-anything is final. Multi-tenancy is the Teams and Enterprise stage; Solo keeps one hidden account
-per user so you can grow into it without a rewrite.
+**A SaaS starter template for Claude Code that grows with you, from solo to teams to enterprise.**
+It picks no stack for you and brings in expert help only when a feature needs it. It walks you
+through the stack, account and database decisions and shows the options side by side before
+anything is final. Multi-tenancy arrives with the Teams and Enterprise stages. Solo keeps one hidden
+account per user, so you can grow into it without a rewrite.
 
 The sections below are the technical reference.
 

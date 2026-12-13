@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
+  <title id="t">Safety built in</title>
+  <desc id="d">Two columns. Stopped before it happens: leaked keys, writes to real env files, force pushes, direct pushes to main, production deploys without checks, and destructive SQL such as DROP TABLE. Flows through as normal: reading and editing code, running tests, local servers, feature branches, staging deploys and reviewed migrations.</desc>
+  <style>
+    .t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#2d3142}
+    .s{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#2d3142}
+    .m{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#8a90a2}
+    .n{font:600 11px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8a90a2;letter-spacing:.08em}
+    .box{fill:#ffffff;stroke:#d6d8de}
+    .focal{fill:#fff4ef;stroke:#bf4520;stroke-width:1.5}
+    .x{stroke:#bf4520;stroke-width:2;fill:none;stroke-linecap:round}
+    .ok{stroke:#3d8b5f;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="880" height="400" rx="14" fill="#f5f5f5"/>
+  <text class="n" x="20" y="34">SAFETY BUILT IN</text>
+
+  <rect class="focal" x="20" y="52" width="420" height="262" rx="10"/>
+  <text class="t" x="40" y="84" style="fill:#bf4520">Stopped before it happens</text>
+  <g transform="translate(0,0)">
+    <path class="x" d="M42 106 l8 8 m0 -8 l-8 8"/><text class="s" x="64" y="117">API keys and passwords in code or commits</text>
+    <path class="x" d="M42 140 l8 8 m0 -8 l-8 8"/><text class="s" x="64" y="151">Writes to your real .env files</text>
+    <path class="x" d="M42 174 l8 8 m0 -8 l-8 8"/><text class="s" x="64" y="185">Force pushes</text>
+    <path class="x" d="M42 208 l8 8 m0 -8 l-8 8"/><text class="s" x="64" y="219">Pushing straight to main</text>
+    <path class="x" d="M42 242 l8 8 m0 -8 l-8 8"/><text class="s" x="64" y="253">Production deploys without green checks</text>
+    <path class="x" d="M42 276 l8 8 m0 -8 l-8 8"/><text class="s" x="64" y="287">Destructive SQL such as DROP TABLE</text>
+  </g>
+
+  <rect class="box" x="460" y="52" width="400" height="262" rx="10"/>
+  <text class="t" x="480" y="84">Flows through as normal</text>
+  <path class="ok" d="M482 112 l4 4 l8 -9"/><text class="s" x="504" y="117">Reading and editing code</text>
+  <path class="ok" d="M482 146 l4 4 l8 -9"/><text class="s" x="504" y="151">Running tests and linters</text>
+  <path class="ok" d="M482 180 l4 4 l8 -9"/><text class="s" x="504" y="185">Local dev servers</text>
+  <path class="ok" d="M482 214 l4 4 l8 -9"/><text class="s" x="504" y="219">Feature branches and commits</text>
+  <path class="ok" d="M482 248 l4 4 l8 -9"/><text class="s" x="504" y="253">Staging deploys</text>
+  <path class="ok" d="M482 282 l4 4 l8 -9"/><text class="s" x="504" y="287">Reviewed database migrations</text>
+
+  <rect class="box" x="20" y="332" width="840" height="48" rx="10"/>
+  <text class="s" x="40" y="361">The guards sit at the edges, so everyday work stays fast. Done also means the checks really ran.</text>
+</svg>

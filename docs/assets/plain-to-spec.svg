@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="t d">
+  <title id="t">Plain words in, precise spec out</title>
+  <desc id="d">A user says "Make the login remember me". Claude restates it as a precise spec with session length, idle timeout, default checkbox state and revoke option. The user confirms or changes it, and only then does the build start.</desc>
+  <style>
+    .t{font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#2d3142}
+    .s{font:13px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#5c6378}
+    .q{font:italic 17px Georgia,'Times New Roman',serif;fill:#2d3142}
+    .n{font:600 11px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#8a90a2;letter-spacing:.08em}
+    .box{fill:#ffffff;stroke:#d6d8de}
+    .focal{fill:#fff4ef;stroke:#bf4520;stroke-width:1.5}
+    .ln{stroke:#9aa0b0;stroke-width:1.5;fill:none}
+    .dot{fill:#bf4520}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0b0"/></marker></defs>
+  <rect width="880" height="300" rx="14" fill="#f5f5f5"/>
+
+  <text class="n" x="20" y="34">PLAIN WORDS IN, PRECISE SPEC OUT</text>
+
+  <rect class="box" x="20" y="52" width="210" height="196" rx="10"/>
+  <text class="n" x="38" y="82">YOU SAY</text>
+  <text class="q" x="38" y="124">&#8220;Make the login</text>
+  <text class="q" x="38" y="148">remember me.&#8221;</text>
+  <text class="s" x="38" y="198">Everyday words.</text>
+  <text class="s" x="38" y="218">No tech talk needed.</text>
+
+  <path class="ln" d="M230 150 H262" marker-end="url(#a)"/>
+
+  <rect class="focal" x="266" y="52" width="350" height="196" rx="10"/>
+  <text class="n" x="286" y="82" fill="#bf4520" style="fill:#bf4520">CLAUDE RESTATES IT AS A SPEC</text>
+  <circle class="dot" cx="290" cy="110" r="3"/><text class="s" x="304" y="115">Stay signed in 30 days on trusted devices</text>
+  <circle class="dot" cx="290" cy="138" r="3"/><text class="s" x="304" y="143">Sign out after 30 minutes idle on shared ones</text>
+  <circle class="dot" cx="290" cy="166" r="3"/><text class="s" x="304" y="171">Checkbox is off until the user ticks it</text>
+  <circle class="dot" cx="290" cy="194" r="3"/><text class="s" x="304" y="199">Any device can be signed out from Account</text>
+  <text class="s" x="286" y="231" style="font-style:italic">Is this what you meant?</text>
+
+  <path class="ln" d="M616 150 H648" marker-end="url(#a)"/>
+
+  <rect class="box" x="652" y="52" width="208" height="196" rx="10"/>
+  <text class="n" x="670" y="82">YOU DECIDE</text>
+  <text class="t" x="670" y="120">Yes, build it</text>
+  <text class="t" x="670" y="150">Change this line</text>
+  <text class="t" x="670" y="180">Not like that</text>
+  <text class="s" x="670" y="218">Nothing is built</text>
+  <text class="s" x="670" y="236">before your yes.</text>
+
+  <text class="s" x="20" y="282">Same idea for prices, roles and limits. Claude turns the sentence into numbers you can check.</text>
+</svg>
