@@ -67,4 +67,4 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
   `node scripts/kit.mjs scaffold --list`. It is a suggestion, not a standard — adapt names freely.
 
 ## Temporary files
-Temporary and planning files (scratch notes, draft plans, test output, one-off scripts) go in `tmp/` at this repo root. `tmp/` is gitignored, so nothing in it is committed. Move a file out of `tmp/` into its proper place only when it becomes a real doc or code.
+Temporary and planning files (scratch notes, draft plans, test output, one-off scripts) go in `tmp/` at this repo root. `tmp/` is gitignored, so nothing in it is committed. Move a file out of `tmp/` into its proper place only when it becomes a real doc or code. Clean `tmp/` up when a piece of work is done: move files no longer needed to `tmp/_archive/<date>/` first (soft delete); deleting for good asks twice.
