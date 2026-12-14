@@ -57,6 +57,7 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
 - At level Teams or Enterprise (`project.yml -> level`; at Solo just scope by account id): tenant identity comes only from the verified server-side session; every
   tenant-owned read/write is scoped; cross-tenant tests are required.
 - Production deploys, destructive migrations and data deletion need explicit approval.
+- Removing, retiring or turning off anything (data, records, sources, features) asks twice. First confirm the removal itself. Then offer a soft delete (mark it retired or archived so it stays visible and can be restored) as the second suggestion whenever the software allows it. Prefer the soft delete by default.
 - Prefer small reversible changes. Plan first for anything risky or cross-cutting.
 
 ## Where things live
