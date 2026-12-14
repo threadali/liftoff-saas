@@ -64,3 +64,6 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
   (they load only when you touch matching files). Doc templates: `templates/docs/`.
 - Folders beyond these are created only when needed from a menu (`templates/blueprint.json`):
   `node scripts/kit.mjs scaffold --list`. It is a suggestion, not a standard — adapt names freely.
+
+## Temporary files
+Temporary and planning files (scratch notes, draft plans, test output, one-off scripts) go in `tmp/` at this repo root. `tmp/` is gitignored, so nothing in it is committed. Move a file out of `tmp/` into its proper place only when it becomes a real doc or code.

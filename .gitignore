@@ -38,3 +38,6 @@ Thumbs.db
 
 # Owner-only publishing notes
 OWNER-PUBLISHING.md
+
+# Temporary and planning files (owner rule 2026-12-14)
+tmp/
