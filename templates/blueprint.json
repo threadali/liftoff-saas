@@ -1,6 +1,18 @@
 {
   "_note": "A menu, not a standard. Every module is optional; rename paths, skip modules or add new ones to fit the project. Nothing exists until scaffolded: node scripts/kit.mjs scaffold <module> | --profile <p>. File values: a template path under templates/ (docs/...), 'skill:<skill-id>/<file>' (a file shipped inside a skill, e.g. CI/CD workflows), or 'stub' for a titled placeholder. Doc folders are numbered so they sort in reading order.",
   "modules": {
+    "trail": {
+      "purpose": "The working trail that keeps a build honest and resumable: feedback log, decisions, verify queue, handoff, owner test guide, build plan, gap register",
+      "files": {
+        "FEEDBACK.md": "docs/feedback.md",
+        "docs/DECISIONS.md": "docs/decisions.md",
+        "docs/VERIFY-QUEUE.md": "docs/verify-queue.md",
+        "docs/HANDOFF.md": "docs/handoff.md",
+        "docs/OWNER-TEST-GUIDE.md": "docs/owner-test-guide.md",
+        "docs/BUILD-PLAN.md": "docs/build-plan.md",
+        "docs/GAP-REGISTER.md": "docs/gap-register.md"
+      }
+    },
     "product": {
       "purpose": "Product overview, strategy, UX, progress and stakeholder communication (non-technical readers)",
       "dirs": [
@@ -213,6 +225,7 @@
   },
   "profiles": {
     "saas": [
+      "trail",
       "product",
       "docs",
       "database",
@@ -241,22 +254,26 @@
       "pipeline-ssh"
     ],
     "api-only": [
+      "trail",
       "docs",
       "database",
       "tests",
       "releases"
     ],
     "internal-tool": [
+      "trail",
       "docs",
       "database",
       "tests"
     ],
     "website": [
+      "trail",
       "product",
       "docs",
       "releases"
     ],
     "full": [
+      "trail",
       "product",
       "docs",
       "planning",
@@ -274,6 +291,7 @@
       "releases"
     ],
     "automation": [
+      "trail",
       "docs",
       "database",
       "tests",
@@ -285,6 +303,8 @@
   "gates": {
     "_note": "Used by `kit status` to show what exists per phase. Paths are checked if their module was scaffolded; edit freely.",
     "discover": [
+      "FEEDBACK.md",
+      "docs/HANDOFF.md",
       "product/01-overview/product-brief.md",
       "docs/01-requirements/prd.md",
       "docs/02-architecture/decisions/stack-decision.md"
@@ -296,7 +316,10 @@
     ],
     "build": [
       "docs/03-features",
-      "tests/qa-plan.md"
+      "tests/qa-plan.md",
+      "docs/BUILD-PLAN.md",
+      "docs/GAP-REGISTER.md",
+      "docs/OWNER-TEST-GUIDE.md"
     ],
     "quality": [
       "docs/05-security/threat-model.md",

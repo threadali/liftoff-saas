@@ -240,6 +240,19 @@ function cmdScaffold() {
   setListLine('modules', [...new Set([...getListLine('modules'), ...done])]);
 }
 
+// ---------- gap register (built vs spec) ----------
+const GAP_STATES = ['usable', 'partial', 'backend only', 'missing'];
+function gapCounts() {
+  const p = join(ROOT, 'docs', 'GAP-REGISTER.md'); if (!existsSync(p)) return null;
+  const n = Object.fromEntries(GAP_STATES.map(s => [s, 0]));
+  for (const line of readFileSync(p, 'utf8').split('\n')) {
+    if (!line.startsWith('|') || /^\|[\s|:-]+\|?\s*$/.test(line)) continue;
+    const cell = line.split('|').map(x => x.replace(/\*/g, '').trim().toLowerCase()).find(x => GAP_STATES.includes(x));
+    if (cell) n[cell]++;
+  }
+  return n;
+}
+
 // ---------- status (lifecycle, gaps, next steps) ----------
 function cmdStatus() {
   const y = existsSync(PROJECT) ? readFileSync(PROJECT, 'utf8') : '';
@@ -249,12 +262,14 @@ function cmdStatus() {
   const bp = existsSync(BLUEPRINT) ? readJSON(BLUEPRINT) : { gates: {} };
   const mods = getListLine('modules');
   const unknowns = (y.match(/:\s*unknown\b/g) || []).length;
+  const gaps = gapCounts(); const open = gaps ? gaps.partial + gaps['backend only'] + gaps.missing : 0;
   if (flags.brief) {   // one line for the SessionStart hook
     const missing = Object.entries(bp.gates || {}).filter(([k]) => !k.startsWith('_')).flatMap(([, ps]) => ps).filter(p => !existsSync(join(ROOT, p))).length;
-    return console.log(`[kit] phase: ${status} · level: ${level} · review: ${review} · skills: ${installed().length} · unknown fields: ${unknowns}${status === 'uninitialized' ? ' · run the kickoff skill' : ` · missing artifacts: ${missing} (kit status)`}`);
+    return console.log(`[kit] phase: ${status} · level: ${level} · review: ${review} · skills: ${installed().length} · unknown fields: ${unknowns}${status === 'uninitialized' ? ' · run the kickoff skill' : ` · missing artifacts: ${missing} (kit status)`}${gaps ? ` · open gaps: ${open}` : ''}`);
   }
   console.log(`${c.b('Phase')}: ${status}   ${c.b('Level')}: ${level}   ${c.b('Review mode')}: ${review}   ${c.b('Unknown fields in project.yml')}: ${unknowns}`);
   console.log(`${c.b('Modules')}: ${mods.join(', ') || 'none yet'}   ${c.b('Skills')}: ${installed().join(', ')}`);
+  if (gaps) console.log(`${c.b('Gap register')}: ${GAP_STATES.map(s => `${gaps[s]} ${s}`).join(' · ')}${open ? c.y(`   ${open} not usable yet, report them before saying done`) : ''}`);
   for (const [phase, paths] of Object.entries(bp.gates || {})) {
     if (phase.startsWith('_')) continue;
     console.log('\n' + c.b(phase.toUpperCase()));
@@ -263,6 +278,38 @@ function cmdStatus() {
   const next = status === 'uninitialized' ? 'Ask Claude: kickoff'
     : `node scripts/kit.mjs skills suggest --phase ${({ discovery: 'discover', foundation: 'foundation', build: 'build', quality: 'quality', launch: 'ship', operate: 'ship' })[status] || 'build'}`;
   console.log(c.d(`\nNext: ${next}`));
+}
+
+// ---------- stale (requirement dependents older than their requirement) ----------
+function lastChange(rel) {
+  const git = args => { try { return execFileSync('git', args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; } };
+  if (git(['status', '--porcelain', '--', rel])) return Date.now();           // edited, not committed yet
+  const ct = Number(git(['log', '-1', '--format=%ct', '--', rel]));
+  return ct ? ct * 1000 : statSync(join(ROOT, rel)).mtimeMs;
+}
+function cmdStale() {
+  let files;
+  try { files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '*.md'], { cwd: ROOT }).toString().split('\n').filter(Boolean); }
+  catch { die('stale needs a git repository (it compares last-commit dates)'); }
+  let docs = 0, bad = 0;
+  for (const src of files) {
+    if (src.startsWith('templates/') || src.startsWith('skills-library/') || !existsSync(join(ROOT, src))) continue;
+    const md = readFileSync(join(ROOT, src), 'utf8');
+    const sec = md.match(/^##+\s+Dependents map\s*$([\s\S]*?)(?=^##?\s|(?![\s\S]))/m); if (!sec) continue;
+    const deps = [...new Set(sec[1].split('\n').filter(l => l.startsWith('|')).flatMap(l => [...l.matchAll(/`([^`]+)`/g)].map(m => m[1].trim())))];
+    docs++; const srcTime = lastChange(src);
+    console.log(c.b(src) + c.d(`  ${new Date(srcTime).toISOString().slice(0, 10)}`));
+    if (!deps.length) { console.log(c.y('  ! dependents map lists no paths (put each path in backticks)')); bad++; continue; }
+    for (const d of deps) {
+      if (!existsSync(join(ROOT, d))) { console.log(c.r(`  ✖ ${d}: missing`)); bad++; continue; }
+      const dt = lastChange(d);
+      if (dt < srcTime) { console.log(c.y(`  ! ${d}: older than its requirement (${new Date(dt).toISOString().slice(0, 10)}), update it or confirm it still holds`)); bad++; }
+      else console.log(c.g(`  ✓ ${d}`));
+    }
+  }
+  if (!docs) return console.log(c.d('No document has a "Dependents map" section yet (see templates/docs/prd.md).'));
+  if (bad) { console.log(c.y(`\n${bad} dependent(s) to update or confirm before calling the work done.`)); process.exit(1); }
+  console.log(c.g('\n✓ every dependent is at least as new as its requirement'));
 }
 
 // ---------- git hooks (deterministic, outside Claude too) ----------
@@ -394,7 +441,8 @@ function cmdInitProject() {
 
 function help() {
   console.log(`${c.b('Liftoff SaaS — kit')}
-  status [--brief]                     phase, artifacts present/missing per phase, next step
+  status [--brief]                     phase, artifacts present/missing per phase, gap register counts, next step
+  stale                                list requirement dependents older than their requirement (Dependents map)
   doctor                               check template health and project status
   hooks install                        git pre-commit secret scan + pre-push protected-branch warning
   get <section.key> [--default v]      read a value from project.yml (used by CI/scripts)
@@ -411,5 +459,5 @@ function help() {
   init-project [--dry-run]             remove the template's GitHub page files and give you your own README`);
 }
 
-const cmds = { status: cmdStatus, hooks: cmdHooks, get: cmdGet, doctor: cmdDoctor, skills: cmdSkills, scaffold: cmdScaffold, secrets: cmdSecrets, 'set-upstream': cmdSetUpstream, 'prune-library': cmdPrune, 'init-project': cmdInitProject, registry: () => pos[1] === 'sync' ? cmdRegistrySync() : help(), help };
+const cmds = { status: cmdStatus, stale: cmdStale, hooks: cmdHooks, get: cmdGet, doctor: cmdDoctor, skills: cmdSkills, scaffold: cmdScaffold, secrets: cmdSecrets, 'set-upstream': cmdSetUpstream, 'prune-library': cmdPrune, 'init-project': cmdInitProject, registry: () => pos[1] === 'sync' ? cmdRegistrySync() : help(), help };
 await (cmds[pos[0]] || help)();
