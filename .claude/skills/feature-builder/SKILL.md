@@ -16,9 +16,13 @@ description: Build a feature end to end with a plan, tests first, small commits,
 3. **Skills** — `node scripts/kit.mjs skills suggest "<feature>"`; add only what matches.
 4. **Test first** — acceptance criteria → failing tests (incl. cross-tenant + permission cases).
 5. **Implement** — smallest change that passes; follow existing patterns; no drive-by refactors.
-6. **Verify** — run lint, typecheck, tests, build from `project.yml`; show real output. For UI,
-   look at it (screenshot/browser) in empty, error and no-permission states.
+6. **Verify** — run lint, typecheck, tests, build from `project.yml`; show real output. Then start
+   the app the owner's way (`docs/OWNER-TEST-GUIDE.md`), do one real action and read the result. For
+   UI, screenshot it at a small and a large width (headless Playwright or the stack's browser tool) in
+   normal, empty, error and no-permission states, and fix differences from the spec.
 7. **Review** — run the `security-reviewer` agent if auth/billing/data access changed; `verifier`
    agent before calling it Completed (in `full` mode for every feature, in `solo` only for
    auth/billing/data access).
-8. **Document** — update feature status, changelog entry, API docs, data dictionary as relevant.
+8. **Document** — update feature status, the `docs/GAP-REGISTER.md` row (usable only with evidence),
+   `docs/OWNER-TEST-GUIDE.md`, API docs and data dictionary as relevant. If a requirement changed,
+   run `node scripts/kit.mjs stale`. Commit, then update `docs/HANDOFF.md`.

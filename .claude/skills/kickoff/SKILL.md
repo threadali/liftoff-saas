@@ -98,6 +98,9 @@ Ask: approve / change X / explain Y. Iterate until approved.
 - Propose folders from the blueprint menu — a suggestion, not a standard: run
   `node scripts/kit.mjs scaffold --profile <profiles> --dry-run`, show the list, let the user rename,
   drop or add modules (edit `templates/blueprint.json` or create folders directly), then scaffold.
+- Make sure the `trail` module is scaffolded (feedback log, decisions, verify queue, handoff, owner
+  test guide, build plan, gap register). Log the user's first instructions in `FEEDBACK.md` and the
+  approved decisions in `docs/DECISIONS.md`.
 - `node scripts/kit.mjs hooks install` (git-level secret block + protected-branch warning).
 - Swap skills for the next phase: `node scripts/kit.mjs skills remove --phase discover --keep data-architect`
   then `node scripts/kit.mjs skills suggest --phase foundation` and install what fits.

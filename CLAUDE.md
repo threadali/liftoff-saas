@@ -52,12 +52,35 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
 - Write and settle the requirements before building (`requirements-prd`, template `templates/docs/prd.md`).
 - Each requirement doc lists the files that depend on it: architecture, feature docs, product and overview pages, the build queue and the test guide (the "Dependents map" in the template).
 - When a requirement changes, update every dependent in the same commit. Only then change the code.
-- Before calling work done, run a staleness check: list each dependent that is older than the requirement it depends on (for example by last commit date), and update or confirm each one.
+- Drafts change freely. Once the owner approves a requirement doc it is stamped Frozen; after that it changes only with a `FEEDBACK.md` row or a `docs/DECISIONS.md` entry, and an Amended stamp.
+- Before calling work done, run `node scripts/kit.mjs stale`: it lists each dependent older than the requirement it depends on. Update or confirm each one.
+
+## Done means a person can use it
+- Run the checks, then start the app the way the owner would, do one real action and look at the
+  result. For screens, take screenshots at a small and a large width (headless Playwright or the
+  stack's browser tool) and compare them with the spec. Tests alone are not done.
+- Check `docs/GAP-REGISTER.md` (usable / partial / backend only / missing) before any done report
+  and update it after each build wave. Report every row that is not usable: nothing missing goes unreported.
+
+## Trail, resume and several agents
+- Trail files (`node scripts/kit.mjs scaffold trail`): `FEEDBACK.md` (each owner instruction with a
+  status; read it before starting and before saying done), `docs/DECISIONS.md`, `docs/VERIFY-QUEUE.md`,
+  `docs/HANDOFF.md`, `docs/OWNER-TEST-GUIDE.md`, `docs/BUILD-PLAN.md`, `docs/GAP-REGISTER.md`.
+- Commit after every working step and update `docs/HANDOFF.md` with it (done, in progress, next, the
+  exact resume step). On "resume", read the handoff, `FEEDBACK.md` and `git status` first.
+- Several agents at once: one area, one branch and fixed ports per agent. In a shared checkout never
+  `git stash`, `git reset` or `git checkout -- <path>` (they hit other agents' work); commit only your
+  own files with `git commit --only <paths>` after checking `git diff` on shared files (`CLAUDE.md`,
+  `project.yml`, the logs). A new log id is the highest existing number plus one, re-checked just before commit.
+- Pick the model per task: the strongest for architecture, security and review, a faster one for
+  routine coding, the smallest for bulk mechanical steps.
+- Save tokens: batch independent tool calls, bound command output, search before reading, and run
+  long jobs (tests, builds, servers) in the background with output to a log file.
 
 ## Non-negotiables
 - Never invent facts: status, test results, metrics, versions or "current best" tools.
   Anything about today's ecosystem is looked up and dated, or marked `Unknown`.
-- Never claim done without running the relevant check. Show the command and its result.
+- Never claim done without running the relevant check and using the result as the owner would (see below). Show the command and its result.
 - Never commit, print or read secrets (`.env*` except `.env.example`, keys, tokens).
 - Never remove or silently change an existing feature without approval (see rules).
 - At level Teams or Enterprise (`project.yml -> level`; at Solo just scope by account id): tenant identity comes only from the verified server-side session; every
