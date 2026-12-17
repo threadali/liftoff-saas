@@ -143,7 +143,11 @@ Two skill sets from Rank Arrow will cover search work. They are not published ye
 them today gets a plain "coming soon" and the built-in skills carry on.
 
 | Ask something like… | Skill set | Repo |
-|---
+|---|---|---|
+| "audit my SEO", "why don't we rank?", "fix our sitemap or schema" | `seo`, Page One SEO | [threadali/page-one-seo-claude-skills](https://github.com/threadali/page-one-seo-claude-skills) |
+| "is my site GEO optimized?", "will ChatGPT or Perplexity cite us?" | `geo`, Answerable AEO | [threadali/answerable-aeo-claude-skills](https://github.com/threadali/answerable-aeo-claude-skills) |
+
+---
 
 ## Requirements first, then everything that depends on them
 
@@ -160,13 +164,26 @@ Every project built from this template moves through the same steps, so nothing 
 3. **Changing a frozen doc needs a reason.** Add a feedback row or a decision entry that says why, and add an amended stamp to the doc. Without a logged reason, the change does not happen.
 4. **Dependents move together.** Each requirement lists the docs that depend on it, such as architecture, feature docs, the build queue and the test guide. They are updated in the same change as the requirement.
 5. **Then code.** Building starts only when the requirements it relies on are frozen.
-6. **Staleness check.** Before anything is called done, a check lists every dependent that is older than the requirement it follows.
+6. **Staleness check.** Before anything is called done, `node scripts/kit.mjs stale` lists every dependent that is older than the requirement it follows (it reads the "Dependents map" table of each doc and compares last-commit dates).
+7. **Done means usable.** Checks pass, then Claude starts the app the way you would, does one real action and screenshots each screen at a small and a large width. Tests alone never count as done.
+8. **Gap register.** `docs/GAP-REGISTER.md` marks every requirement as usable, partial, backend only or missing. It is checked before any "done" report and re-run after each build wave, and `kit status` counts what is still open.
 
-A project built here keeps four short files for the trail:
+A project built here keeps a short trail, created with `node scripts/kit.mjs scaffold trail` (part of every main profile):
 - **Feedback log** (`FEEDBACK.md`): every instruction you give, with a status, so you never say a thing twice.
 - **Decisions log** (`docs/DECISIONS.md`): each choice made for you, with the reason, so it can be reviewed later.
 - **Verify queue** (`docs/VERIFY-QUEUE.md`): things that need a real account or a later check from you.
 - **Handoff file** (`docs/HANDOFF.md`): where the work stands and the exact step to resume, so a new session picks up cleanly.
+- **Owner test guide** (`docs/OWNER-TEST-GUIDE.md`): the start command, address, test login and what to try.
+- **Build plan** (`docs/BUILD-PLAN.md`): the milestones in order.
+- **Gap register** (`docs/GAP-REGISTER.md`): built versus spec, row by row.
+
+### Several agents at once
+
+One area, one branch and fixed ports per agent. In a shared checkout no agent runs `git stash`,
+`git reset` or `git checkout -- <path>`, because those touch other agents' work. Each commits only
+its own files (`git commit --only <paths>`) after checking the diff of shared files such as
+`CLAUDE.md`, `project.yml` and the logs. New log ids take the highest existing number plus one,
+re-checked just before the commit.
 
 ---
 
@@ -189,7 +206,7 @@ node scripts/kit.mjs scaffold memory prompts data       # pick modules individua
 
 | Profile | Modules |
 |---|---|
-| `saas` | product · docs · database · tests · feature-management · releases · memory |
+| `saas` | trail · product · docs · database · tests · feature-management · releases · memory |
 | `ai` / `data` | prompts / data (raw → processing → output; contents git-ignored) |
 | `enterprise` | disaster-recovery · ops |
 | `launch` | pipeline-quality · ops · disaster-recovery · benchmarks |
@@ -260,8 +277,8 @@ directories + atomic symlink + rollback; Docker optional), managed platforms and
 
 | Always loaded | Approx. |
 |---|---|
-| `CLAUDE.md` + `security.md` rule | ~1.3k tokens |
-| 6 skill names + descriptions | ~400 tokens |
+| `CLAUDE.md` + `security.md` rule | ~2.2k tokens |
+| 7 skill names + descriptions | ~450 tokens |
 | Path-scoped rules, other skills, templates | **0** until needed |
 
 ---
@@ -292,7 +309,7 @@ checkout contains a `.template-root` marker so `prune-library` can never delete 
 - **Always-on skills** live in `.claude/skills/` (7 today) and are listed in `CORE` in `scripts/kit.mjs`.
   Everything else lives only in `skills-library/`, so the counts stay "7 always on + 29 on demand".
 - **Skills source:** pinned in `skills-library/registry.json` (`upstream`, `ref`); `KIT_UPSTREAM` overrides it.
-- **Hooks:** after changing `.claude/hooks/*.mjs`, pipe sample JSON into them (a blocked command exits 2).
+- **Hooks:** after changing `.claude/hooks/*.mjs`, run `node scripts/test-hooks.mjs` and add a case for the change (a blocked call exits 2). CI runs it on Linux, Windows and macOS.
 - **Doc paths:** the numbered folders are defined in `templates/blueprint.json`; update skills, rules and
   templates in the same commit when a path changes.
 - **Releases:** tag and publish through your usual GitHub flow.

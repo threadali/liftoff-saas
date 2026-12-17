@@ -91,6 +91,8 @@ Claude then asks one plain question (does one person pay, or a team or company?)
 - No stack picked for you. Claude researches the options for your product and lays them side by side with a monthly cost before anything is final.
 - Expert help that shows up only when a feature needs it. Billing, auth, jobs, security and deploys each have a skill, which keeps Claude quick and focused the rest of the time.
 - Safety built in. Leaked passwords, force pushes, production deploys and risky database commands get stopped before they happen, and "done" means the checks actually ran.
+- Done means you can use it. Claude starts the app, tries it the way you would and keeps a list of anything still missing, so a gap never hides behind passing tests.
+- Nothing said twice. Every instruction you give is written down with its status, and a handoff file lets a new session pick up exactly where the last one stopped.
 - A plain-language front door. Say what you want in everyday words, and Claude restates it as a precise spec and waits for your yes.
 - Folders that appear when you need them and not before.
 
@@ -139,7 +141,7 @@ This template is how I avoid all of that. You bring the idea in plain words, and
 
 ## Under the hood
 
-For developers who want the mechanics, the [developer guide](docs/GUIDE.md) has them. In short, a lean `CLAUDE.md` plus safety rules that load only for matching files. An index of expert skills (`skills-library/registry.json`) fetched on demand. Reviewer agents and hooks for secrets, dangerous commands, post-edit lint and session summaries. An optional folder blueprint, CI/CD that detects your setup and can roll back, and a zero-dependency `kit` CLI you can explore with `node scripts/kit.mjs help`.
+For developers who want the mechanics, the [developer guide](docs/GUIDE.md) has them. In short, a lean `CLAUDE.md` plus safety rules that load only for matching files. An index of expert skills (`skills-library/registry.json`) fetched on demand. Reviewer agents and hooks for secrets, dangerous commands, post-edit lint and a status line at session start. An optional folder blueprint, CI/CD that detects your setup and can roll back, and a zero-dependency `kit` CLI you can explore with `node scripts/kit.mjs help`.
 
 [Developer guide](docs/GUIDE.md), including how a build works here (draft, freeze, change reasons, staleness check).
 
