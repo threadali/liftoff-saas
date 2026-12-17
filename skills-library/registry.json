@@ -802,233 +802,18 @@
       ]
     }
   ],
-  "external": {
-    "_note": "Optional community skills from 'The Skill Plan' (Dec 2026). NOT vetted by this template; repos move, change and may run code. Verify repo, licence and SKILL.md at install time, prefer built-in skills, and ask the user first.",
-    "items": [
-      {
-        "name": "Superpowers",
-        "repo": "obra/superpowers",
-        "row": "code",
-        "saas_fit": "high",
-        "why": "Makes Claude plan and test before it codes"
-      },
-      {
-        "name": "Matt Pocock Skills",
-        "repo": "mattpocock/skills",
-        "row": "code",
-        "saas_fit": "medium",
-        "why": "Engineering skills, TypeScript-leaning"
-      },
-      {
-        "name": "ECC",
-        "repo": "affaan-m/ECC",
-        "row": "code",
-        "saas_fit": "low",
-        "why": "Large pack of skills and agents (heavy on context)"
-      },
-      {
-        "name": "Karpathy Skills",
-        "repo": "multica-ai/andrej-karpathy-skills",
-        "row": "code",
-        "saas_fit": "high",
-        "why": "Core coding principles - already summarized in CLAUDE.md"
-      },
-      {
-        "name": "Ponytail",
-        "repo": "DietrichGebert/ponytail",
-        "row": "code",
-        "saas_fit": "medium",
-        "why": "Writes less code"
-      },
-      {
-        "name": "Agent Skills",
-        "repo": "addyosmani/agent-skills",
-        "row": "code",
-        "saas_fit": "high",
-        "why": "How senior engineers ship"
-      },
-      {
-        "name": "Graphify",
-        "repo": "Graphify-Labs/graphify",
-        "row": "research",
-        "saas_fit": "medium",
-        "why": "Maps a codebase - useful for adoption audits"
-      },
-      {
-        "name": "Agent Reach",
-        "repo": "Panniantong/Agent-Reach",
-        "row": "research",
-        "saas_fit": "medium",
-        "why": "Reads Reddit, X and YouTube - customer/market research"
-      },
-      {
-        "name": "Understand Anything",
-        "repo": "Egonex-AI/Understand-Anything",
-        "row": "research",
-        "saas_fit": "medium",
-        "why": "Guided tour of an unfamiliar codebase"
-      },
-      {
-        "name": "Last 30 Days",
-        "repo": "mvanhorn/last30days-skill",
-        "row": "research",
-        "saas_fit": "medium",
-        "why": "What people said this month - trend research for stack-selector"
-      },
-      {
-        "name": "Career Ops",
-        "repo": "career-ops-hq/career-ops",
-        "row": "research",
-        "saas_fit": "none",
-        "why": "Job search and CV tailoring - not SaaS work"
-      },
-      {
-        "name": "Rea",
-        "repo": "morluto/rea",
-        "row": "research",
-        "saas_fit": "medium",
-        "why": "Takes apart an app - competitor teardown"
-      },
-      {
-        "name": "gstack",
-        "repo": "garrytan/gstack",
-        "row": "tokens",
-        "saas_fit": "low",
-        "why": "A startup team in Claude (overlaps kickoff)"
-      },
-      {
-        "name": "Caveman",
-        "repo": "JuliusBrussee/caveman",
-        "row": "tokens",
-        "saas_fit": "medium",
-        "why": "Terse replies to save tokens"
-      },
-      {
-        "name": "Claude-Mem",
-        "repo": "thedotmack/claude-mem",
-        "row": "tokens",
-        "saas_fit": "high",
-        "why": "Memory across sessions"
-      },
-      {
-        "name": "Headroom",
-        "repo": "headroomlabs-ai/headroom",
-        "row": "tokens",
-        "saas_fit": "medium",
-        "why": "Shrinks what Claude has to read"
-      },
-      {
-        "name": "GSD",
-        "repo": "gsd-build/get-shit-done",
-        "row": "tokens",
-        "saas_fit": "low",
-        "why": "Step-by-step plan/build loop (overlaps feature-builder)"
-      },
-      {
-        "name": "BMAD Method",
-        "repo": "bmad-code-org/BMAD-METHOD",
-        "row": "tokens",
-        "saas_fit": "low",
-        "why": "Agile team inside Claude (overlaps kickoff + skills)"
-      },
-      {
-        "name": "UI UX Pro Max",
-        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
-        "row": "design",
-        "saas_fit": "high",
-        "why": "Deep UI/UX design knowledge"
-      },
-      {
-        "name": "Taste",
-        "repo": "Leonxlnx/taste-skill",
-        "row": "design",
-        "saas_fit": "high",
-        "why": "Stops generic-looking sites"
-      },
-      {
-        "name": "Archify",
-        "repo": "tt-a1i/archify",
-        "row": "design",
-        "saas_fit": "medium",
-        "why": "Ideas as live diagrams"
-      },
-      {
-        "name": "Impeccable",
-        "repo": "pbakaus/impeccable",
-        "row": "design",
-        "saas_fit": "medium",
-        "why": "Design vocabulary for agents"
-      },
-      {
-        "name": "PPT Master",
-        "repo": "hugohe3/ppt-master",
-        "row": "design",
-        "saas_fit": "low",
-        "why": "PowerPoint decks from docs - investor/stakeholder decks"
-      },
-      {
-        "name": "Diagram Design",
-        "repo": "cathrynlavery/diagram-design",
-        "row": "design",
-        "saas_fit": "low",
-        "why": "Magazine-style diagrams for docs"
-      },
-      {
-        "name": "Anthropic Skills",
-        "repo": "anthropics/skills",
-        "row": "writing",
-        "saas_fit": "medium",
-        "why": "Official skills (documents, spreadsheets, etc.)"
-      },
-      {
-        "name": "OpenMontage",
-        "repo": "OpenMontageInc/OpenMontage",
-        "row": "writing",
-        "saas_fit": "low",
-        "why": "Video studio - launch videos"
-      },
-      {
-        "name": "HyperFrames",
-        "repo": "heygen-com/hyperframes",
-        "row": "writing",
-        "saas_fit": "low",
-        "why": "Web code to video - product demos"
-      },
-      {
-        "name": "Humanizer",
-        "repo": "blader/humanizer",
-        "row": "writing",
-        "saas_fit": "medium",
-        "why": "Natural-sounding copy and docs"
-      },
-      {
-        "name": "I Have ADHD",
-        "repo": "ayghri/i-have-adhd",
-        "row": "writing",
-        "saas_fit": "low",
-        "why": "Answer-first, no rambling replies"
-      },
-      {
-        "name": "Marketing Skills",
-        "repo": "coreyhaines31/marketingskills",
-        "row": "writing",
-        "saas_fit": "high",
-        "why": "SEO, copy, CRO and growth for launch"
-      }
-    ]
-  },
   "plugins": [
     {
       "id": "seo",
-      "name": "Claude SEO",
-      "repo": "AgriciDaniel/claude-seo",
-      "licence": "MIT",
+      "name": "Page One SEO",
+      "repo": "threadali/page-one-seo-claude-skills",
+      "status": "coming soon",
       "phase": "ship",
       "profiles": [
         "website",
         "saas"
       ],
-      "description": "Technical, on-page and content SEO audits, schema, sitemaps, Core Web Vitals. Install when a web project asks about SEO, rankings or search visibility.",
+      "description": "Technical, on-page and content SEO audits, schema, sitemaps, Core Web Vitals. A Rank Arrow skill set, coming soon.",
       "triggers": [
         "seo",
         "search engine",
@@ -1046,28 +831,19 @@
         "backlinks",
         "organic traffic",
         "keywords"
-      ],
-      "install": [
-        "/plugin marketplace add AgriciDaniel/claude-seo",
-        "/plugin install claude-seo@agricidaniel-claude-seo",
-        "/seo setup"
-      ],
-      "use": [
-        "/seo audit <url>"
-      ],
-      "needs": "Python 3.11+; /seo setup creates a venv and installs headless Chromium"
+      ]
     },
     {
       "id": "geo",
-      "name": "Claude SEO - GEO / AI search",
-      "repo": "AgriciDaniel/claude-seo",
-      "licence": "MIT",
+      "name": "Answerable AEO",
+      "repo": "threadali/answerable-aeo-claude-skills",
+      "status": "coming soon",
       "phase": "ship",
       "profiles": [
         "website",
         "saas"
       ],
-      "description": "Generative Engine Optimization: visibility and citation in AI answers (AI Overviews, ChatGPT, Perplexity), AI crawler access, llms.txt. Same plugin as seo.",
+      "description": "Visibility and citation in AI answers (AI Overviews, ChatGPT, Perplexity), AI crawler access, llms.txt. A Rank Arrow skill set, coming soon.",
       "triggers": [
         "geo",
         "generative engine",
@@ -1082,16 +858,7 @@
         "answer engine",
         "aeo",
         "llm optimization"
-      ],
-      "install": [
-        "/plugin marketplace add AgriciDaniel/claude-seo",
-        "/plugin install claude-seo@agricidaniel-claude-seo",
-        "/seo setup"
-      ],
-      "use": [
-        "/seo geo <url>"
-      ],
-      "needs": "Python 3.11+; /seo setup creates a venv and installs headless Chromium"
+      ]
     }
   ]
 }

@@ -108,11 +108,8 @@ async function addSkill(reg, id, { force = false } = {}) {
   const entry = reg.skills.find(s => s.id === id);
   const plugin = (reg.plugins || []).find(p => p.id === id);
   if (!entry && plugin) {
-    console.log(c.b(`${plugin.name}`) + c.d(`  github.com/${plugin.repo} · ${plugin.licence} · needs: ${plugin.needs}`));
-    console.log('  This is a full plugin (scripts, agents, Python deps), so it installs through Claude Code, not by copying files.');
-    console.log('  Run inside Claude Code:'); for (const l of plugin.install) console.log('    ' + c.g(l));
-    console.log('  Then use:'); for (const l of plugin.use) console.log('    ' + c.g(l));
-    console.log(c.d('  Remove later with /plugin (uninstall) when the SEO/GEO work is done.'));
+    console.log(c.b(`${plugin.name}`) + c.d(`  github.com/${plugin.repo} · ${plugin.status}`));
+    console.log('  A Rank Arrow skill set. It is coming soon and cannot be installed yet. Continue with the built-in skills for now.');
     return;
   }
   if (!entry) return console.log(c.y(`? unknown skill "${id}" — see: skills list`));
@@ -163,7 +160,7 @@ async function cmdSkills() {
     const plug = text ? (reg.plugins || []).map(p => ({ ...p, ...score(p, text) })).filter(p => p.s > 0).sort((a, b) => b.s - a.s) : [];
     if (!ranked.length && !plug.length) return console.log('No keyword match. Read `skills list` descriptions and pick by judgement.');
     if (plug.length) {
-      console.log(c.b('Plugins on demand (installed inside Claude Code):'));
+      console.log(c.b('Rank Arrow skill sets (coming soon):'));
       for (const p of plug) console.log(`  ${c.y('plugin   ')} ${p.id.padEnd(22)} ${c.d('matched: ' + p.hits.join(', '))}  →  node scripts/kit.mjs skills add ${p.id}`);
       if (!ranked.length) return;
       console.log('');
@@ -196,14 +193,6 @@ async function cmdSkills() {
       if (existsSync(join(ACTIVE, id))) { rmSync(join(ACTIVE, id), { recursive: true, force: true }); console.log(c.y(`- ${id}`)); }
     }
     syncInstalledToProject(); return;
-  }
-  if (sub === 'external') {
-    const ext = reg.external?.items || [];
-    console.log(c.y(reg.external?._note || ''));
-    for (const e of ext.filter(e => (!flags.row || e.row === flags.row) && (!flags.fit || e.saas_fit === flags.fit)))
-      console.log(`  ${e.name.padEnd(20)} ${e.row.padEnd(9)} ${(e.saas_fit).padEnd(7)} ${c.d(("github.com/" + e.repo).padEnd(46))} ${e.why}`);
-    console.log(c.d('\nInstall (after verifying): npx skills add <owner/repo>   or   /plugin marketplace add <owner/repo> in Claude Code'));
-    return;
   }
   die(`unknown: skills ${sub}`);
 }
@@ -414,7 +403,6 @@ function help() {
   skills add <id...> | --phase P [--local]   download latest into .claude/skills
   skills update [id...]                re-download installed skills (latest upstream)
   skills remove <id...> | --phase P [--keep a,b]
-  skills external [--row R] [--fit high]  optional community skills (unvetted)
   scaffold [--list] | <module...> | --profile saas[,ai,...] [--dry-run]
   secrets [--staged|--history]         scan files, staged changes or git history for secrets
   registry sync                        refresh per-skill file lists (template maintainers)

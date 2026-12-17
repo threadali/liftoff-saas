@@ -120,7 +120,7 @@ Liftoff SaaS is a Claude Code starter template that stays small on purpose. A ha
 | *"Each agency should only see its own clients."* | Separates customer data and adds tests that prove it holds |
 | *"Add Google sign-in and team invites."* | Builds sign-in, organisations and roles, with security tests |
 | *"Use AI to summarize campaign results."* | Adds the AI feature with cost limits and a human check |
-| *"Is my landing page GEO optimized?"* | Brings in the SEO and GEO plugin and audits your visibility in AI search |
+| *"Is my landing page GEO optimized?"* | Points you to the Rank Arrow SEO and AI search skill sets (coming soon) and uses the built-in skills meanwhile |
 | *"Where are we?"* | Tells you the phase, what is done, what is missing and the next step |
 | *"Tidy up my docs folder."* | Reviews the layout read-only, then fixes it in small batches you approve |
 | *"Write the welcome email."* | Writes it in your product's voice, then checks it for filler and AI tells |
@@ -141,7 +141,7 @@ This template is how I avoid all of that. You bring the idea in plain words, and
 
 For developers who want the mechanics, the [developer guide](docs/GUIDE.md) has them. In short, a lean `CLAUDE.md` plus safety rules that load only for matching files. An index of expert skills (`skills-library/registry.json`) fetched on demand. Reviewer agents and hooks for secrets, dangerous commands, post-edit lint and session summaries. An optional folder blueprint, CI/CD that detects your setup and can roll back, and a zero-dependency `kit` CLI you can explore with `node scripts/kit.mjs help`.
 
-[Developer guide](docs/GUIDE.md)
+[Developer guide](docs/GUIDE.md), including how a build works here (draft, freeze, change reasons, staleness check).
 
 ## Contributing
 
@@ -152,7 +152,5 @@ Ideas and fixes are welcome. Open an issue before anything bigger than a typo, k
 Built by Ali Sheikh, from deep study of Claude Code, more than 50 SaaS launches and daily work with over 100 AI developers and automation engineers.
 
 [Rank Arrow](https://rankarrow.com) · [LinkedIn](https://www.linkedin.com/in/thread-ali/) · [YouTube](https://www.youtube.com/@AliSheikhSEO) · [Facebook](https://www.facebook.com/AliSheikhSEO/)
-
-Community skills and plugins belong to their authors and are not bundled.
 
 MIT licensed, see [LICENSE](LICENSE). Copyright 2026 Ali Sheikh (threadali).

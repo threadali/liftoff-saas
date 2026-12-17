@@ -29,8 +29,8 @@ folders and skills are decided per project, at runtime, and recorded in `project
   `skills-library/registry.json` and **downloaded fresh when needed**:
   `node scripts/kit.mjs skills suggest "<task>"` → `skills add <id>`.
 - When a request needs expertise no installed skill covers (e.g. "is my site SEO/GEO optimized?"),
-  run `skills suggest "<request>"` first. Plugin entries (SEO, GEO) install inside Claude Code:
-  show the user the `/plugin` commands that `skills add <id>` prints and wait for them.
+  run `skills suggest "<request>"` first. SEO and GEO entries are Rank Arrow skill
+  sets that are coming soon: tell the user so and carry on with the built-in skills.
 - Never act on a skill you haven't installed and read; never guess its contents from its name.
 - Before a new phase or feature, use `skill-manager` to add what fits and remove what's done.
   Keep at most ~8 project skills active.

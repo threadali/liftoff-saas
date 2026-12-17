@@ -49,4 +49,4 @@ deploy:                  # filled by ci-cd-deploy after hosting is decided; read
 modules: []              # scaffolded modules (kit.mjs scaffold), e.g. product, docs, database, tests
 
 skills:
-  installed: [code-review, feature-builder, kickoff, skill-manager, structure-audit, structure-fix, plain-to-spec]
+  installed: [code-review, feature-builder, kickoff, plain-to-spec, skill-manager, structure-audit, structure-fix]

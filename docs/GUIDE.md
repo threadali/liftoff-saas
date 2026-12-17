@@ -137,35 +137,36 @@ installs download from. For when to add or remove skills, see `.claude/skills/sk
 the full list with descriptions is `node scripts/kit.mjs skills list`. Keep **8 or fewer** project
 skills active; the CLI warns above that.
 
-### Plugins on demand: SEO and GEO
+### Rank Arrow skill sets: SEO and AI search (coming soon)
 
-Some capabilities are full plugins with scripts, agents and Python dependencies, so they can't be
-copied in as a file. The index lists them under `plugins`, and they install **only when asked for**:
+Two skill sets from Rank Arrow will cover search work. They are not published yet, so asking for
+them today gets a plain "coming soon" and the built-in skills carry on.
 
-| Ask something like… | Installs | Then runs |
-|---|---|---|
-| "audit my SEO", "why don't we rank?", "fix our sitemap / schema / Core Web Vitals" | `seo` → [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) | `/seo audit <url>` |
-| "is my site GEO optimized?", "make my site GEO optimized", "will ChatGPT / Perplexity cite us?" | `geo` → same plugin, AI-search module | `/seo geo <url>` |
-
-`node scripts/kit.mjs skills add geo` prints the three `/plugin` commands to run inside Claude
-Code. The plugin's own setup needs Python 3.11+ and installs a headless Chromium. Uninstall with
-`/plugin` when the work is done.
-
-### Optional community skills
-
-`node scripts/kit.mjs skills external [--row code|research|tokens|design|writing] [--fit high]`
-lists 30 community skills from a community list (Dec 2026), each rated for SaaS fit. They are
-**not vetted** by this template. Before suggesting one, Claude checks the live repo (activity,
-licence, what its SKILL.md runs), prefers a built-in skill where one covers the need, and asks you
-before installing.
-
----
+| Ask something like… | Skill set | Repo |
+|---
 
 ## Requirements first, then everything that depends on them
 
 A project needs solid requirements before any code. Settle them first, using the PRD template in `templates/docs/prd.md`. Each requirement doc carries a short dependents map: architecture, feature docs, product and overview pages, the build queue and the test guide.
 
 When a requirement changes, every dependent is updated in the same commit, and only then does the code follow. Before work is called done, a staleness check lists any dependent that is older than the requirement it depends on, so nothing is left describing last week's plan.
+
+## How a build works here
+
+Every project built from this template moves through the same steps, so nothing is built on a guess.
+
+1. **Draft.** Each requirement doc starts as a draft. Anything can change freely while it is a draft.
+2. **Review, then freeze.** You read it and say yes. The doc is then stamped as frozen. Frozen means the doc is the agreed plan. It cannot be edited quietly.
+3. **Changing a frozen doc needs a reason.** Add a feedback row or a decision entry that says why, and add an amended stamp to the doc. Without a logged reason, the change does not happen.
+4. **Dependents move together.** Each requirement lists the docs that depend on it, such as architecture, feature docs, the build queue and the test guide. They are updated in the same change as the requirement.
+5. **Then code.** Building starts only when the requirements it relies on are frozen.
+6. **Staleness check.** Before anything is called done, a check lists every dependent that is older than the requirement it follows.
+
+A project built here keeps four short files for the trail:
+- **Feedback log** (`FEEDBACK.md`): every instruction you give, with a status, so you never say a thing twice.
+- **Decisions log** (`docs/DECISIONS.md`): each choice made for you, with the reason, so it can be reviewed later.
+- **Verify queue** (`docs/VERIFY-QUEUE.md`): things that need a real account or a later check from you.
+- **Handoff file** (`docs/HANDOFF.md`): where the work stands and the exact step to resume, so a new session picks up cleanly.
 
 ---
 
@@ -275,7 +276,6 @@ Built by Ali Sheikh from studying Claude Code in depth, building 50+ successful 
 
 [Rank Arrow](https://rankarrow.com) · [LinkedIn](https://www.linkedin.com/in/thread-ali/) · [YouTube](https://www.youtube.com/@AliSheikhSEO) · [Facebook](https://www.facebook.com/AliSheikhSEO/)
 
-- Community skills and plugins belong to their authors and are not bundled.
 
 ## License
 

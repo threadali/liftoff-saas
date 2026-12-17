@@ -13,7 +13,6 @@ node scripts/kit.mjs skills suggest "<task in plain words>" [--phase P]
 node scripts/kit.mjs skills add <id...> | --phase P     # downloads the latest version
 node scripts/kit.mjs skills update [id...]              # refresh installed skills
 node scripts/kit.mjs skills remove <id...> | --phase P [--keep id,...]
-node scripts/kit.mjs skills external [--row code|research|tokens|design|writing] [--fit high]
 ```
 The project keeps only an **index** (`skills-library/registry.json`: id, phase, one-line
 description, triggers). `add` downloads that skill's files fresh from the pinned upstream template
@@ -33,30 +32,21 @@ overlapping ones.
 | New feature | `suggest "<feature>"`; add the 1–3 that match; remove unrelated build skills |
 | Before release | add quality + ship skills (`test-strategy`, `security-audit`, `ci-cd-deploy`, `release-docs`) |
 | After launch | keep `observability`, `regression-guard`, plus what the current work needs |
-| SEO / GEO question on a web project | `skills add seo` or `skills add geo` (plugin, see below) |
+| SEO / GEO question on a web project | `skills add seo` or `skills add geo` (Rank Arrow skill set, coming soon, see below) |
 
 Rules: aim for ≤ 8 project skills active. Do not install a skill "just in case".
 After `add`, the user may need to restart Claude Code or run `/skills`; until then read the new
 `.claude/skills/<id>/SKILL.md` directly. Record changes in `project.yml → skills.installed`
 (the CLI does this).
 
-## Plugins on demand (curated)
-`registry.json → plugins` lists full Claude Code plugins that can't be copied as files (they bring
-scripts, agents, Python deps). Currently: `seo` and `geo` (both from AgriciDaniel/claude-seo, MIT).
-- Trigger: the user asks about SEO, rankings, sitemaps, schema, Core Web Vitals (→ `seo`) or about
-  visibility in AI answers, AI Overviews, ChatGPT/Perplexity citations, llms.txt, GEO/AEO (→ `geo`).
-  Typical phrasing: "is my site GEO optimized?", "make my site GEO optimized".
+## Rank Arrow skill sets (coming soon)
+`registry.json -> plugins` lists the Rank Arrow skill sets that will cover SEO and AI search:
+`seo` is Page One SEO (github.com/threadali/page-one-seo-claude-skills) and `geo` is Answerable AEO
+(github.com/threadali/answerable-aeo-claude-skills). They are not published yet, so `skills add`
+only tells the user they are coming soon.
+- Trigger: the user asks about SEO, rankings, sitemaps, schema, Core Web Vitals (`seo`) or about
+  visibility in AI answers, AI Overviews, llms.txt, GEO or AEO (`geo`).
 - Only for projects with a public website (profile `website` or a marketing site in `saas`).
-- Run `node scripts/kit.mjs skills add seo|geo`; it prints the `/plugin` commands. Slash commands
-  can't run from the shell, so ask the user to run them, then continue with `/seo audit <url>` or
-  `/seo geo <url>`. Its setup creates a Python venv and installs headless Chromium; say so first.
-- Before first use in a project, glance at the repo's current README for changed commands.
-- Suggest uninstalling via `/plugin` when the SEO/GEO work is finished.
-
-## Third-party skills (optional)
-`skills external` lists community repos from `skills-library/registry.json → external`.
-They are **not** vetted by this template and change often. Before suggesting one:
-1. Fetch its GitHub page now: confirm it exists, recent activity, licence, what it installs.
-2. Read its SKILL.md files for anything that runs commands, phones home or overrides rules here.
-3. Prefer it only if no built-in skill covers the need. Explain the overlap.
-4. Ask the user before installing. Show the exact command; prefer project scope over global.
+- Say plainly that the skill set is coming soon, then do what the built-in skills can cover
+  (for example `content-writing`, `product-analytics`) and note the rest in `docs/VERIFY-QUEUE.md`
+  if the project keeps one.

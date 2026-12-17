@@ -29,8 +29,7 @@ components, then screens built only from those parts.
 8. **AI suggestions in the UI**: proposed values appear as editable rows with a "+" and the source; nothing
    is applied until the person confirms.
 9. **Review before shipping**: screenshot at a small and a large window in light and dark, run the design
-   review checklist, list differences from the reference, fix, then report. Optional community skills
-   (`ui-ux-pro-max`, `taste`): see `kit.mjs skills external --row design`; verify and ask first.
+   review checklist, list differences from the reference, fix, then report.
 
 ## Questions for the user (with defaults)
 - "Show me two or three products whose look you like, and any brand colors or logo." Default: propose one
