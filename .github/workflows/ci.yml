@@ -17,7 +17,11 @@ concurrency:
 
 jobs:
   guardrails:
-    runs-on: ubuntu-latest
+    # Hooks run on the developer's machine, so they are checked on all three systems.
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -27,6 +31,8 @@ jobs:
         run: node scripts/kit.mjs doctor
       - name: Secret scan (tracked files)
         run: node scripts/kit.mjs secrets
+      - name: Guardrail hooks block and allow the right commands
+        run: node scripts/test-hooks.mjs
 
   detect:
     runs-on: ubuntu-latest
