@@ -24,3 +24,13 @@
 ## Traceability
 | REQ | FEAT | TEST | Status |
 |---|---|---|---|
+
+## Dependents map
+Every file that depends on this document. When a requirement here changes, update each one in the same commit, then change the code.
+| Dependent | Path | Updated with this change? |
+|---|---|---|
+| Architecture | | |
+| Feature docs | | |
+| Product / overview pages | | |
+| Build queue | | |
+| Test guide | | |
