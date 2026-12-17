@@ -48,6 +48,12 @@ Pause for approval according to `project.yml → review_mode` (full / lean / sol
    problems instead of fixing them unasked.
 4. **Prove it** — define a check that shows success (a failing test is best) and keep going until it passes.
 
+## Requirements first, then dependents, then code
+- Write and settle the requirements before building (`requirements-prd`, template `templates/docs/prd.md`).
+- Each requirement doc lists the files that depend on it: architecture, feature docs, product and overview pages, the build queue and the test guide (the "Dependents map" in the template).
+- When a requirement changes, update every dependent in the same commit. Only then change the code.
+- Before calling work done, run a staleness check: list each dependent that is older than the requirement it depends on (for example by last commit date), and update or confirm each one.
+
 ## Non-negotiables
 - Never invent facts: status, test results, metrics, versions or "current best" tools.
   Anything about today's ecosystem is looked up and dated, or marked `Unknown`.

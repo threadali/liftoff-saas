@@ -161,6 +161,14 @@ before installing.
 
 ---
 
+## Requirements first, then everything that depends on them
+
+A project needs solid requirements before any code. Settle them first, using the PRD template in `templates/docs/prd.md`. Each requirement doc carries a short dependents map: architecture, feature docs, product and overview pages, the build queue and the test guide.
+
+When a requirement changes, every dependent is updated in the same commit, and only then does the code follow. Before work is called done, a staleness check lists any dependent that is older than the requirement it depends on, so nothing is left describing last week's plan.
+
+---
+
 ## Folder structure: a menu that grows with the project
 
 The full structure (product docs, technical docs, planning, database, tests, benchmarks, data
